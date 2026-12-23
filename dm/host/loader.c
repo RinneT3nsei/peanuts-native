@@ -723,30 +723,6 @@ static uint8_t *slurp(const char *path, size_t *n) {
     close(fd); *n = st.st_size; return p;
 }
 
-// Pointer authentication, host side. Switch 2 modules return through RETAA/RETAB
-// in every function that has a PAC prologue. On a CPU without FEAT_PAuth
-// (Armv8.2: Cortex-A78/X1 and older, so Snapdragon 888) the HINT forms
-// (PACIBSP/AUTIBSP) run as NOP, so the return address is never signed, but
-// RETAA/RETAB are UNDEFINED and trap. Trapping them would cost a signal round
-// trip per call, so rewrite them here, once, while the text is still writable:
-// RETAB/RETAA become RET, which is exactly what the failed (NOP) signing leaves
-// valid. The cold PAC instructions stay in crash.c's SIGILL path -- the register
-// forms as NOPs, PACGA computed, since it produces a value and has no
-// single-instruction stand-in. Android only: the Apple hosts always have PAuth (crash.c's dm_host_has_pac returns 1 there), and the
-// host unit tests (dm/host/tests, t_nro) compile loader.c without crash.c
-static void pac_patch_text(module_t *m) {
-    int dm_host_has_pac(void);   // crash.c
-    if (dm_host_has_pac()) return;   // the CPU signs return addresses for real: RETAB must stay RETAB
-    uint32_t *w = (uint32_t *)m->base;
-    const size_t n = (size_t)(m->text_end / 4);
-    size_t cnt = 0;
-    for (size_t i = 0; i < n; i++) {
-        const uint32_t v = w[i];
-        if (v == 0xD65F0FFFu || v == 0xD65F0BFFu) { w[i] = 0xD65F03C0u; cnt++; }   // RETAB / RETAA -> RET
-    }
-    if (cnt) LOG("%s: %zu RETAB/RETAA returns rewritten to RET (host CPU has no PAC)", m->name, cnt);
-}
-
 // PEANUTS(upstream-candidate): general host fix, not Peanuts-specific — reserves a module arena so Android's mmap layout matches the console's (Link's Awakening OOB read).
 // Modules back to back in load order, as Horizon's rtld places them (main, subsdk*, sdk adjacent, each after the last): a game may read a little past its own module and get
 // the next one's bytes without a fault. The Legend of Zelda: Link's Awakening builds its main camera actor with actor profile 0xFFFF and indexes the profile table with it
@@ -932,7 +908,7 @@ static void map_image(module_t *m, const char *dir) {
         if (a == MAP_FAILED) die("%s mmap %#llx", m->name, (unsigned long long)(pre + m->size));
         m->base = a + pre;
         memcpy(m->base, raw, fl); memcpy(a, raw + fl, sz - bl - fl); if (bl) memcpy(m->base + m->back_off, raw + sz - bl, bl);
-        free(raw); install_key_page(m); window_apply(m); fiber_pac_apply(m); pac_patch_text(m); option_apply_patches(m); fpslocker_apply_plan(m);
+        free(raw); install_key_page(m); window_apply(m); fiber_pac_apply(m); option_apply_patches(m); fpslocker_apply_plan(m);
         if (bl && mprotect(m->base + m->back_off, bl, PROT_READ | PROT_EXEC)) die("%s mprotect back patch", m->name);
         uint64_t rx = (m->text_end + 0x3FFF) & ~0x3FFFull;
         if (mprotect(m->base, rx, PROT_READ | PROT_EXEC)) die("%s mprotect text", m->name);
@@ -944,7 +920,7 @@ static void map_image(module_t *m, const char *dir) {
     m->size = fpslocker_reserve(m,(sz + 0x3FFF) & ~0x3FFFull);
     m->base = module_mmap(m->name, m->size, m->nro);   // PEANUTS: module arena (see above)
     if (m->base == MAP_FAILED) die("%s mmap", m->name);
-    memcpy(m->base, raw, sz); free(raw); install_key_page(m); window_apply(m); fiber_pac_apply(m); pac_patch_text(m); option_apply_patches(m); fpslocker_apply_plan(m);
+    memcpy(m->base, raw, sz); free(raw); install_key_page(m); window_apply(m); fiber_pac_apply(m); option_apply_patches(m); fpslocker_apply_plan(m);
     uint64_t rx = (m->text_end + 0x3FFF) & ~0x3FFFull;
     if (mprotect(m->base, rx, PROT_READ | PROT_EXEC)) die("%s mprotect text", m->name);
     uint64_t po = m->patch_off & ~0x3FFFull;

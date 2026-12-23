@@ -165,15 +165,14 @@ final class Recommend {
      */
     static String glFacts(String vendor, String version) {
         String v = vendor == null ? "" : vendor.trim().toLowerCase(java.util.Locale.ROOT), ver = version == null ? "" : version;
-        long id = v.contains("qualcomm") ? 0x5143 : v.equals("arm") || v.startsWith("arm ") ? 0x13B5 : v.contains("imagination") ? 0x1010 : v.contains("samsung") ? 0x144D : 0;
-        if (id == 0) return "";
-        StringBuilder s = new StringBuilder("gpu.vendor=0x").append(Long.toHexString(id)).append('\n');
+        if (!v.contains("qualcomm")) return "";
+        StringBuilder s = new StringBuilder("gpu.vendor=0x5143\n");
         java.util.regex.Matcher m = java.util.regex.Pattern.compile("V@0*(\\d+)\\.(\\d+)").matcher(ver);
-        if (ver.contains("Mesa")) { if (id == 0x5143) s.append("driver.id=13\n"); }
-        else if (id == 0x5143 && m.find()) {
+        if (ver.contains("Mesa")) s.append("driver.id=13\n");
+        else if (m.find()) {
             long minor = Long.parseLong(m.group(1)), patch = Long.parseLong(m.group(2));
             if (minor < 1024 && patch < 4096) s.append("driver.id=8\ndriver.version=0x").append(Long.toHexString(0x80000000L | minor << 12 | patch)).append('\n');
-        } else if (id == 0x13B5) s.append("driver.id=9\n");
+        }
         return s.toString();
     }
 

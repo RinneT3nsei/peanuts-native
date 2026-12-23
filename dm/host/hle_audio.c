@@ -311,7 +311,7 @@ static au_status_t au_start(au_t o) {
 // Synchronous, as AudioOutputUnitStop: when it returns no callback runs, so the silent sink can take the queue over (it has one consumer)
 static void au_stop(au_t o) {
     if (!o || !o->s) return;
-    if (AAudioStream_requestStop(o->s) != AAUDIO_OK) { atomic_store(&o->lost, 1); aa_feed_stop(o); return; }   // PEANUTS: feeder stopped, one consumer of the queue at a time
+    if (AAudioStream_requestStop(o->s) != AAUDIO_OK) { aa_close(o); atomic_store(&o->lost, 1); aa_feed_stop(o); return; }   // close stream on failed stop so aa_render cannot race with null_start
     aaudio_stream_state_t st = AAudioStream_getState(o->s);
     for (int i = 0; i < 20 && st != AAUDIO_STREAM_STATE_STOPPED && st != AAUDIO_STREAM_STATE_DISCONNECTED && st != AAUDIO_STREAM_STATE_CLOSED; i++)
         if (AAudioStream_waitForStateChange(o->s, st, &st, 50000000) != AAUDIO_OK) break;
@@ -693,11 +693,13 @@ HLE_FORCE_BIG("_ZN2nn5audio18StartOutputStreamsEPKPNS0_16OutputStreamTypeEi", "s
 HLE_FORCE_BIG("_ZN2nn5audio16StopOutputStreamEPNS0_16OutputStreamTypeE", "stop the stream's output", void, h_os_Stop, void *g) {
     ostream *o = os_of(g); au_stop_at(o->key, dm_bigstack_caller(__builtin_return_address(0))); o->state = OS_STOPPED;
 }
-HLE_FORCE("_ZN2nn5audio17PurgeOutputStreamEPNS0_16OutputStreamTypeE", "drop the frames not yet played", void, h_os_Purge, void *g) {
+HLE_FORCE_BIG("_ZN2nn5audio17PurgeOutputStreamEPNS0_16OutputStreamTypeE", "drop the frames not yet played", void, h_os_Purge, void *g) {
     ostream *o = os_of(g);
-    pthread_mutex_lock(&o->m); os_reclaim(o); pthread_mutex_unlock(&o->m);
+    int was = (o->state == OS_STARTED);
+    if (was) au_stop_at(o->key, NULL);
     pthread_mutex_lock(&g_aos_lock); au_release_pending(ao(o->key)); pthread_mutex_unlock(&g_aos_lock);
     pthread_mutex_lock(&o->m); os_reclaim(o); pthread_mutex_unlock(&o->m);
+    if (was) au_start_at(o->key, NULL);
 }
 HLE_FORCE_BIG("_ZN2nn5audio17CloseOutputStreamEPNS0_16OutputStreamTypeE", "close the stream's output", void, h_os_Close, void *g) {
     ostream *o = objmap_get(g); if (!o) return;

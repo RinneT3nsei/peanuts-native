@@ -65,15 +65,11 @@ public final class DriverActivity extends Activity {
     /** What a source is, in a sentence; a source upstream adds later shows its address only */
     private static final Map<String, String> ABOUT = new HashMap<>();
     static {
-        ABOUT.put("MrPurple666/purple-turnip", "Turnip, the open Mesa driver, in one build for Adreno 6xx, 7xx and 8xx.");
-        ABOUT.put("K11MCH1/AdrenoToolsDrivers", "Turnip builds, and Qualcomm's own drivers taken from other devices.");
-        ABOUT.put("whitebelyash/freedreno_turnip-CI", "Turnip test builds aimed at Adreno 8xx. Its author calls them unstable.");
-        ABOUT.put("Weab-chan/freedreno_turnip-CI", "Turnip built from Mesa every two weeks, with builds for some phones' quirks.");
-        ABOUT.put("crueter/GameHub-8Elite-Drivers", "Qualcomm's drivers from GameHub, for Adreno 8xx (Snapdragon 8 Elite).");
-        ABOUT.put("StevenMXZ/Adreno-Tools-Drivers", "Turnip builds and Qualcomm's own drivers, most of them for Adreno 8xx.");
-        ABOUT.put("Balemuni/Balemunis-Aurora", "Turnip builds for Adreno, including an edition tuned for Snapdragon 8 Gen 2.");
-        ABOUT.put("JimVulkan/mali-panvk", "Mesa PanVK builds for supported Mali and Immortalis GPUs with Arm's kbase kernel driver.");
-        ABOUT.put("faux123/panvk-faux123-driver-rp4pro", "PanVK builds for Mali-G57, G77, G610 and G710; from v1.1.4 games also draw right on the Immortalis-G925 (older builds leave stray marks there). From v1.1.5 with placed memory maps on G57 and G77.");
+        ABOUT.put("MrPurple666/purple-turnip", "Mesa Turnip builds supporting Adreno 750 (Snapdragon 8 Gen 3).");
+        ABOUT.put("K11MCH1/AdrenoToolsDrivers", "Mesa Turnip and Qualcomm Adreno 7xx driver packages.");
+        ABOUT.put("Weab-chan/freedreno_turnip-CI", "Bi-weekly Mesa Turnip builds for Adreno 7xx / 750.");
+        ABOUT.put("StevenMXZ/Adreno-Tools-Drivers", "Mesa Turnip and Qualcomm Adreno driver packages.");
+        ABOUT.put("Balemuni/Balemunis-Aurora", "Tuned Mesa Turnip builds for Snapdragon 8 Gen 2 / 8 Gen 3 (Adreno 7xx).");
     }
 
     static final class Asset {
@@ -203,9 +199,8 @@ public final class DriverActivity extends Activity {
         PUi.add(content, PUi.section(this, "Add a driver"), PUi.SECTION_GAP);
         String family = DriverMatch.family(gpu);
         if (gpu != null) PUi.add(content, PUi.small(this, "This phone's GPU is " + gpu + ". "
-                + (family == null ? "Check each release's supported GPUs."
-                : family.equals(DriverMatch.MALI) ? MaliDriver.hint()
-                : "Look for drivers made for Adreno " + family + ".")), 8);
+                + (family == null ? "Look for drivers made for Adreno 7xx / 750."
+                : "Look for drivers made for Adreno " + family + " (Adreno 750).")), 8);
         LinearLayout sources = PUi.add(content, PUi.listCard(this), 8);
         String[][] all = new String[0][];
         try { all = DriverPort.sources(); } catch (ReflectiveOperationException | RuntimeException e) { Log.w(TAG, "driver sources: " + e); }

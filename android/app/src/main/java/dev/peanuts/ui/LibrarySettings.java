@@ -111,16 +111,6 @@ public final class LibrarySettings {
         });
         card.addView(soundsRow.view);
         Popups.rows(a, card);   // the pop-ups over the game (SettingsSections puts the rows under App › Pop-ups)
-        // Swap screens: only where there is a second display to swap with (dev.peanuts.Screens)
-        swapRow = null;
-        if (dev.peanuts.Companion.hasSecondDisplay(a)) {
-            swapRow = new PUi.Setting(a, "🔃", "Swap screens", v -> {
-                PeanutsPrefs.swapScreens(a, !PeanutsPrefs.swapScreens(a));
-                Haptics.play(v, Haptics.Word.CLICK);
-                refreshRows();
-            });
-            card.addView(swapRow.view);
-        }
         // TV and monitors: the system decides what a TV shows (the default), or a game plays on it (dev.peanuts.Screens, #358)
         tvRow = new PUi.Setting(a, "", "TV and monitors", v -> {   // no emoji: its tile is Peanuts' "tv" icon (SettingsSections, SettingsPage.rowIcon)
             PeanutsPrefs.tvPlay(a, !PeanutsPrefs.tvPlay(a));
@@ -128,65 +118,14 @@ public final class LibrarySettings {
             refreshRows();
         });
         card.addView(tvRow.view);
-        // Bottom screen (BottomScreen) and Games without a companion: what a second screen shows, only where there is one (BottomScreen and the game's page
-        // use the device's own second screen only, dev.peanuts.Screens.deviceScreen); Settings › Screens names them in a line on any other device (ScreensCard)
-        bottomRow = gamesRow = null;
-        if (dev.peanuts.Companion.hasSecondDisplay(a)) {
-            bottomRow = new PUi.Setting(a, "📱", "Bottom screen", v -> {
-                PeanutsPrefs.bottomScreen(a, !PeanutsPrefs.bottomScreen(a));
-                BottomScreen.settingChanged();
-                Haptics.play(v, Haptics.Word.CLICK);
-                refreshRows();
-            });
-            card.addView(bottomRow.view);
-            gamesRow = new PUi.Setting(a, "🎮", "Games without a companion", v -> {
-                if (!PeanutsPrefs.bottomScreen(a)) { Haptics.play(v, Haptics.Word.REJECT); return; }
-                // Android, then Stats, then Cover, then Android again
-                boolean in = PeanutsPrefs.bottomScreenInGames(a);
-                boolean stats = PeanutsPrefs.bottomScreenGamesPage(a).equals(PeanutsPrefs.GAMES_STATS);
-                if (!in) { PeanutsPrefs.bottomScreenInGames(a, true); PeanutsPrefs.bottomScreenGamesPage(a, PeanutsPrefs.GAMES_STATS); }
-                else if (stats) PeanutsPrefs.bottomScreenGamesPage(a, PeanutsPrefs.GAMES_COVER);
-                else PeanutsPrefs.bottomScreenInGames(a, false);
-                Haptics.play(v, Haptics.Word.CLICK);
-                refreshRows();
-            });
-            card.addView(gamesRow.view);
-            // Match main screen brightness (#1666): off by default, so the second screen keeps its own brightness; on, the companion follows the main
-            // screen's slider (dev.peanuts.CompanionPage). From the next game start
-            PUi.Setting bright = new PUi.Setting(a, "", "Match main screen brightness", null).value("The companion's screen follows the main screen's brightness")
-                    .toggle(a, PeanutsPrefs.companionBrightness(a), (b, on) -> { Feel.toggled(b, on); PeanutsPrefs.companionBrightness(a, on); });
-            bright.view.setOnClickListener(v -> bright.toggle.toggle());
-            card.addView(bright.view);
-        }
-        // Companion on a TV (#1087): while a game plays on this device, a connected TV or monitor shows its companion (dev.peanuts.Companion.companionDisplay).
-        // No emoji: its tile is Peanuts' "tv-companion" icon, "tv" while it is off (SettingsSections)
-        tvCompanionRow = new PUi.Setting(a, "", "Companion on a TV", null).toggle(a, PeanutsPrefs.tvCompanion(a), (b, on) -> { Feel.toggled(b, on); PeanutsPrefs.tvCompanion(a, on); refreshRows(); });
-        tvCompanionRow.view.setOnClickListener(v -> { if (tvCompanionRow.toggle.isEnabled()) tvCompanionRow.toggle.toggle(); });
-        card.addView(tvCompanionRow.view);
-        // Companion beside the game (dev.peanuts.CompanionBeside): only on a device without a second screen, where it shares the one screen with the game.
-        // No emoji: its tile is Peanuts' "beside" icon, "screen-landscape" while it is off (SettingsSections)
+        // Single-screen S24 Ultra build: dual-screen and Companion rows are omitted.
+        swapRow = bottomRow = gamesRow = null;
+        tvCompanionRow = null;
         besideRow = null;
-        if (!dev.peanuts.Companion.hasSecondDisplay(a)) {
-            besideRow = new PUi.Setting(a, "", "Companion beside the game", null).toggle(a, PeanutsPrefs.beside(a), (b, on) -> { Feel.toggled(b, on); PeanutsPrefs.beside(a, on); refreshRows(); });
-            besideRow.view.setOnClickListener(v -> besideRow.toggle.toggle());
-            card.addView(besideRow.view);
-        }
-        companionsRow = new PUi.Setting(a, "🖥️", "Dual-screen companions", Haptics.on(Haptics.Word.TICK, v -> a.startActivity(new Intent().setClassName(a.getPackageName(), "dev.peanuts.CatalogActivity"))))
-                .chevron(a);
-        card.addView(companionsRow.view);
+        companionsRow = null;
         // Your own Miis, which games list as the console's (dev.peanuts.mii.MiiActivity, DM_MII_DB)
         card.addView(new PUi.Setting(a, "🙂", "Miis", Haptics.on(Haptics.Word.TICK, v -> a.startActivity(new Intent().setClassName(a.getPackageName(), "dev.peanuts.mii.MiiActivity"))))
                 .value("Make your own Miis for games").chevron(a).view);
-        // Developer-only, no row of its own (PeanutsPrefs.developerReadout): a long press flips whether a title with no companion package shows the raw
-        // chains/scan readout on the second display instead of leaving it free for Android's own launcher. The row's own value says so when it's on, so
-        // it can't be left on by accident when the device is handed back.
-        companionsRow.view.setOnLongClickListener(v -> {
-            boolean on = !PeanutsPrefs.developerReadout(a);
-            PeanutsPrefs.developerReadout(a, on);
-            Toasts.makeText(a, "Developer second-screen readout: " + (on ? "on" : "off"), Toast.LENGTH_SHORT).show();
-            refreshRows();
-            return true;
-        });
         // The in-game panel's Mods tab for every game (dev.peanuts.mods.ModsTab; SettingsSections puts the row under App › In-game panel)
         PUi.Setting modsTab = new PUi.Setting(a, "", "Mods tab", null).value("Cheats and mods in the quick menu")
                 .toggle(a, PeanutsPrefs.modsTabAll(a), (b, on) -> { Feel.toggled(b, on); PeanutsPrefs.modsTabAll(a, on); });

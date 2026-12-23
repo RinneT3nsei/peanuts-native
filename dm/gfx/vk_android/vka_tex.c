@@ -101,7 +101,7 @@ static VkFormat srgb_twin(VkFormat f) {
     case VK_FORMAT_R8G8B8A8_UNORM: return VK_FORMAT_R8G8B8A8_SRGB; case VK_FORMAT_B8G8R8A8_UNORM: return VK_FORMAT_B8G8R8A8_SRGB;
     case VK_FORMAT_BC1_RGB_UNORM_BLOCK: return VK_FORMAT_BC1_RGB_SRGB_BLOCK; case VK_FORMAT_BC1_RGBA_UNORM_BLOCK: return VK_FORMAT_BC1_RGBA_SRGB_BLOCK;
     case VK_FORMAT_BC2_UNORM_BLOCK: return VK_FORMAT_BC2_SRGB_BLOCK; case VK_FORMAT_BC3_UNORM_BLOCK: return VK_FORMAT_BC3_SRGB_BLOCK; case VK_FORMAT_BC7_UNORM_BLOCK: return VK_FORMAT_BC7_SRGB_BLOCK;
-    default: return f >= VK_FORMAT_ASTC_4x4_UNORM_BLOCK && f <= VK_FORMAT_ASTC_12x12_SRGB_BLOCK ? (VkFormat)(f + 1) : f;
+    default: return f >= VK_FORMAT_ASTC_4x4_UNORM_BLOCK && f < VK_FORMAT_ASTC_12x12_SRGB_BLOCK && (((f - VK_FORMAT_ASTC_4x4_UNORM_BLOCK) & 1) == 0) ? (VkFormat)(f + 1) : f;
     }
 }
 static VkFormat raw_unorm_twin(VkFormat f) {
@@ -300,7 +300,8 @@ static inline void im_unhold_locked(vka_img *im) {
     if (!im) return;
     if (im->holds > 0) im->holds--;
     if (!im->holds && im->zold) {
-        vka_after(vka_fence_last() + 1, img_destroy, im->zold);
+        uint64_t cf = vka_cur_fence();
+        vka_after(cf ? cf : vka_fence_last(), img_destroy, im->zold);
         im->zold = NULL;
     }
 }
@@ -748,7 +749,7 @@ static vka_img *img_create_(const tex_t *t, const vka_fmt *f, uint32_t base, int
     }
     int fresh = 0;
     if (zs && mt != UINT32_MAX) {   // the key: the whole create info (ALIAS_BIT in its flags), the format list, the memory type and requirements (images that may alias consistently)
-        struct { VkImageCreateFlags fl; VkFormat f; VkImageType it; uint32_t w, h, dp, lv, ly, sm; VkImageUsageFlags u; uint32_t mt, nfl; VkFormat fls[6]; VkDeviceSize size, al; } k;
+        struct { VkImageCreateFlags fl; VkFormat f; VkImageType it; uint32_t w, h, dp, lv, ly, sm; VkImageUsageFlags u; uint32_t mt, nfl; VkFormat fls[2 + VKFL_MAX]; VkDeviceSize size, al; } k;
         memset(&k, 0, sizeof k);
         k.fl = fl; k.f = f->vk; k.it = it; k.w = im->w; k.h = im->h; k.dp = im->depth; k.lv = im->levels; k.ly = im->layers; k.sm = im->samples; k.u = u; k.mt = mt; k.size = mr.size; k.al = mr.alignment;
         if (ci.pNext) { k.nfl = (uint32_t)nfl; memcpy(k.fls, fls, (size_t)nfl * sizeof *fls); }
@@ -766,9 +767,9 @@ static vka_img *img_create_(const tex_t *t, const vka_fmt *f, uint32_t base, int
             if (!vk.vkCreateImage(V.dev, &pci, NULL, &probe)) { VkMemoryRequirements pr; vk.vkGetImageMemoryRequirements(V.dev, probe, &pr); vk.vkDestroyImage(V.dev, probe, NULL);
                 if ((pr.memoryTypeBits >> mt & 1) && pr.size > cap) cap = pr.size; }
         }
-        struct { uint64_t pool, pgen; int64_t off; uint32_t nf, vf, u, fl, mt, nfl, unc, pad; VkFormat fls[6]; } k;
+        struct { uint64_t pool, pgen; int64_t off; uint32_t nf, vf, u, fl, mt, nfl, unc, pad; VkFormat fls[2 + VKFL_MAX]; } k;
         memset(&k, 0, sizeof k); k.pool = (uint64_t)(uintptr_t)t->pool; k.pgen = im->pgen; k.off = t->off; k.nf = d->format; k.vf = (uint32_t)f->vk; k.u = u; k.fl = fl; k.mt = mt; k.unc = 1;
-        if (nfl) { k.nfl = (uint32_t)nfl; memcpy(k.fls, fls, (size_t)(nfl < 6 ? nfl : 6) * sizeof *fls); }
+        if (nfl) { k.nfl = (uint32_t)nfl; memcpy(k.fls, fls, (size_t)nfl * sizeof *fls); }
         if (!vka_imem_bind_fam(im->img, mt, &mr, cap, &k, (uint32_t)sizeof k, &im->m, &ffresh, &fgrew) && im->m.fam) {
             fam = 1;
             static _Atomic int n; if (atomic_fetch_add(&n, 1) < 32)
@@ -1756,7 +1757,7 @@ static int img_rebase(vka_img *im, uint32_t base, VkCommandBuffer cb) {
     im->rs = n->rs; im->va = n->va; im->rs_tw = n->rs_tw; im->rs_th = n->rs_th; im->bfloor = n->bfloor; im->bneed = n->bneed; im->dcap = n->dcap;   // (old's address space, still counted, goes back
                                                                                                                            // at its img_destroy: a finer start is tried again once enough is free)
     free(n);
-    vka_after(vka_fence_last() + 1, img_destroy, old);
+    vka_after(vka_recorded_fence(), img_destroy, old);
     atomic_fetch_add_explicit(&g_tgen, 1, memory_order_release);   // PEANUTS: the old views go with old (img_destroy above): the recording memo must not hand them out again
     vka_img_barrier(cb, im->img, im->aspect, VK_IMAGE_LAYOUT_UNDEFINED, VK_IMAGE_LAYOUT_GENERAL);
     unsigned nid = redirty_ids(im);
@@ -1878,7 +1879,7 @@ static int img_own(vka_img *im, VkCommandBuffer cb) {   // caller holds g_tmu; 1
     im->img = n->img; im->m = n->m; im->views = NULL; im->usage = n->usage; im->bytes = n->bytes; im->fl = n->fl;
     n->img = oi; n->m = om; n->views = ov; n->bytes = 0;
     if (im->holds) { n->zold = im->zold; im->zold = n; }   // (a holder may read im->img unlocked: the old image stays until it lets go, vka_tex_drop)
-    else vka_after(vka_fence_last() + 1, img_destroy, n);   // (after the submission being recorded, which may hold commands that read it)
+    else vka_after(vka_recorded_fence(), img_destroy, n);   // (after the submission being recorded, which may hold commands that read it)
     atomic_fetch_add_explicit(&g_tgen, 1, memory_order_release);
     unsigned nid = redirty_ids(im);
     vka_imem_zowned();
@@ -2082,7 +2083,7 @@ static int soft_harden(vka_img *im, VkCommandBuffer cb, const char *why) {
     im->cflags = n->cflags; im->nvf = n->nvf; memcpy(im->vf, n->vf, sizeof im->vf); im->fl = n->fl; im->pool_fit = n->pool_fit;   // (the new image's format list, as img_storage_upgrade takes it)
     n->img = oi; n->m = om; n->views = ov; n->bytes = 0; g_img_bytes -= ob;
     if (im->holds) { n->zold = im->zold; im->zold = n; }   // (a holder may read im->img unlocked: the old image stays until it lets go, vka_tex_drop)
-    else vka_after(vka_fence_last() + 1, img_destroy, n);   // (after the submission being recorded, which may hold commands that read it)
+    else vka_after(vka_recorded_fence(), img_destroy, n);   // (after the submission being recorded, which may hold commands that read it)
     im->soft = 0; g_soft_n--; g_soft_bytes -= im->soft_saved; g_soft_whole++;
     atomic_fetch_add_explicit(&g_tgen, 1, memory_order_release);
     unsigned nid = redirty_ids(im);
@@ -3791,7 +3792,12 @@ static int *g_sdirty; static int g_nsd, g_sdcap;
 static uint8_t *g_sdflag;
 static VkDescriptorSetLayout g_dsl; static VkDescriptorPool g_dpool; static VkDescriptorSet g_set;
 static uint32_t g_ntex_slots, g_nsamp_slots, g_nimg_slots;
-typedef struct { samp_par p; VkSampler s; } samp_ent; static samp_ent *g_samp; static int g_nsamp;
+typedef struct {
+    uint32_t mag, min, mip, u, v, w, aniso_en, cmp_en, cmp_op, border, red;
+    uint32_t bias_bits, aniso_bits, min_lod_bits, max_lod_bits;
+} samp_key;
+typedef struct { samp_key k; VkSampler s; uint64_t h, last; int used; } samp_ent;
+static samp_ent *g_samp; static uint32_t g_samp_cap; static int g_nsamp; static uint64_t g_samp_seq;
 static VkSampler (*g_sres)[2]; static int g_nsres;   // PEANUTS: registered sampler and its nearest-only variant, found once per registration
 static VkImageView g_null_view;
 
@@ -4028,33 +4034,68 @@ static VkSamplerAddressMode wrap(int w) {
     default: return VK_SAMPLER_ADDRESS_MODE_CLAMP_TO_EDGE;
     }
 }
+static uint32_t samp_fbits(float f) { if (f == 0.0f) f = 0.0f; uint32_t u; memcpy(&u, &f, 4); return u; }
+static uint64_t samp_hash(const samp_key *k) { uint64_t h = 1469598103934665603ull; const uint8_t *p = (const uint8_t *)k; for (size_t i = 0; i < sizeof *k; i++) { h ^= p[i]; h *= 1099511628211ull; } return h; }
+static void samp_destroy(void *a) { vk.vkDestroySampler(V.dev, (VkSampler)a, NULL); }
 static VkSampler sampler_of(const samp_par *p) {
-    for (int i = 0; i < g_nsamp; i++) if (!memcmp(&g_samp[i].p, p, sizeof *p)) return g_samp[i].s;
-    // PEANUTS: direct descriptors use these sampler objects too, even when no bindless sampler table was allocated.
-    if ((uint32_t)g_nsamp >= V.props.limits.maxSamplerAllocationCount) { VRED_ONCE("guest sampler cache reached the device sampler limit (%u)", V.props.limits.maxSamplerAllocationCount); return VK_NULL_HANDLE; }
     int mip = p->minf >= NVN_MIN_FILTER_NEAREST_MIPMAP_NEAREST;
-    float aniso = p->aniso > 1 ? (p->aniso < V.props.limits.maxSamplerAnisotropy ? p->aniso : V.props.limits.maxSamplerAnisotropy) : 1;
+    float aniso = p->aniso > 1 ? (p->aniso < V.props.limits.maxSamplerAnisotropy ? p->aniso : V.props.limits.maxSamplerAnisotropy) : 1.0f;
     float bias = p->lod_bias, bl = V.props.limits.maxSamplerLodBias; if (bias > bl) bias = bl; if (bias < -bl) bias = -bl;
     int white = p->border[0] > 0.5f && p->border[3] > 0.5f, opaque = p->border[3] > 0.5f;
-    VkSamplerCreateInfo ci = {VK_STRUCTURE_TYPE_SAMPLER_CREATE_INFO,
-        .magFilter = p->magf == NVN_MAG_FILTER_LINEAR ? VK_FILTER_LINEAR : VK_FILTER_NEAREST,
-        .minFilter = p->minf == NVN_MIN_FILTER_LINEAR || p->minf == NVN_MIN_FILTER_LINEAR_MIPMAP_NEAREST || p->minf == NVN_MIN_FILTER_LINEAR_MIPMAP_LINEAR ? VK_FILTER_LINEAR : VK_FILTER_NEAREST,
-        .mipmapMode = p->minf == NVN_MIN_FILTER_NEAREST_MIPMAP_LINEAR || p->minf == NVN_MIN_FILTER_LINEAR_MIPMAP_LINEAR ? VK_SAMPLER_MIPMAP_MODE_LINEAR : VK_SAMPLER_MIPMAP_MODE_NEAREST,
-        .addressModeU = wrap(p->ws), .addressModeV = wrap(p->wt), .addressModeW = wrap(p->wr), .mipLodBias = bias,
-        .anisotropyEnable = aniso > 1, .maxAnisotropy = aniso, .compareEnable = p->cmp_mode == NVN_COMPARE_MODE_COMPARE_R_TO_TEXTURE,
-        .compareOp = p->cmp_func >= 1 && p->cmp_func <= 8 ? (VkCompareOp)(p->cmp_func - 1) : VK_COMPARE_OP_NEVER,
-        .minLod = p->lod_min, .maxLod = mip ? p->lod_max : (p->lod_min < 0.25f ? 0.25f : p->lod_min),
-        .borderColor = white ? VK_BORDER_COLOR_FLOAT_OPAQUE_WHITE : opaque ? VK_BORDER_COLOR_FLOAT_OPAQUE_BLACK : VK_BORDER_COLOR_FLOAT_TRANSPARENT_BLACK};
-    // Reduction: a filtered sample takes the min or max of the texels it covers instead of their weighted average (NVN 1 min, 2 max: Vulkan's own numbers).
-    // samplerFilterMinmax guarantees it for the depth formats and R32_SFLOAT among others (Vulkan 1.2, "Required Format Support"), the formats depth pyramids use
-    VkSamplerReductionModeCreateInfo red = {VK_STRUCTURE_TYPE_SAMPLER_REDUCTION_MODE_CREATE_INFO, .reductionMode = (VkSamplerReductionMode)p->reduction};
+    VkFilter magf = p->magf == NVN_MAG_FILTER_LINEAR ? VK_FILTER_LINEAR : VK_FILTER_NEAREST;
+    VkFilter minf = p->minf == NVN_MIN_FILTER_LINEAR || p->minf == NVN_MIN_FILTER_LINEAR_MIPMAP_NEAREST || p->minf == NVN_MIN_FILTER_LINEAR_MIPMAP_LINEAR ? VK_FILTER_LINEAR : VK_FILTER_NEAREST;
+    VkSamplerMipmapMode mipm = p->minf == NVN_MIN_FILTER_NEAREST_MIPMAP_LINEAR || p->minf == NVN_MIN_FILTER_LINEAR_MIPMAP_LINEAR ? VK_SAMPLER_MIPMAP_MODE_LINEAR : VK_SAMPLER_MIPMAP_MODE_NEAREST;
+    VkSamplerAddressMode au = wrap(p->ws), av = wrap(p->wt), aw = wrap(p->wr);
+    VkBool32 aniso_en = aniso > 1.0f ? VK_TRUE : VK_FALSE;
+    VkBool32 cmp_en = p->cmp_mode == NVN_COMPARE_MODE_COMPARE_R_TO_TEXTURE ? VK_TRUE : VK_FALSE;
+    VkCompareOp cmp_op = cmp_en && p->cmp_func >= 1 && p->cmp_func <= 8 ? (VkCompareOp)(p->cmp_func - 1) : VK_COMPARE_OP_NEVER;
+    float min_lod = p->lod_min, max_lod = mip ? p->lod_max : (p->lod_min < 0.25f ? 0.25f : p->lod_min);
+    VkBorderColor border = (au == VK_SAMPLER_ADDRESS_MODE_CLAMP_TO_BORDER || av == VK_SAMPLER_ADDRESS_MODE_CLAMP_TO_BORDER || aw == VK_SAMPLER_ADDRESS_MODE_CLAMP_TO_BORDER)
+        ? (white ? VK_BORDER_COLOR_FLOAT_OPAQUE_WHITE : opaque ? VK_BORDER_COLOR_FLOAT_OPAQUE_BLACK : VK_BORDER_COLOR_FLOAT_TRANSPARENT_BLACK) : VK_BORDER_COLOR_FLOAT_TRANSPARENT_BLACK;
+    uint32_t red_mode = (p->reduction == 1 || p->reduction == 2) && V.minmax ? (uint32_t)p->reduction : 0u;
+    samp_key k = {(uint32_t)magf, (uint32_t)minf, (uint32_t)mipm, (uint32_t)au, (uint32_t)av, (uint32_t)aw, (uint32_t)aniso_en, (uint32_t)cmp_en, (uint32_t)cmp_op, (uint32_t)border, red_mode,
+                  samp_fbits(bias), samp_fbits(aniso_en ? aniso : 1.0f), samp_fbits(min_lod), samp_fbits(max_lod)};
+    uint64_t h = samp_hash(&k);
+    if (g_samp_cap) {
+        uint32_t i = (uint32_t)h & (g_samp_cap - 1);
+        for (uint32_t step = 0; step < g_samp_cap && g_samp[i].used; step++, i = (i + 1) & (g_samp_cap - 1)) {
+            if (g_samp[i].used == 1 && g_samp[i].h == h && !memcmp(&g_samp[i].k, &k, sizeof k)) { g_samp[i].last = ++g_samp_seq; return g_samp[i].s; }
+        }
+    }
+    uint32_t limit = V.props.limits.maxSamplerAllocationCount > 128 ? V.props.limits.maxSamplerAllocationCount - 128 : V.props.limits.maxSamplerAllocationCount;
+    if ((uint32_t)g_nsamp >= limit && g_samp_cap) {
+        uint32_t vic = UINT32_MAX; uint64_t oldest = UINT64_MAX;
+        for (uint32_t i = 0; i < g_samp_cap; i++) if (g_samp[i].used == 1 && g_samp[i].last < oldest) { oldest = g_samp[i].last; vic = i; }
+        if (vic != UINT32_MAX) { vka_after(vka_recorded_fence(), samp_destroy, (void *)g_samp[vic].s); g_samp[vic].used = 2; g_samp[vic].s = VK_NULL_HANDLE; g_nsamp--; }
+    }
+    if ((uint32_t)g_nsamp >= V.props.limits.maxSamplerAllocationCount) { VRED_ONCE("guest sampler cache reached the device sampler limit (%u)", V.props.limits.maxSamplerAllocationCount); return VK_NULL_HANDLE; }
+    VkSamplerCreateInfo ci = {VK_STRUCTURE_TYPE_SAMPLER_CREATE_INFO, .magFilter = magf, .minFilter = minf, .mipmapMode = mipm,
+        .addressModeU = au, .addressModeV = av, .addressModeW = aw, .mipLodBias = bias, .anisotropyEnable = aniso_en, .maxAnisotropy = aniso_en ? aniso : 1.0f,
+        .compareEnable = cmp_en, .compareOp = cmp_op, .minLod = min_lod, .maxLod = max_lod, .borderColor = border};
+    VkSamplerReductionModeCreateInfo red = {VK_STRUCTURE_TYPE_SAMPLER_REDUCTION_MODE_CREATE_INFO, .reductionMode = (VkSamplerReductionMode)red_mode};
     if (p->reduction == 1 || p->reduction == 2) {
         if (V.minmax) ci.pNext = &red;
         else VRED_ONCE("sampler reduction mode %d not applied: the device has no samplerFilterMinmax", p->reduction);
     } else if (p->reduction) VRED_ONCE("sampler reduction mode %d not applied: not an NVN reduction mode", p->reduction);
+    if (2 * (uint32_t)(g_nsamp + 1) > g_samp_cap) {
+        uint32_t nc = g_samp_cap ? g_samp_cap * 2 : 256;
+        samp_ent *nt = calloc(nc, sizeof *nt);
+        if (!nt) return VK_NULL_HANDLE;
+        for (uint32_t i = 0; i < g_samp_cap; i++) if (g_samp[i].used == 1) {
+            uint32_t j = (uint32_t)g_samp[i].h & (nc - 1);
+            while (nt[j].used) j = (j + 1) & (nc - 1);
+            nt[j] = g_samp[i];
+        }
+        free(g_samp); g_samp = nt; g_samp_cap = nc;
+    }
     VkSampler s = VK_NULL_HANDLE;
     if (vk.vkCreateSampler(V.dev, &ci, NULL, &s)) return VK_NULL_HANDLE;
-    g_samp = realloc(g_samp, (size_t)(g_nsamp + 1) * sizeof *g_samp); g_samp[g_nsamp++] = (samp_ent){*p, s};
+    uint32_t i = (uint32_t)h & (g_samp_cap - 1), ins = UINT32_MAX;
+    for (uint32_t step = 0; step < g_samp_cap; step++, i = (i + 1) & (g_samp_cap - 1)) {
+        if (g_samp[i].used != 1) { ins = i; break; }
+    }
+    if (ins == UINT32_MAX) { vk.vkDestroySampler(V.dev, s, NULL); return VK_NULL_HANDLE; }
+    g_samp[ins] = (samp_ent){k, s, h, ++g_samp_seq, 1}; g_nsamp++;
     return s;
 }
 static VkComponentSwizzle swz1(int n) { return n >= 0 && n <= 5 ? (VkComponentSwizzle)(n + 1) : VK_COMPONENT_SWIZZLE_IDENTITY; }   // NVN ZERO ONE R G B A = Vulkan's minus 1
@@ -4183,7 +4224,7 @@ static int img_swap_in(vka_img *im, vka_img *n, VkCommandBuffer cb) {
     im->img = n->img; im->m = n->m; im->views = NULL; im->usage = n->usage; im->cflags = n->cflags; im->nvf = n->nvf; memcpy(im->vf, n->vf, sizeof im->vf); im->bytes = n->bytes; im->fl = n->fl;   // (the new image's list whole: its learned formats too, need among them)
     n->img = oi; n->m = od; n->views = ov; n->bytes = ob; g_img_bytes -= ob;
     if (im->holds) { n->zold = im->zold; im->zold = n; }
-    else vka_after(vka_fence_last() + 1, img_destroy, n);
+    else vka_after(vka_recorded_fence(), img_destroy, n);
     // Views made of the old image are gone with it: the recording memo (g_tgen) and the registered pool slots that name the image are made again
     atomic_fetch_add_explicit(&g_tgen, 1, memory_order_release);
     int named = (int)redirty_ids(im);   // PEANUTS(upstream-candidate)
@@ -4801,7 +4842,8 @@ VkImageView vka_tex_alias_copy(int id, VkCommandBuffer cb, uint8_t dim, uint32_t
         if (slot < 0) return VK_NULL_HANDLE;
         csa_res old = g_csa_r[slot], nw = {0};
         VkFormat fls[2] = {img_f, view_f};
-        VkImageFormatListCreateInfo fli = {VK_STRUCTURE_TYPE_IMAGE_FORMAT_LIST_CREATE_INFO, .viewFormatCount = 2, .pViewFormats = fls};
+        VkImageCompressionControlEXT icc = {VK_STRUCTURE_TYPE_IMAGE_COMPRESSION_CONTROL_EXT, .flags = VK_IMAGE_COMPRESSION_DISABLED_EXT};
+        VkImageFormatListCreateInfo fli = {VK_STRUCTURE_TYPE_IMAGE_FORMAT_LIST_CREATE_INFO, .pNext = view_f != img_f && V.comp_ctl ? &icc : NULL, .viewFormatCount = 2, .pViewFormats = fls};
         VkImageCreateFlags cflags = view_f != img_f ? VK_IMAGE_CREATE_MUTABLE_FORMAT_BIT : 0;
         if (!(feats(img_f) & VK_FORMAT_FEATURE_STORAGE_IMAGE_BIT)) cflags |= VK_IMAGE_CREATE_EXTENDED_USAGE_BIT;
         if (vt == VK_IMAGE_VIEW_TYPE_CUBE || vt == VK_IMAGE_VIEW_TYPE_CUBE_ARRAY) cflags |= VK_IMAGE_CREATE_CUBE_COMPATIBLE_BIT;
@@ -4829,7 +4871,13 @@ VkImageView vka_tex_alias_copy(int id, VkCommandBuffer cb, uint8_t dim, uint32_t
         }
         if (old.view || old.img) {
             csa_res *ev = malloc(sizeof *ev);
-            if (ev) { *ev = old; vka_after(vka_fence_last() + 1, csa_free, ev); }
+            if (ev) { *ev = old; vka_after(vka_recorded_fence(), csa_free, ev); }
+            else {
+                vka_queue_idle();
+                if (old.view) vk.vkDestroyImageView(V.dev, old.view, NULL);
+                if (old.img) vk.vkDestroyImage(V.dev, old.img, NULL);
+                if (old.m.dm) vka_imem_free(&old.m);
+            }
         }
         vka_img_barrier(cb, nw.img, VK_IMAGE_ASPECT_COLOR_BIT, VK_IMAGE_LAYOUT_UNDEFINED, VK_IMAGE_LAYOUT_GENERAL);
         g_csa_k[slot] = want;

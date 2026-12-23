@@ -83,6 +83,16 @@ static void session_update(void) {   // g_mu held
     if (!g_s) { static int n; if (n++ < 2) VRED("ADPF session of %d threads not made", g_nt); }
     else VLOG("ADPF session%s: %d threads, target %.2f ms", pipe ? " (graphics pipeline)" : "", g_nt, g_target / 1e6);
 }
+// Prune exited TIDs from g_tid so transient threads cannot exhaust MAXT (16) slots
+static void prune_dead_tids(void) {   // g_mu held
+    int w = 0;
+    for (int i = 0; i < g_nt; i++) {
+        char p[48]; snprintf(p, sizeof p, "/proc/self/task/%d", g_tid[i]);
+        if (!access(p, F_OK)) g_tid[w++] = g_tid[i];
+        else g_dirty = 1;
+    }
+    g_nt = w;
+}
 // The calling thread takes part in frames: into the session (once)
 void vka_perf_thread(int nice) {
     static __thread int in;
@@ -92,6 +102,7 @@ void vka_perf_thread(int nice) {
     if (!avail()) return;
     int32_t t = (int32_t)gettid();
     pthread_mutex_lock(&g_mu);
+    prune_dead_tids();
     int k = 0; while (k < g_nt && g_tid[k] != t) k++;
     if (k == g_nt && g_nt < MAXT) { g_tid[g_nt++] = t; g_dirty = 1; }
     session_update();

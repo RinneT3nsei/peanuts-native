@@ -40,7 +40,7 @@ static int not_placed(const tb_t *t, const char *as) {
 typedef struct { VkBuffer buf; VkDeviceSize off, range; VkFormat fmt; VkBufferView v; uint64_t last; } tview;
 static tview g_v[NVIEW]; static int g_nv; static uint32_t g_vgen;
 static void destroy_view(void *a) { vk.vkDestroyBufferView(V.dev, (VkBufferView)a, NULL); }
-static void retire_view(VkBufferView v) { if (v) vka_after(vka_fence_last(), destroy_view, (void *)v); }
+static void retire_view(VkBufferView v) { if (v) vka_after(vka_recorded_fence(), destroy_view, (void *)v); }
 // DM_VK_TBUF (live; A/B): 1 (default) binds buffer textures as above, 2 leaves the storage texel buffers unbound (shaders read buffer textures but write none), 0 binds none (as before)
 static int tbuf_mode(void) { return VKA_ENV("DM_VK_TBUF", 1); }
 VkBufferView vka_tbuf_view(int id, int writes) {
@@ -82,7 +82,7 @@ VkBufferView vka_tbuf_view(int id, int writes) {
 }
 
 // ---------- Images of buffer textures ----------
-typedef struct { uint64_t addr, bytes, last, copied_frame; uint32_t elems, w, h; int format, is2d, laid, dirty; VkImage img; VkDeviceMemory mem; VkImageView v; } timg;
+typedef struct { uint64_t addr, bytes, last, copied_frame; uint32_t elems, w, h; int format, is2d, laid, dirty; VkImage img; vka_imem m; VkImageView v; } timg;
 static timg g_i[NIMG]; static _Atomic int g_ni;
 void vka_tbuf_wrote(uint64_t addr, uint64_t n) {
     if (!atomic_load_explicit(&g_ni, memory_order_relaxed)) return;
@@ -94,10 +94,19 @@ static void destroy_img(void *a) {
     timg *x = a;
     if (x->v) vk.vkDestroyImageView(V.dev, x->v, NULL);
     if (x->img) vk.vkDestroyImage(V.dev, x->img, NULL);
-    if (x->mem) vk.vkFreeMemory(V.dev, x->mem, NULL);
+    if (x->m.dm) vka_imem_free(&x->m);
     free(x);
 }
-static void retire_img(const timg *x) { timg *c = malloc(sizeof *c); if (!c) return; *c = *x; vka_after(vka_fence_last(), destroy_img, c); }
+static void retire_img(const timg *x) {
+    timg *c = malloc(sizeof *c);
+    if (c) { *c = *x; vka_after(vka_recorded_fence(), destroy_img, c); }
+    else {
+        vka_queue_idle();
+        if (x->v) vk.vkDestroyImageView(V.dev, x->v, NULL);
+        if (x->img) vk.vkDestroyImage(V.dev, x->img, NULL);
+        if (x->m.dm) { vka_imem m = x->m; vka_imem_free(&m); }
+    }
+}
 // The image shapes a buffer texture can be read as: 2D (rows of ROW texels) or 1D, no array, multisample or depth compare
 static int shape(uint8_t dim, int *is2d) {
     if (dim & (DMSH_VK_DIM_ARRAY | DMSH_VK_DIM_MS | DMSH_VK_DIM_DEPTH)) return 0;
@@ -125,14 +134,12 @@ static timg *img_make(const tb_t *t, int is2d) {   // (g_mu held)
                             .flags = mut ? VK_IMAGE_CREATE_MUTABLE_FORMAT_BIT : 0, .imageType = is2d ? VK_IMAGE_TYPE_2D : VK_IMAGE_TYPE_1D,
                             .format = t->f.vk, .extent = {w, h, 1}, .mipLevels = 1, .arrayLayers = 1, .samples = VK_SAMPLE_COUNT_1_BIT, .tiling = VK_IMAGE_TILING_OPTIMAL,
                             .usage = VK_IMAGE_USAGE_SAMPLED_BIT | VK_IMAGE_USAGE_TRANSFER_DST_BIT, .sharingMode = VK_SHARING_MODE_EXCLUSIVE, .initialLayout = VK_IMAGE_LAYOUT_UNDEFINED};
-    timg x = {t->addr, t->bytes, 0, 0, t->elems, w, h, t->format, is2d, 0, 1, VK_NULL_HANDLE, VK_NULL_HANDLE, VK_NULL_HANDLE};
+    timg x = {t->addr, t->bytes, 0, 0, t->elems, w, h, t->format, is2d, 0, 1, VK_NULL_HANDLE, {0}, VK_NULL_HANDLE};
     VkResult r = vk.vkCreateImage(V.dev, &ci, NULL, &x.img);
     if (!r) {
         VkMemoryRequirements mr; vk.vkGetImageMemoryRequirements(V.dev, x.img, &mr);
         uint32_t ty = vka_mem_type(mr.memoryTypeBits, VK_MEMORY_PROPERTY_DEVICE_LOCAL_BIT, 0); if (ty == UINT32_MAX) ty = vka_mem_type(mr.memoryTypeBits, 0, 0);
-        VkMemoryAllocateInfo ai = {VK_STRUCTURE_TYPE_MEMORY_ALLOCATE_INFO, .allocationSize = mr.size, .memoryTypeIndex = ty};
-        r = ty == UINT32_MAX ? VK_ERROR_OUT_OF_DEVICE_MEMORY : vk.vkAllocateMemory(V.dev, &ai, NULL, &x.mem);
-        if (!r) r = vk.vkBindImageMemory(V.dev, x.img, x.mem, 0);
+        r = ty == UINT32_MAX ? VK_ERROR_OUT_OF_DEVICE_MEMORY : vka_imem_bind(x.img, ty, &mr, &x.m);
     }
     if (!r) {
         VkImageViewCreateInfo vi = {VK_STRUCTURE_TYPE_IMAGE_VIEW_CREATE_INFO, .image = x.img, .viewType = is2d ? VK_IMAGE_VIEW_TYPE_2D : VK_IMAGE_VIEW_TYPE_1D, .format = t->f.view,
@@ -141,7 +148,10 @@ static timg *img_make(const tb_t *t, int is2d) {   // (g_mu held)
     }
     if (r) {
         static _Atomic int k; if (atomic_fetch_add(&k, 1) < 8) VRED("buffer texture ID %d (%u elements, VkFormat %d): its %s image %ux%u could not be made (%d): not bound", t->id, t->elems, t->f.vk, is2d ? "2D" : "1D", w, h, r);
-        x.laid = 0; timg *c = malloc(sizeof *c); if (c) { *c = x; destroy_img(c); }
+        x.laid = 0;
+        if (x.v) vk.vkDestroyImageView(V.dev, x.v, NULL);
+        if (x.img) vk.vkDestroyImage(V.dev, x.img, NULL);
+        if (x.m.dm) vka_imem_free(&x.m);
         return NULL;
     }
     int slot = g_ni < NIMG ? g_ni++ : 0;

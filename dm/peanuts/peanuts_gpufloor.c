@@ -22,6 +22,7 @@
 #include <time.h>
 #include <unistd.h>
 #include <pthread.h>
+#include <stdatomic.h>
 
 #include "../host/dm.h"
 #define PLOG(...) LOG("[peanuts] " __VA_ARGS__)
@@ -46,8 +47,8 @@ static uint64_t mono_ns(void) { struct timespec t; clock_gettime(CLOCK_MONOTONIC
 static int env_int(const char *k, int def) { const char *e = getenv(k); return e && *e ? atoi(e) : def; }
 
 static pthread_mutex_t g_mu = PTHREAD_MUTEX_INITIALIZER;
-static int g_state;   // 0 not set up, 1 ready, -1 off (switched off, or set-up failed)
-static int g_fd = -1; static unsigned g_ctx, g_buf_id; static uint64_t g_buf_va; static uint64_t g_last_ns, g_beats, g_fail;
+static _Atomic int g_state;   // 0 not set up, 1 ready, -1 off (switched off, or set-up failed)
+static int g_fd = -1; static unsigned g_ctx, g_buf_id; static uint64_t g_buf_va; static _Atomic uint64_t g_last_ns; static uint64_t g_beats, g_fail;
 
 static int setup(void) {
     if (!env_int("PN_GPU_FLOOR_BEAT", 1)) { PLOG("GPU clock floor beat: off (PN_GPU_FLOOR_BEAT=0)"); return -1; }
@@ -69,7 +70,7 @@ static int setup(void) {
     r = ioc(g_fd, PN_KGSL_SETPROPERTY, &sp);
     if (r) { PLOG("GPU clock floor beat: the constraint was refused (%d): off", r); goto fail; }
     PLOG("GPU clock floor beat: kernel context %u with KGSL_CONTEXT_PWR_CONSTRAINT, highest clock; one CP_NOP per replayed submission, at most every %d ms (PN_GPU_FLOOR_BEAT=0: off)",
-         g_ctx, env_int("PN_GPU_FLOOR_BEAT_MS", 8));
+         g_ctx, env_int("PN_GPU_FLOOR_BEAT_MS", 30));
     return 1;
 fail:
     close(g_fd); g_fd = -1;   // (closing the descriptor destroys its context and frees its memory)
@@ -81,17 +82,25 @@ fail:
 // only while the beat is on: read here with getenv at every submission, the two scans were about 4 % of the replay thread in Rhythm Heaven Groove's RPG mode
 // (about 24 submissions a frame). Off, the floor lapses within the kernel's interval
 void peanuts_gpu_floor_beat(int pct, int ms) {
-    if (pct <= 0 || g_state < 0) return;
+    int st = atomic_load_explicit(&g_state, memory_order_acquire);
+    if (pct <= 0 || st < 0) return;
     uint64_t now = mono_ns();
-    if (g_state && now - g_last_ns < (uint64_t)ms * 1000000ull) return;
+    if (st > 0 && now - atomic_load_explicit(&g_last_ns, memory_order_relaxed) < (uint64_t)ms * 1000000ull) return;
     pthread_mutex_lock(&g_mu);
-    if (!g_state) g_state = setup();
-    if (g_state > 0) {
+    st = atomic_load_explicit(&g_state, memory_order_relaxed);
+    if (!st) { st = setup(); atomic_store_explicit(&g_state, st, memory_order_release); }
+    if (st > 0) {
         struct pn_kgsl_command_object o = {0, g_buf_va, 4, PN_CMDLIST_IB, g_buf_id};
         struct pn_kgsl_gpu_command gc = {0}; gc.flags = PN_PWR_CONSTRAINT; gc.cmdlist = (uint64_t)(uintptr_t)&o; gc.cmdsize = sizeof o; gc.numcmds = 1; gc.context_id = g_ctx;
         int r = ioc(g_fd, PN_KGSL_GPU_COMMAND, &gc);
-        g_last_ns = now;
-        if (r) { if (g_fail++ < 4) PLOG("GPU clock floor beat: submit refused (%d)%s", r, g_fail >= 4 ? ": off" : ""); if (g_fail >= 4) g_state = -1; }
+        atomic_store_explicit(&g_last_ns, now, memory_order_relaxed);
+        if (r) {
+            if (g_fail++ < 4) PLOG("GPU clock floor beat: submit refused (%d)%s", r, g_fail >= 4 ? ": off" : "");
+            if (g_fail >= 4) {
+                if (g_fd >= 0) { close(g_fd); g_fd = -1; }
+                atomic_store_explicit(&g_state, -1, memory_order_release);
+            }
+        }
         else if (++g_beats == 1) PLOG("GPU clock floor beat: first command submitted (timestamp %u)", gc.timestamp);
     }
     pthread_mutex_unlock(&g_mu);

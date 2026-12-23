@@ -56,12 +56,5 @@ final class CrtFilter {
         for (int i = 0; i < MODES.length; i++) { RadioButton b = new RadioButton(c); b.setText(MODES[i]); b.setId(3400 + i); g.addView(b); if (i == mode(c, titleId)) b.setChecked(true); }
         g.setOnCheckedChangeListener((gr, id) -> mode(c, titleId, id - 3400));
         box.addView(g);
-        if (dev.peanuts.CompanionCrt.supported()) {   // the bottom screen's companion page, live (dev.peanuts.CompanionPage follows it)
-            android.widget.CheckBox b = new android.widget.CheckBox(c);
-            b.setText("Also on the bottom screen (the companion)");
-            b.setChecked(bottom(c));
-            b.setOnCheckedChangeListener((v, on) -> bottom(c, on));
-            box.addView(b);
-        }
     }
 }

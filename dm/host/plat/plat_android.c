@@ -411,8 +411,17 @@ static struct { int sig; void (*fn)(void *); void *ctx; } g_sigs[8]; static _Ato
 static void on_sig_pipe(int sig) { int e = errno; uint8_t b = (uint8_t)sig; if (write(g_sigpipe[1], &b, 1)) {} errno = e; }
 static void *sig_run(void *p) {
     (void)p; plat_thread_set_name("dm signals");
-    for (uint8_t b; read(g_sigpipe[0], &b, 1) == 1 || errno == EINTR;)
-        for (int i = 0; i < atomic_load(&g_nsigs); i++) if (g_sigs[i].sig == b) g_sigs[i].fn(g_sigs[i].ctx);
+    for (;;) {
+        uint8_t b = 0;
+        ssize_t r = read(g_sigpipe[0], &b, 1);
+        if (r == 1) {
+            for (int i = 0; i < atomic_load(&g_nsigs); i++) if (g_sigs[i].sig == b) g_sigs[i].fn(g_sigs[i].ctx);
+        } else if (r < 0 && errno == EINTR) {
+            continue;
+        } else {
+            break;
+        }
+    }
     return NULL;
 }
 void plat_on_signal(int sig, void (*fn)(void *), void *ctx) {
@@ -944,6 +953,48 @@ static const uint32_t K[64] = {
     0xe49b69c1, 0xefbe4786, 0x0fc19dc6, 0x240ca1cc, 0x2de92c6f, 0x4a7484aa, 0x5cb0a9dc, 0x76f988da, 0x983e5152, 0xa831c66d, 0xb00327c8, 0xbf597fc7, 0xc6e00bf3, 0xd5a79147, 0x06ca6351, 0x14292967,
     0x27b70a85, 0x2e1b2138, 0x4d2c6dfc, 0x53380d13, 0x650a7354, 0x766a0abb, 0x81c2c92e, 0x92722c85, 0xa2bfe8a1, 0xa81a664b, 0xc24b8b70, 0xc76c51a3, 0xd192e819, 0xd6990624, 0xf40e3585, 0x106aa070,
     0x19a4c116, 0x1e376c08, 0x2748774c, 0x34b0bcb5, 0x391c0cb3, 0x4ed8aa4a, 0x5b9cca4f, 0x682e6ff3, 0x748f82ee, 0x78a5636f, 0x84c87814, 0x8cc70208, 0x90befffa, 0xa4506ceb, 0xbef9a3f7, 0xc67178f2};
+#if defined(__ARM_FEATURE_SHA2)
+#include <arm_neon.h>
+static void sha_block(sha_state *s, const uint8_t *p) {
+    uint32x4_t abcd = vld1q_u32(s->h);
+    uint32x4_t efgh = vld1q_u32(s->h + 4);
+    uint32x4_t abcd_orig = abcd, efgh_orig = efgh;
+    uint32x4_t m0 = vreinterpretq_u32_u8(vrev32q_u8(vld1q_u8(p)));
+    uint32x4_t m1 = vreinterpretq_u32_u8(vrev32q_u8(vld1q_u8(p + 16)));
+    uint32x4_t m2 = vreinterpretq_u32_u8(vrev32q_u8(vld1q_u8(p + 32)));
+    uint32x4_t m3 = vreinterpretq_u32_u8(vrev32q_u8(vld1q_u8(p + 48)));
+    uint32x4_t tmp, k;
+#define SHA256_ROUND(msg, ki) do { \
+    k = vaddq_u32((msg), vld1q_u32(K + (ki))); \
+    tmp = abcd; \
+    abcd = vsha256hq_u32(abcd, efgh, k); \
+    efgh = vsha256h2q_u32(efgh, tmp, k); \
+} while (0)
+#define SHA256_SCHED(m0_, m1_, m2_, m3_) do { \
+    (m0_) = vsha256su1q_u32(vsha256su0q_u32((m0_), (m1_)), (m2_), (m3_)); \
+} while (0)
+    SHA256_ROUND(m0, 0);  SHA256_SCHED(m0, m1, m2, m3);
+    SHA256_ROUND(m1, 4);  SHA256_SCHED(m1, m2, m3, m0);
+    SHA256_ROUND(m2, 8);  SHA256_SCHED(m2, m3, m0, m1);
+    SHA256_ROUND(m3, 12); SHA256_SCHED(m3, m0, m1, m2);
+    SHA256_ROUND(m0, 16); SHA256_SCHED(m0, m1, m2, m3);
+    SHA256_ROUND(m1, 20); SHA256_SCHED(m1, m2, m3, m0);
+    SHA256_ROUND(m2, 24); SHA256_SCHED(m2, m3, m0, m1);
+    SHA256_ROUND(m3, 28); SHA256_SCHED(m3, m0, m1, m2);
+    SHA256_ROUND(m0, 32); SHA256_SCHED(m0, m1, m2, m3);
+    SHA256_ROUND(m1, 36); SHA256_SCHED(m1, m2, m3, m0);
+    SHA256_ROUND(m2, 40); SHA256_SCHED(m2, m3, m0, m1);
+    SHA256_ROUND(m3, 44); SHA256_SCHED(m3, m0, m1, m2);
+    SHA256_ROUND(m0, 48);
+    SHA256_ROUND(m1, 52);
+    SHA256_ROUND(m2, 56);
+    SHA256_ROUND(m3, 60);
+#undef SHA256_ROUND
+#undef SHA256_SCHED
+    vst1q_u32(s->h, vaddq_u32(abcd, abcd_orig));
+    vst1q_u32(s->h + 4, vaddq_u32(efgh, efgh_orig));
+}
+#else
 #define ROR(x, n) ((x) >> (n) | (x) << (32 - (n)))
 static void sha_block(sha_state *s, const uint8_t *p) {
     uint32_t w[64], a = s->h[0], b = s->h[1], c = s->h[2], d = s->h[3], e = s->h[4], f = s->h[5], g = s->h[6], h = s->h[7];
@@ -958,6 +1009,7 @@ static void sha_block(sha_state *s, const uint8_t *p) {
     }
     s->h[0] += a; s->h[1] += b; s->h[2] += c; s->h[3] += d; s->h[4] += e; s->h[5] += f; s->h[6] += g; s->h[7] += h;
 }
+#endif
 void plat_sha256_init(plat_sha256_t *c) {
     static const uint32_t iv[8] = {0x6a09e667, 0xbb67ae85, 0x3c6ef372, 0xa54ff53a, 0x510e527f, 0x9b05688c, 0x1f83d9ab, 0x5be0cd19};
     sha_state *s = (sha_state *)c; memcpy(s->h, iv, sizeof iv); s->len = 0; s->nbuf = 0;

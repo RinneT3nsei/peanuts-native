@@ -3,14794 +3,14794 @@
     .arch_extension lse
     .text
     .p2align 2
-    .globl _nvnth_0
-_nvnth_0:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_0
+nvnth_0:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #0
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_1
-_nvnth_1:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_1
+nvnth_1:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #16
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_2
-_nvnth_2:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_2
+nvnth_2:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #32
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_3
-_nvnth_3:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_3
+nvnth_3:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #48
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_4
-_nvnth_4:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_4
+nvnth_4:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #64
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_5
-_nvnth_5:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_5
+nvnth_5:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #80
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_6
-_nvnth_6:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_6
+nvnth_6:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #96
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_7
-_nvnth_7:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_7
+nvnth_7:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #112
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_8
-_nvnth_8:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_8
+nvnth_8:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #128
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_9
-_nvnth_9:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_9
+nvnth_9:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #144
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_10
-_nvnth_10:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_10
+nvnth_10:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #160
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_11
-_nvnth_11:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_11
+nvnth_11:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #176
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_12
-_nvnth_12:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_12
+nvnth_12:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #192
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_13
-_nvnth_13:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_13
+nvnth_13:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #208
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_14
-_nvnth_14:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_14
+nvnth_14:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #224
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_15
-_nvnth_15:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_15
+nvnth_15:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #240
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_16
-_nvnth_16:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_16
+nvnth_16:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #256
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_17
-_nvnth_17:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_17
+nvnth_17:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #272
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_18
-_nvnth_18:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_18
+nvnth_18:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #288
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_19
-_nvnth_19:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_19
+nvnth_19:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #304
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_20
-_nvnth_20:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_20
+nvnth_20:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #320
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_21
-_nvnth_21:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_21
+nvnth_21:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #336
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_22
-_nvnth_22:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_22
+nvnth_22:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #352
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_23
-_nvnth_23:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_23
+nvnth_23:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #368
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_24
-_nvnth_24:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_24
+nvnth_24:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #384
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_25
-_nvnth_25:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_25
+nvnth_25:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #400
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_26
-_nvnth_26:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_26
+nvnth_26:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #416
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_27
-_nvnth_27:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_27
+nvnth_27:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #432
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_28
-_nvnth_28:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_28
+nvnth_28:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #448
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_29
-_nvnth_29:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_29
+nvnth_29:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #464
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_30
-_nvnth_30:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_30
+nvnth_30:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #480
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_31
-_nvnth_31:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_31
+nvnth_31:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #496
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_32
-_nvnth_32:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_32
+nvnth_32:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #512
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_33
-_nvnth_33:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_33
+nvnth_33:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #528
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_34
-_nvnth_34:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_34
+nvnth_34:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #544
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_35
-_nvnth_35:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_35
+nvnth_35:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #560
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_36
-_nvnth_36:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_36
+nvnth_36:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #576
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_37
-_nvnth_37:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_37
+nvnth_37:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #592
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_38
-_nvnth_38:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_38
+nvnth_38:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #608
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_39
-_nvnth_39:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_39
+nvnth_39:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #624
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_40
-_nvnth_40:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_40
+nvnth_40:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #640
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_41
-_nvnth_41:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_41
+nvnth_41:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #656
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_42
-_nvnth_42:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_42
+nvnth_42:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #672
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_43
-_nvnth_43:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_43
+nvnth_43:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #688
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_44
-_nvnth_44:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_44
+nvnth_44:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #704
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_45
-_nvnth_45:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_45
+nvnth_45:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #720
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_46
-_nvnth_46:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_46
+nvnth_46:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #736
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_47
-_nvnth_47:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_47
+nvnth_47:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #752
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_48
-_nvnth_48:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_48
+nvnth_48:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #768
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_49
-_nvnth_49:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_49
+nvnth_49:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #784
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_50
-_nvnth_50:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_50
+nvnth_50:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #800
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_51
-_nvnth_51:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_51
+nvnth_51:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #816
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_52
-_nvnth_52:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_52
+nvnth_52:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #832
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_53
-_nvnth_53:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_53
+nvnth_53:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #848
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_54
-_nvnth_54:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_54
+nvnth_54:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #864
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_55
-_nvnth_55:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_55
+nvnth_55:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #880
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_56
-_nvnth_56:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_56
+nvnth_56:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #896
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_57
-_nvnth_57:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_57
+nvnth_57:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #912
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_58
-_nvnth_58:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_58
+nvnth_58:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #928
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_59
-_nvnth_59:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_59
+nvnth_59:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #944
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_60
-_nvnth_60:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_60
+nvnth_60:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #960
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_61
-_nvnth_61:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_61
+nvnth_61:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #976
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_62
-_nvnth_62:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_62
+nvnth_62:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #992
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_63
-_nvnth_63:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_63
+nvnth_63:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #1008
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_64
-_nvnth_64:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_64
+nvnth_64:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #1024
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_65
-_nvnth_65:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_65
+nvnth_65:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #1040
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_66
-_nvnth_66:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_66
+nvnth_66:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #1056
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_67
-_nvnth_67:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_67
+nvnth_67:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #1072
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_68
-_nvnth_68:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_68
+nvnth_68:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #1088
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_69
-_nvnth_69:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_69
+nvnth_69:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #1104
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_70
-_nvnth_70:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_70
+nvnth_70:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #1120
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_71
-_nvnth_71:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_71
+nvnth_71:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #1136
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_72
-_nvnth_72:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_72
+nvnth_72:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #1152
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_73
-_nvnth_73:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_73
+nvnth_73:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #1168
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_74
-_nvnth_74:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_74
+nvnth_74:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #1184
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_75
-_nvnth_75:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_75
+nvnth_75:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #1200
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_76
-_nvnth_76:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_76
+nvnth_76:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #1216
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_77
-_nvnth_77:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_77
+nvnth_77:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #1232
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_78
-_nvnth_78:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_78
+nvnth_78:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #1248
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_79
-_nvnth_79:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_79
+nvnth_79:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #1264
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_80
-_nvnth_80:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_80
+nvnth_80:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #1280
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_81
-_nvnth_81:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_81
+nvnth_81:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #1296
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_82
-_nvnth_82:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_82
+nvnth_82:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #1312
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_83
-_nvnth_83:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_83
+nvnth_83:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #1328
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_84
-_nvnth_84:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_84
+nvnth_84:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #1344
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_85
-_nvnth_85:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_85
+nvnth_85:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #1360
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_86
-_nvnth_86:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_86
+nvnth_86:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #1376
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_87
-_nvnth_87:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_87
+nvnth_87:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #1392
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_88
-_nvnth_88:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_88
+nvnth_88:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #1408
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_89
-_nvnth_89:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_89
+nvnth_89:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #1424
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_90
-_nvnth_90:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_90
+nvnth_90:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #1440
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_91
-_nvnth_91:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_91
+nvnth_91:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #1456
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_92
-_nvnth_92:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_92
+nvnth_92:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #1472
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_93
-_nvnth_93:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_93
+nvnth_93:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #1488
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_94
-_nvnth_94:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_94
+nvnth_94:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #1504
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_95
-_nvnth_95:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_95
+nvnth_95:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #1520
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_96
-_nvnth_96:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_96
+nvnth_96:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #1536
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_97
-_nvnth_97:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_97
+nvnth_97:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #1552
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_98
-_nvnth_98:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_98
+nvnth_98:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #1568
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_99
-_nvnth_99:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_99
+nvnth_99:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #1584
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_100
-_nvnth_100:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_100
+nvnth_100:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #1600
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_101
-_nvnth_101:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_101
+nvnth_101:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #1616
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_102
-_nvnth_102:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_102
+nvnth_102:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #1632
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_103
-_nvnth_103:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_103
+nvnth_103:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #1648
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_104
-_nvnth_104:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_104
+nvnth_104:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #1664
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_105
-_nvnth_105:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_105
+nvnth_105:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #1680
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_106
-_nvnth_106:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_106
+nvnth_106:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #1696
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_107
-_nvnth_107:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_107
+nvnth_107:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #1712
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_108
-_nvnth_108:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_108
+nvnth_108:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #1728
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_109
-_nvnth_109:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_109
+nvnth_109:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #1744
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_110
-_nvnth_110:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_110
+nvnth_110:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #1760
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_111
-_nvnth_111:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_111
+nvnth_111:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #1776
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_112
-_nvnth_112:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_112
+nvnth_112:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #1792
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_113
-_nvnth_113:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_113
+nvnth_113:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #1808
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_114
-_nvnth_114:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_114
+nvnth_114:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #1824
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_115
-_nvnth_115:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_115
+nvnth_115:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #1840
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_116
-_nvnth_116:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_116
+nvnth_116:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #1856
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_117
-_nvnth_117:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_117
+nvnth_117:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #1872
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_118
-_nvnth_118:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_118
+nvnth_118:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #1888
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_119
-_nvnth_119:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_119
+nvnth_119:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #1904
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_120
-_nvnth_120:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_120
+nvnth_120:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #1920
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_121
-_nvnth_121:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_121
+nvnth_121:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #1936
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_122
-_nvnth_122:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_122
+nvnth_122:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #1952
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_123
-_nvnth_123:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_123
+nvnth_123:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #1968
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_124
-_nvnth_124:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_124
+nvnth_124:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #1984
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_125
-_nvnth_125:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_125
+nvnth_125:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #2000
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_126
-_nvnth_126:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_126
+nvnth_126:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #2016
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_127
-_nvnth_127:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_127
+nvnth_127:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #2032
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_128
-_nvnth_128:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_128
+nvnth_128:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #2048
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_129
-_nvnth_129:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_129
+nvnth_129:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #2064
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_130
-_nvnth_130:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_130
+nvnth_130:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #2080
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_131
-_nvnth_131:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_131
+nvnth_131:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #2096
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_132
-_nvnth_132:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_132
+nvnth_132:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #2112
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_133
-_nvnth_133:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_133
+nvnth_133:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #2128
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_134
-_nvnth_134:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_134
+nvnth_134:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #2144
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_135
-_nvnth_135:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_135
+nvnth_135:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #2160
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_136
-_nvnth_136:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_136
+nvnth_136:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #2176
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_137
-_nvnth_137:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_137
+nvnth_137:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #2192
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_138
-_nvnth_138:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_138
+nvnth_138:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #2208
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_139
-_nvnth_139:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_139
+nvnth_139:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #2224
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_140
-_nvnth_140:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_140
+nvnth_140:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #2240
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_141
-_nvnth_141:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_141
+nvnth_141:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #2256
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_142
-_nvnth_142:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_142
+nvnth_142:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #2272
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_143
-_nvnth_143:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_143
+nvnth_143:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #2288
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_144
-_nvnth_144:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_144
+nvnth_144:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #2304
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_145
-_nvnth_145:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_145
+nvnth_145:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #2320
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_146
-_nvnth_146:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_146
+nvnth_146:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #2336
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_147
-_nvnth_147:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_147
+nvnth_147:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #2352
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_148
-_nvnth_148:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_148
+nvnth_148:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #2368
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_149
-_nvnth_149:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_149
+nvnth_149:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #2384
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_150
-_nvnth_150:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_150
+nvnth_150:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #2400
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_151
-_nvnth_151:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_151
+nvnth_151:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #2416
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_152
-_nvnth_152:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_152
+nvnth_152:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #2432
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_153
-_nvnth_153:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_153
+nvnth_153:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #2448
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_154
-_nvnth_154:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_154
+nvnth_154:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #2464
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_155
-_nvnth_155:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_155
+nvnth_155:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #2480
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_156
-_nvnth_156:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_156
+nvnth_156:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #2496
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_157
-_nvnth_157:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_157
+nvnth_157:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #2512
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_158
-_nvnth_158:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_158
+nvnth_158:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #2528
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_159
-_nvnth_159:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_159
+nvnth_159:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #2544
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_160
-_nvnth_160:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_160
+nvnth_160:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #2560
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_161
-_nvnth_161:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_161
+nvnth_161:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #2576
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_162
-_nvnth_162:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_162
+nvnth_162:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #2592
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_163
-_nvnth_163:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_163
+nvnth_163:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #2608
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_164
-_nvnth_164:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_164
+nvnth_164:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #2624
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_165
-_nvnth_165:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_165
+nvnth_165:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #2640
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_166
-_nvnth_166:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_166
+nvnth_166:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #2656
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_167
-_nvnth_167:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_167
+nvnth_167:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #2672
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_168
-_nvnth_168:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_168
+nvnth_168:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #2688
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_169
-_nvnth_169:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_169
+nvnth_169:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #2704
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_170
-_nvnth_170:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_170
+nvnth_170:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #2720
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_171
-_nvnth_171:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_171
+nvnth_171:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #2736
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_172
-_nvnth_172:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_172
+nvnth_172:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #2752
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_173
-_nvnth_173:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_173
+nvnth_173:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #2768
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_174
-_nvnth_174:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_174
+nvnth_174:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #2784
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_175
-_nvnth_175:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_175
+nvnth_175:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #2800
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_176
-_nvnth_176:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_176
+nvnth_176:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #2816
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_177
-_nvnth_177:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_177
+nvnth_177:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #2832
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_178
-_nvnth_178:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_178
+nvnth_178:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #2848
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_179
-_nvnth_179:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_179
+nvnth_179:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #2864
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_180
-_nvnth_180:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_180
+nvnth_180:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #2880
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_181
-_nvnth_181:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_181
+nvnth_181:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #2896
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_182
-_nvnth_182:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_182
+nvnth_182:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #2912
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_183
-_nvnth_183:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_183
+nvnth_183:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #2928
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_184
-_nvnth_184:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_184
+nvnth_184:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #2944
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_185
-_nvnth_185:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_185
+nvnth_185:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #2960
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_186
-_nvnth_186:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_186
+nvnth_186:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #2976
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_187
-_nvnth_187:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_187
+nvnth_187:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #2992
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_188
-_nvnth_188:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_188
+nvnth_188:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #3008
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_189
-_nvnth_189:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_189
+nvnth_189:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #3024
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_190
-_nvnth_190:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_190
+nvnth_190:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #3040
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_191
-_nvnth_191:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_191
+nvnth_191:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #3056
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_192
-_nvnth_192:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_192
+nvnth_192:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #3072
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_193
-_nvnth_193:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_193
+nvnth_193:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #3088
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_194
-_nvnth_194:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_194
+nvnth_194:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #3104
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_195
-_nvnth_195:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_195
+nvnth_195:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #3120
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_196
-_nvnth_196:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_196
+nvnth_196:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #3136
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_197
-_nvnth_197:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_197
+nvnth_197:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #3152
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_198
-_nvnth_198:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_198
+nvnth_198:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #3168
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_199
-_nvnth_199:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_199
+nvnth_199:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #3184
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_200
-_nvnth_200:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_200
+nvnth_200:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #3200
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_201
-_nvnth_201:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_201
+nvnth_201:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #3216
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_202
-_nvnth_202:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_202
+nvnth_202:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #3232
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_203
-_nvnth_203:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_203
+nvnth_203:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #3248
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_204
-_nvnth_204:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_204
+nvnth_204:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #3264
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_205
-_nvnth_205:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_205
+nvnth_205:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #3280
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_206
-_nvnth_206:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_206
+nvnth_206:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #3296
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_207
-_nvnth_207:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_207
+nvnth_207:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #3312
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_208
-_nvnth_208:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_208
+nvnth_208:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #3328
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_209
-_nvnth_209:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_209
+nvnth_209:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #3344
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_210
-_nvnth_210:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_210
+nvnth_210:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #3360
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_211
-_nvnth_211:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_211
+nvnth_211:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #3376
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_212
-_nvnth_212:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_212
+nvnth_212:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #3392
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_213
-_nvnth_213:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_213
+nvnth_213:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #3408
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_214
-_nvnth_214:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_214
+nvnth_214:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #3424
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_215
-_nvnth_215:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_215
+nvnth_215:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #3440
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_216
-_nvnth_216:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_216
+nvnth_216:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #3456
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_217
-_nvnth_217:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_217
+nvnth_217:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #3472
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_218
-_nvnth_218:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_218
+nvnth_218:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #3488
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_219
-_nvnth_219:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_219
+nvnth_219:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #3504
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_220
-_nvnth_220:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_220
+nvnth_220:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #3520
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_221
-_nvnth_221:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_221
+nvnth_221:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #3536
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_222
-_nvnth_222:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_222
+nvnth_222:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #3552
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_223
-_nvnth_223:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_223
+nvnth_223:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #3568
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_224
-_nvnth_224:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_224
+nvnth_224:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #3584
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_225
-_nvnth_225:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_225
+nvnth_225:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #3600
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_226
-_nvnth_226:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_226
+nvnth_226:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #3616
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_227
-_nvnth_227:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_227
+nvnth_227:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #3632
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_228
-_nvnth_228:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_228
+nvnth_228:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #3648
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_229
-_nvnth_229:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_229
+nvnth_229:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #3664
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_230
-_nvnth_230:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_230
+nvnth_230:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #3680
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_231
-_nvnth_231:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_231
+nvnth_231:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #3696
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_232
-_nvnth_232:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_232
+nvnth_232:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #3712
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_233
-_nvnth_233:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_233
+nvnth_233:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #3728
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_234
-_nvnth_234:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_234
+nvnth_234:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #3744
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_235
-_nvnth_235:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_235
+nvnth_235:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #3760
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_236
-_nvnth_236:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_236
+nvnth_236:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #3776
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_237
-_nvnth_237:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_237
+nvnth_237:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #3792
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_238
-_nvnth_238:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_238
+nvnth_238:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #3808
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_239
-_nvnth_239:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_239
+nvnth_239:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #3824
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_240
-_nvnth_240:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_240
+nvnth_240:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #3840
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_241
-_nvnth_241:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_241
+nvnth_241:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #3856
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_242
-_nvnth_242:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_242
+nvnth_242:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #3872
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_243
-_nvnth_243:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_243
+nvnth_243:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #3888
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_244
-_nvnth_244:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_244
+nvnth_244:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #3904
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_245
-_nvnth_245:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_245
+nvnth_245:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #3920
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_246
-_nvnth_246:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_246
+nvnth_246:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #3936
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_247
-_nvnth_247:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_247
+nvnth_247:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #3952
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_248
-_nvnth_248:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_248
+nvnth_248:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #3968
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_249
-_nvnth_249:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_249
+nvnth_249:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #3984
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_250
-_nvnth_250:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_250
+nvnth_250:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #4000
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_251
-_nvnth_251:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_251
+nvnth_251:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #4016
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_252
-_nvnth_252:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_252
+nvnth_252:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #4032
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_253
-_nvnth_253:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_253
+nvnth_253:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #4048
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_254
-_nvnth_254:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_254
+nvnth_254:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #4064
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_255
-_nvnth_255:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_255
+nvnth_255:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #4080
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_256
-_nvnth_256:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_256
+nvnth_256:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #4096
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_257
-_nvnth_257:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_257
+nvnth_257:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #4112
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_258
-_nvnth_258:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_258
+nvnth_258:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #4128
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_259
-_nvnth_259:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_259
+nvnth_259:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #4144
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_260
-_nvnth_260:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_260
+nvnth_260:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #4160
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_261
-_nvnth_261:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_261
+nvnth_261:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #4176
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_262
-_nvnth_262:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_262
+nvnth_262:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #4192
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_263
-_nvnth_263:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_263
+nvnth_263:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #4208
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_264
-_nvnth_264:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_264
+nvnth_264:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #4224
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_265
-_nvnth_265:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_265
+nvnth_265:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #4240
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_266
-_nvnth_266:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_266
+nvnth_266:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #4256
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_267
-_nvnth_267:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_267
+nvnth_267:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #4272
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_268
-_nvnth_268:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_268
+nvnth_268:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #4288
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_269
-_nvnth_269:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_269
+nvnth_269:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #4304
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_270
-_nvnth_270:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_270
+nvnth_270:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #4320
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_271
-_nvnth_271:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_271
+nvnth_271:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #4336
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_272
-_nvnth_272:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_272
+nvnth_272:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #4352
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_273
-_nvnth_273:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_273
+nvnth_273:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #4368
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_274
-_nvnth_274:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_274
+nvnth_274:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #4384
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_275
-_nvnth_275:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_275
+nvnth_275:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #4400
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_276
-_nvnth_276:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_276
+nvnth_276:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #4416
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_277
-_nvnth_277:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_277
+nvnth_277:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #4432
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_278
-_nvnth_278:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_278
+nvnth_278:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #4448
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_279
-_nvnth_279:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_279
+nvnth_279:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #4464
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_280
-_nvnth_280:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_280
+nvnth_280:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #4480
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_281
-_nvnth_281:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_281
+nvnth_281:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #4496
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_282
-_nvnth_282:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_282
+nvnth_282:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #4512
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_283
-_nvnth_283:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_283
+nvnth_283:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #4528
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_284
-_nvnth_284:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_284
+nvnth_284:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #4544
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_285
-_nvnth_285:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_285
+nvnth_285:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #4560
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_286
-_nvnth_286:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_286
+nvnth_286:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #4576
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_287
-_nvnth_287:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_287
+nvnth_287:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #4592
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_288
-_nvnth_288:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_288
+nvnth_288:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #4608
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_289
-_nvnth_289:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_289
+nvnth_289:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #4624
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_290
-_nvnth_290:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_290
+nvnth_290:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #4640
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_291
-_nvnth_291:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_291
+nvnth_291:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #4656
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_292
-_nvnth_292:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_292
+nvnth_292:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #4672
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_293
-_nvnth_293:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_293
+nvnth_293:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #4688
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_294
-_nvnth_294:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_294
+nvnth_294:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #4704
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_295
-_nvnth_295:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_295
+nvnth_295:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #4720
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_296
-_nvnth_296:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_296
+nvnth_296:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #4736
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_297
-_nvnth_297:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_297
+nvnth_297:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #4752
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_298
-_nvnth_298:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_298
+nvnth_298:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #4768
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_299
-_nvnth_299:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_299
+nvnth_299:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #4784
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_300
-_nvnth_300:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_300
+nvnth_300:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #4800
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_301
-_nvnth_301:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_301
+nvnth_301:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #4816
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_302
-_nvnth_302:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_302
+nvnth_302:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #4832
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_303
-_nvnth_303:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_303
+nvnth_303:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #4848
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_304
-_nvnth_304:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_304
+nvnth_304:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #4864
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_305
-_nvnth_305:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_305
+nvnth_305:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #4880
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_306
-_nvnth_306:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_306
+nvnth_306:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #4896
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_307
-_nvnth_307:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_307
+nvnth_307:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #4912
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_308
-_nvnth_308:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_308
+nvnth_308:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #4928
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_309
-_nvnth_309:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_309
+nvnth_309:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #4944
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_310
-_nvnth_310:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_310
+nvnth_310:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #4960
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_311
-_nvnth_311:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_311
+nvnth_311:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #4976
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_312
-_nvnth_312:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_312
+nvnth_312:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #4992
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_313
-_nvnth_313:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_313
+nvnth_313:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #5008
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_314
-_nvnth_314:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_314
+nvnth_314:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #5024
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_315
-_nvnth_315:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_315
+nvnth_315:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #5040
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_316
-_nvnth_316:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_316
+nvnth_316:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #5056
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_317
-_nvnth_317:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_317
+nvnth_317:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #5072
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_318
-_nvnth_318:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_318
+nvnth_318:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #5088
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_319
-_nvnth_319:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_319
+nvnth_319:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #5104
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_320
-_nvnth_320:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_320
+nvnth_320:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #5120
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_321
-_nvnth_321:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_321
+nvnth_321:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #5136
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_322
-_nvnth_322:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_322
+nvnth_322:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #5152
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_323
-_nvnth_323:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_323
+nvnth_323:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #5168
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_324
-_nvnth_324:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_324
+nvnth_324:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #5184
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_325
-_nvnth_325:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_325
+nvnth_325:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #5200
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_326
-_nvnth_326:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_326
+nvnth_326:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #5216
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_327
-_nvnth_327:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_327
+nvnth_327:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #5232
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_328
-_nvnth_328:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_328
+nvnth_328:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #5248
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_329
-_nvnth_329:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_329
+nvnth_329:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #5264
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_330
-_nvnth_330:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_330
+nvnth_330:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #5280
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_331
-_nvnth_331:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_331
+nvnth_331:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #5296
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_332
-_nvnth_332:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_332
+nvnth_332:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #5312
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_333
-_nvnth_333:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_333
+nvnth_333:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #5328
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_334
-_nvnth_334:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_334
+nvnth_334:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #5344
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_335
-_nvnth_335:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_335
+nvnth_335:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #5360
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_336
-_nvnth_336:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_336
+nvnth_336:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #5376
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_337
-_nvnth_337:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_337
+nvnth_337:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #5392
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_338
-_nvnth_338:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_338
+nvnth_338:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #5408
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_339
-_nvnth_339:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_339
+nvnth_339:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #5424
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_340
-_nvnth_340:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_340
+nvnth_340:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #5440
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_341
-_nvnth_341:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_341
+nvnth_341:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #5456
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_342
-_nvnth_342:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_342
+nvnth_342:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #5472
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_343
-_nvnth_343:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_343
+nvnth_343:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #5488
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_344
-_nvnth_344:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_344
+nvnth_344:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #5504
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_345
-_nvnth_345:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_345
+nvnth_345:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #5520
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_346
-_nvnth_346:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_346
+nvnth_346:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #5536
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_347
-_nvnth_347:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_347
+nvnth_347:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #5552
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_348
-_nvnth_348:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_348
+nvnth_348:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #5568
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_349
-_nvnth_349:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_349
+nvnth_349:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #5584
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_350
-_nvnth_350:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_350
+nvnth_350:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #5600
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_351
-_nvnth_351:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_351
+nvnth_351:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #5616
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_352
-_nvnth_352:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_352
+nvnth_352:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #5632
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_353
-_nvnth_353:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_353
+nvnth_353:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #5648
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_354
-_nvnth_354:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_354
+nvnth_354:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #5664
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_355
-_nvnth_355:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_355
+nvnth_355:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #5680
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_356
-_nvnth_356:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_356
+nvnth_356:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #5696
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_357
-_nvnth_357:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_357
+nvnth_357:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #5712
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_358
-_nvnth_358:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_358
+nvnth_358:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #5728
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_359
-_nvnth_359:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_359
+nvnth_359:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #5744
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_360
-_nvnth_360:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_360
+nvnth_360:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #5760
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_361
-_nvnth_361:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_361
+nvnth_361:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #5776
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_362
-_nvnth_362:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_362
+nvnth_362:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #5792
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_363
-_nvnth_363:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_363
+nvnth_363:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #5808
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_364
-_nvnth_364:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_364
+nvnth_364:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #5824
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_365
-_nvnth_365:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_365
+nvnth_365:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #5840
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_366
-_nvnth_366:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_366
+nvnth_366:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #5856
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_367
-_nvnth_367:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_367
+nvnth_367:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #5872
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_368
-_nvnth_368:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_368
+nvnth_368:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #5888
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_369
-_nvnth_369:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_369
+nvnth_369:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #5904
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_370
-_nvnth_370:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_370
+nvnth_370:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #5920
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_371
-_nvnth_371:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_371
+nvnth_371:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #5936
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_372
-_nvnth_372:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_372
+nvnth_372:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #5952
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_373
-_nvnth_373:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_373
+nvnth_373:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #5968
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_374
-_nvnth_374:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_374
+nvnth_374:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #5984
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_375
-_nvnth_375:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_375
+nvnth_375:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #6000
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_376
-_nvnth_376:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_376
+nvnth_376:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #6016
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_377
-_nvnth_377:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_377
+nvnth_377:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #6032
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_378
-_nvnth_378:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_378
+nvnth_378:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #6048
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_379
-_nvnth_379:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_379
+nvnth_379:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #6064
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_380
-_nvnth_380:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_380
+nvnth_380:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #6080
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_381
-_nvnth_381:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_381
+nvnth_381:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #6096
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_382
-_nvnth_382:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_382
+nvnth_382:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #6112
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_383
-_nvnth_383:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_383
+nvnth_383:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #6128
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_384
-_nvnth_384:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_384
+nvnth_384:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #6144
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_385
-_nvnth_385:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_385
+nvnth_385:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #6160
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_386
-_nvnth_386:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_386
+nvnth_386:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #6176
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_387
-_nvnth_387:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_387
+nvnth_387:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #6192
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_388
-_nvnth_388:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_388
+nvnth_388:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #6208
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_389
-_nvnth_389:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_389
+nvnth_389:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #6224
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_390
-_nvnth_390:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_390
+nvnth_390:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #6240
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_391
-_nvnth_391:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_391
+nvnth_391:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #6256
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_392
-_nvnth_392:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_392
+nvnth_392:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #6272
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_393
-_nvnth_393:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_393
+nvnth_393:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #6288
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_394
-_nvnth_394:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_394
+nvnth_394:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #6304
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_395
-_nvnth_395:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_395
+nvnth_395:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #6320
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_396
-_nvnth_396:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_396
+nvnth_396:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #6336
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_397
-_nvnth_397:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_397
+nvnth_397:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #6352
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_398
-_nvnth_398:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_398
+nvnth_398:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #6368
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_399
-_nvnth_399:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_399
+nvnth_399:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #6384
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_400
-_nvnth_400:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_400
+nvnth_400:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #6400
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_401
-_nvnth_401:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_401
+nvnth_401:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #6416
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_402
-_nvnth_402:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_402
+nvnth_402:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #6432
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_403
-_nvnth_403:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_403
+nvnth_403:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #6448
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_404
-_nvnth_404:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_404
+nvnth_404:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #6464
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_405
-_nvnth_405:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_405
+nvnth_405:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #6480
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_406
-_nvnth_406:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_406
+nvnth_406:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #6496
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_407
-_nvnth_407:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_407
+nvnth_407:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #6512
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_408
-_nvnth_408:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_408
+nvnth_408:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #6528
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_409
-_nvnth_409:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_409
+nvnth_409:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #6544
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_410
-_nvnth_410:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_410
+nvnth_410:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #6560
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_411
-_nvnth_411:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_411
+nvnth_411:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #6576
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_412
-_nvnth_412:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_412
+nvnth_412:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #6592
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_413
-_nvnth_413:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_413
+nvnth_413:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #6608
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_414
-_nvnth_414:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_414
+nvnth_414:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #6624
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_415
-_nvnth_415:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_415
+nvnth_415:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #6640
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_416
-_nvnth_416:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_416
+nvnth_416:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #6656
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_417
-_nvnth_417:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_417
+nvnth_417:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #6672
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_418
-_nvnth_418:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_418
+nvnth_418:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #6688
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_419
-_nvnth_419:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_419
+nvnth_419:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #6704
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_420
-_nvnth_420:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_420
+nvnth_420:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #6720
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_421
-_nvnth_421:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_421
+nvnth_421:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #6736
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_422
-_nvnth_422:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_422
+nvnth_422:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #6752
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_423
-_nvnth_423:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_423
+nvnth_423:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #6768
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_424
-_nvnth_424:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_424
+nvnth_424:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #6784
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_425
-_nvnth_425:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_425
+nvnth_425:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #6800
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_426
-_nvnth_426:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_426
+nvnth_426:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #6816
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_427
-_nvnth_427:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_427
+nvnth_427:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #6832
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_428
-_nvnth_428:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_428
+nvnth_428:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #6848
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_429
-_nvnth_429:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_429
+nvnth_429:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #6864
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_430
-_nvnth_430:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_430
+nvnth_430:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #6880
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_431
-_nvnth_431:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_431
+nvnth_431:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #6896
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_432
-_nvnth_432:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_432
+nvnth_432:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #6912
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_433
-_nvnth_433:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_433
+nvnth_433:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #6928
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_434
-_nvnth_434:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_434
+nvnth_434:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #6944
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_435
-_nvnth_435:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_435
+nvnth_435:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #6960
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_436
-_nvnth_436:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_436
+nvnth_436:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #6976
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_437
-_nvnth_437:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_437
+nvnth_437:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #6992
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_438
-_nvnth_438:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_438
+nvnth_438:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #7008
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_439
-_nvnth_439:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_439
+nvnth_439:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #7024
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_440
-_nvnth_440:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_440
+nvnth_440:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #7040
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_441
-_nvnth_441:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_441
+nvnth_441:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #7056
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_442
-_nvnth_442:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_442
+nvnth_442:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #7072
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_443
-_nvnth_443:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_443
+nvnth_443:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #7088
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_444
-_nvnth_444:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_444
+nvnth_444:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #7104
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_445
-_nvnth_445:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_445
+nvnth_445:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #7120
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_446
-_nvnth_446:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_446
+nvnth_446:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #7136
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_447
-_nvnth_447:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_447
+nvnth_447:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #7152
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_448
-_nvnth_448:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_448
+nvnth_448:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #7168
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_449
-_nvnth_449:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_449
+nvnth_449:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #7184
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_450
-_nvnth_450:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_450
+nvnth_450:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #7200
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_451
-_nvnth_451:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_451
+nvnth_451:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #7216
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_452
-_nvnth_452:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_452
+nvnth_452:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #7232
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_453
-_nvnth_453:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_453
+nvnth_453:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #7248
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_454
-_nvnth_454:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_454
+nvnth_454:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #7264
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_455
-_nvnth_455:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_455
+nvnth_455:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #7280
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_456
-_nvnth_456:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_456
+nvnth_456:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #7296
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_457
-_nvnth_457:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_457
+nvnth_457:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #7312
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_458
-_nvnth_458:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_458
+nvnth_458:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #7328
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_459
-_nvnth_459:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_459
+nvnth_459:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #7344
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_460
-_nvnth_460:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_460
+nvnth_460:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #7360
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_461
-_nvnth_461:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_461
+nvnth_461:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #7376
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_462
-_nvnth_462:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_462
+nvnth_462:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #7392
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_463
-_nvnth_463:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_463
+nvnth_463:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #7408
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_464
-_nvnth_464:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_464
+nvnth_464:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #7424
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_465
-_nvnth_465:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_465
+nvnth_465:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #7440
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_466
-_nvnth_466:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_466
+nvnth_466:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #7456
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_467
-_nvnth_467:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_467
+nvnth_467:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #7472
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_468
-_nvnth_468:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_468
+nvnth_468:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #7488
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_469
-_nvnth_469:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_469
+nvnth_469:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #7504
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_470
-_nvnth_470:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_470
+nvnth_470:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #7520
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_471
-_nvnth_471:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_471
+nvnth_471:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #7536
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_472
-_nvnth_472:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_472
+nvnth_472:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #7552
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_473
-_nvnth_473:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_473
+nvnth_473:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #7568
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_474
-_nvnth_474:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_474
+nvnth_474:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #7584
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_475
-_nvnth_475:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_475
+nvnth_475:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #7600
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_476
-_nvnth_476:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_476
+nvnth_476:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #7616
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_477
-_nvnth_477:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_477
+nvnth_477:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #7632
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_478
-_nvnth_478:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_478
+nvnth_478:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #7648
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_479
-_nvnth_479:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_479
+nvnth_479:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #7664
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_480
-_nvnth_480:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_480
+nvnth_480:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #7680
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_481
-_nvnth_481:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_481
+nvnth_481:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #7696
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_482
-_nvnth_482:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_482
+nvnth_482:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #7712
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_483
-_nvnth_483:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_483
+nvnth_483:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #7728
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_484
-_nvnth_484:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_484
+nvnth_484:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #7744
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_485
-_nvnth_485:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_485
+nvnth_485:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #7760
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_486
-_nvnth_486:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_486
+nvnth_486:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #7776
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_487
-_nvnth_487:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_487
+nvnth_487:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #7792
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_488
-_nvnth_488:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_488
+nvnth_488:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #7808
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_489
-_nvnth_489:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_489
+nvnth_489:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #7824
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_490
-_nvnth_490:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_490
+nvnth_490:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #7840
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_491
-_nvnth_491:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_491
+nvnth_491:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #7856
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_492
-_nvnth_492:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_492
+nvnth_492:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #7872
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_493
-_nvnth_493:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_493
+nvnth_493:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #7888
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_494
-_nvnth_494:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_494
+nvnth_494:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #7904
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_495
-_nvnth_495:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_495
+nvnth_495:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #7920
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_496
-_nvnth_496:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_496
+nvnth_496:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #7936
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_497
-_nvnth_497:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_497
+nvnth_497:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #7952
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_498
-_nvnth_498:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_498
+nvnth_498:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #7968
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_499
-_nvnth_499:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_499
+nvnth_499:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #7984
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_500
-_nvnth_500:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_500
+nvnth_500:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #8000
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_501
-_nvnth_501:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_501
+nvnth_501:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #8016
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_502
-_nvnth_502:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_502
+nvnth_502:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #8032
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_503
-_nvnth_503:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_503
+nvnth_503:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #8048
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_504
-_nvnth_504:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_504
+nvnth_504:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #8064
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_505
-_nvnth_505:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_505
+nvnth_505:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #8080
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_506
-_nvnth_506:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_506
+nvnth_506:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #8096
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_507
-_nvnth_507:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_507
+nvnth_507:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #8112
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_508
-_nvnth_508:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_508
+nvnth_508:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #8128
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_509
-_nvnth_509:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_509
+nvnth_509:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #8144
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_510
-_nvnth_510:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_510
+nvnth_510:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #8160
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_511
-_nvnth_511:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_511
+nvnth_511:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #8176
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_512
-_nvnth_512:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_512
+nvnth_512:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #8192
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_513
-_nvnth_513:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_513
+nvnth_513:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #8208
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_514
-_nvnth_514:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_514
+nvnth_514:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #8224
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_515
-_nvnth_515:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_515
+nvnth_515:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #8240
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_516
-_nvnth_516:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_516
+nvnth_516:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #8256
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_517
-_nvnth_517:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_517
+nvnth_517:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #8272
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_518
-_nvnth_518:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_518
+nvnth_518:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #8288
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_519
-_nvnth_519:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_519
+nvnth_519:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #8304
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_520
-_nvnth_520:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_520
+nvnth_520:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #8320
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_521
-_nvnth_521:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_521
+nvnth_521:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #8336
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_522
-_nvnth_522:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_522
+nvnth_522:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #8352
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_523
-_nvnth_523:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_523
+nvnth_523:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #8368
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_524
-_nvnth_524:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_524
+nvnth_524:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #8384
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_525
-_nvnth_525:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_525
+nvnth_525:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #8400
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_526
-_nvnth_526:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_526
+nvnth_526:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #8416
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_527
-_nvnth_527:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_527
+nvnth_527:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #8432
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_528
-_nvnth_528:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_528
+nvnth_528:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #8448
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_529
-_nvnth_529:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_529
+nvnth_529:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #8464
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_530
-_nvnth_530:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_530
+nvnth_530:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #8480
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_531
-_nvnth_531:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_531
+nvnth_531:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #8496
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_532
-_nvnth_532:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_532
+nvnth_532:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #8512
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_533
-_nvnth_533:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_533
+nvnth_533:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #8528
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_534
-_nvnth_534:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_534
+nvnth_534:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #8544
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_535
-_nvnth_535:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_535
+nvnth_535:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #8560
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_536
-_nvnth_536:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_536
+nvnth_536:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #8576
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_537
-_nvnth_537:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_537
+nvnth_537:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #8592
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_538
-_nvnth_538:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_538
+nvnth_538:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #8608
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_539
-_nvnth_539:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_539
+nvnth_539:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #8624
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_540
-_nvnth_540:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_540
+nvnth_540:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #8640
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_541
-_nvnth_541:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_541
+nvnth_541:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #8656
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_542
-_nvnth_542:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_542
+nvnth_542:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #8672
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_543
-_nvnth_543:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_543
+nvnth_543:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #8688
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_544
-_nvnth_544:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_544
+nvnth_544:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #8704
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_545
-_nvnth_545:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_545
+nvnth_545:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #8720
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_546
-_nvnth_546:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_546
+nvnth_546:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #8736
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_547
-_nvnth_547:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_547
+nvnth_547:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #8752
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_548
-_nvnth_548:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_548
+nvnth_548:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #8768
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_549
-_nvnth_549:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_549
+nvnth_549:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #8784
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_550
-_nvnth_550:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_550
+nvnth_550:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #8800
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_551
-_nvnth_551:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_551
+nvnth_551:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #8816
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_552
-_nvnth_552:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_552
+nvnth_552:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #8832
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_553
-_nvnth_553:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_553
+nvnth_553:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #8848
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_554
-_nvnth_554:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_554
+nvnth_554:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #8864
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_555
-_nvnth_555:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_555
+nvnth_555:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #8880
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_556
-_nvnth_556:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_556
+nvnth_556:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #8896
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_557
-_nvnth_557:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_557
+nvnth_557:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #8912
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_558
-_nvnth_558:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_558
+nvnth_558:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #8928
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_559
-_nvnth_559:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_559
+nvnth_559:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #8944
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_560
-_nvnth_560:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_560
+nvnth_560:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #8960
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_561
-_nvnth_561:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_561
+nvnth_561:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #8976
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_562
-_nvnth_562:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_562
+nvnth_562:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #8992
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_563
-_nvnth_563:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_563
+nvnth_563:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #9008
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_564
-_nvnth_564:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_564
+nvnth_564:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #9024
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_565
-_nvnth_565:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_565
+nvnth_565:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #9040
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_566
-_nvnth_566:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_566
+nvnth_566:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #9056
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_567
-_nvnth_567:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_567
+nvnth_567:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #9072
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_568
-_nvnth_568:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_568
+nvnth_568:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #9088
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_569
-_nvnth_569:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_569
+nvnth_569:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #9104
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_570
-_nvnth_570:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_570
+nvnth_570:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #9120
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_571
-_nvnth_571:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_571
+nvnth_571:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #9136
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_572
-_nvnth_572:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_572
+nvnth_572:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #9152
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_573
-_nvnth_573:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_573
+nvnth_573:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #9168
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_574
-_nvnth_574:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_574
+nvnth_574:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #9184
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_575
-_nvnth_575:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_575
+nvnth_575:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #9200
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_576
-_nvnth_576:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_576
+nvnth_576:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #9216
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_577
-_nvnth_577:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_577
+nvnth_577:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #9232
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_578
-_nvnth_578:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_578
+nvnth_578:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #9248
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_579
-_nvnth_579:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_579
+nvnth_579:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #9264
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_580
-_nvnth_580:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_580
+nvnth_580:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #9280
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_581
-_nvnth_581:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_581
+nvnth_581:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #9296
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_582
-_nvnth_582:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_582
+nvnth_582:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #9312
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_583
-_nvnth_583:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_583
+nvnth_583:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #9328
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_584
-_nvnth_584:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_584
+nvnth_584:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #9344
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_585
-_nvnth_585:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_585
+nvnth_585:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #9360
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_586
-_nvnth_586:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_586
+nvnth_586:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #9376
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_587
-_nvnth_587:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_587
+nvnth_587:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #9392
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_588
-_nvnth_588:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_588
+nvnth_588:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #9408
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_589
-_nvnth_589:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_589
+nvnth_589:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #9424
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_590
-_nvnth_590:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_590
+nvnth_590:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #9440
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_591
-_nvnth_591:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_591
+nvnth_591:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #9456
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_592
-_nvnth_592:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_592
+nvnth_592:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #9472
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_593
-_nvnth_593:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_593
+nvnth_593:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #9488
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_594
-_nvnth_594:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_594
+nvnth_594:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #9504
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_595
-_nvnth_595:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_595
+nvnth_595:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #9520
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_596
-_nvnth_596:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_596
+nvnth_596:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #9536
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_597
-_nvnth_597:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_597
+nvnth_597:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #9552
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_598
-_nvnth_598:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_598
+nvnth_598:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #9568
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_599
-_nvnth_599:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_599
+nvnth_599:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #9584
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_600
-_nvnth_600:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_600
+nvnth_600:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #9600
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_601
-_nvnth_601:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_601
+nvnth_601:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #9616
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_602
-_nvnth_602:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_602
+nvnth_602:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #9632
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_603
-_nvnth_603:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_603
+nvnth_603:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #9648
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_604
-_nvnth_604:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_604
+nvnth_604:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #9664
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_605
-_nvnth_605:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_605
+nvnth_605:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #9680
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_606
-_nvnth_606:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_606
+nvnth_606:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #9696
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_607
-_nvnth_607:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_607
+nvnth_607:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #9712
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_608
-_nvnth_608:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_608
+nvnth_608:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #9728
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_609
-_nvnth_609:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_609
+nvnth_609:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #9744
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_610
-_nvnth_610:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_610
+nvnth_610:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #9760
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_611
-_nvnth_611:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_611
+nvnth_611:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #9776
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_612
-_nvnth_612:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_612
+nvnth_612:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #9792
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_613
-_nvnth_613:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_613
+nvnth_613:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #9808
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_614
-_nvnth_614:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_614
+nvnth_614:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #9824
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_615
-_nvnth_615:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_615
+nvnth_615:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #9840
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_616
-_nvnth_616:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_616
+nvnth_616:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #9856
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_617
-_nvnth_617:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_617
+nvnth_617:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #9872
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_618
-_nvnth_618:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_618
+nvnth_618:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #9888
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_619
-_nvnth_619:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_619
+nvnth_619:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #9904
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_620
-_nvnth_620:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_620
+nvnth_620:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #9920
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_621
-_nvnth_621:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_621
+nvnth_621:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #9936
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_622
-_nvnth_622:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_622
+nvnth_622:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #9952
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_623
-_nvnth_623:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_623
+nvnth_623:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #9968
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_624
-_nvnth_624:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_624
+nvnth_624:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #9984
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_625
-_nvnth_625:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_625
+nvnth_625:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #10000
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_626
-_nvnth_626:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_626
+nvnth_626:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #10016
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_627
-_nvnth_627:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_627
+nvnth_627:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #10032
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_628
-_nvnth_628:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_628
+nvnth_628:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #10048
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_629
-_nvnth_629:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_629
+nvnth_629:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #10064
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_630
-_nvnth_630:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_630
+nvnth_630:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #10080
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_631
-_nvnth_631:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_631
+nvnth_631:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #10096
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_632
-_nvnth_632:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_632
+nvnth_632:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #10112
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_633
-_nvnth_633:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_633
+nvnth_633:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #10128
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_634
-_nvnth_634:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_634
+nvnth_634:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #10144
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_635
-_nvnth_635:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_635
+nvnth_635:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #10160
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_636
-_nvnth_636:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_636
+nvnth_636:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #10176
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_637
-_nvnth_637:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_637
+nvnth_637:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #10192
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_638
-_nvnth_638:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_638
+nvnth_638:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #10208
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_639
-_nvnth_639:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_639
+nvnth_639:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #10224
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_640
-_nvnth_640:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_640
+nvnth_640:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #10240
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_641
-_nvnth_641:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_641
+nvnth_641:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #10256
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_642
-_nvnth_642:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_642
+nvnth_642:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #10272
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_643
-_nvnth_643:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_643
+nvnth_643:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #10288
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_644
-_nvnth_644:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_644
+nvnth_644:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #10304
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_645
-_nvnth_645:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_645
+nvnth_645:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #10320
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_646
-_nvnth_646:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_646
+nvnth_646:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #10336
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_647
-_nvnth_647:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_647
+nvnth_647:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #10352
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_648
-_nvnth_648:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_648
+nvnth_648:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #10368
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_649
-_nvnth_649:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_649
+nvnth_649:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #10384
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_650
-_nvnth_650:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_650
+nvnth_650:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #10400
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_651
-_nvnth_651:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_651
+nvnth_651:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #10416
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_652
-_nvnth_652:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_652
+nvnth_652:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #10432
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_653
-_nvnth_653:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_653
+nvnth_653:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #10448
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_654
-_nvnth_654:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_654
+nvnth_654:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #10464
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_655
-_nvnth_655:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_655
+nvnth_655:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #10480
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_656
-_nvnth_656:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_656
+nvnth_656:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #10496
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_657
-_nvnth_657:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_657
+nvnth_657:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #10512
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_658
-_nvnth_658:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_658
+nvnth_658:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #10528
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_659
-_nvnth_659:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_659
+nvnth_659:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #10544
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_660
-_nvnth_660:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_660
+nvnth_660:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #10560
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_661
-_nvnth_661:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_661
+nvnth_661:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #10576
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_662
-_nvnth_662:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_662
+nvnth_662:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #10592
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_663
-_nvnth_663:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_663
+nvnth_663:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #10608
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_664
-_nvnth_664:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_664
+nvnth_664:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #10624
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_665
-_nvnth_665:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_665
+nvnth_665:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #10640
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_666
-_nvnth_666:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_666
+nvnth_666:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #10656
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_667
-_nvnth_667:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_667
+nvnth_667:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #10672
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_668
-_nvnth_668:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_668
+nvnth_668:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #10688
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_669
-_nvnth_669:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_669
+nvnth_669:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #10704
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_670
-_nvnth_670:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_670
+nvnth_670:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #10720
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_671
-_nvnth_671:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_671
+nvnth_671:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #10736
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_672
-_nvnth_672:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_672
+nvnth_672:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #10752
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_673
-_nvnth_673:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_673
+nvnth_673:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #10768
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_674
-_nvnth_674:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_674
+nvnth_674:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #10784
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_675
-_nvnth_675:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_675
+nvnth_675:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #10800
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_676
-_nvnth_676:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_676
+nvnth_676:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #10816
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_677
-_nvnth_677:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_677
+nvnth_677:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #10832
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_678
-_nvnth_678:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_678
+nvnth_678:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #10848
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_679
-_nvnth_679:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_679
+nvnth_679:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #10864
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_680
-_nvnth_680:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_680
+nvnth_680:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #10880
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_681
-_nvnth_681:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_681
+nvnth_681:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #10896
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_682
-_nvnth_682:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_682
+nvnth_682:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #10912
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_683
-_nvnth_683:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_683
+nvnth_683:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #10928
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_684
-_nvnth_684:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_684
+nvnth_684:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #10944
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_685
-_nvnth_685:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_685
+nvnth_685:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #10960
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_686
-_nvnth_686:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_686
+nvnth_686:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #10976
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_687
-_nvnth_687:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_687
+nvnth_687:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #10992
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_688
-_nvnth_688:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_688
+nvnth_688:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #11008
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_689
-_nvnth_689:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_689
+nvnth_689:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #11024
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_690
-_nvnth_690:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_690
+nvnth_690:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #11040
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_691
-_nvnth_691:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_691
+nvnth_691:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #11056
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_692
-_nvnth_692:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_692
+nvnth_692:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #11072
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_693
-_nvnth_693:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_693
+nvnth_693:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #11088
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_694
-_nvnth_694:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_694
+nvnth_694:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #11104
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_695
-_nvnth_695:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_695
+nvnth_695:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #11120
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_696
-_nvnth_696:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_696
+nvnth_696:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #11136
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_697
-_nvnth_697:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_697
+nvnth_697:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #11152
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_698
-_nvnth_698:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_698
+nvnth_698:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #11168
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_699
-_nvnth_699:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_699
+nvnth_699:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #11184
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_700
-_nvnth_700:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_700
+nvnth_700:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #11200
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_701
-_nvnth_701:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_701
+nvnth_701:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #11216
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_702
-_nvnth_702:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_702
+nvnth_702:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #11232
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_703
-_nvnth_703:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_703
+nvnth_703:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #11248
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_704
-_nvnth_704:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_704
+nvnth_704:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #11264
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_705
-_nvnth_705:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_705
+nvnth_705:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #11280
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_706
-_nvnth_706:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_706
+nvnth_706:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #11296
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_707
-_nvnth_707:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_707
+nvnth_707:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #11312
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_708
-_nvnth_708:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_708
+nvnth_708:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #11328
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_709
-_nvnth_709:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_709
+nvnth_709:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #11344
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_710
-_nvnth_710:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_710
+nvnth_710:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #11360
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_711
-_nvnth_711:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_711
+nvnth_711:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #11376
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_712
-_nvnth_712:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_712
+nvnth_712:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #11392
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_713
-_nvnth_713:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_713
+nvnth_713:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #11408
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_714
-_nvnth_714:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_714
+nvnth_714:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #11424
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_715
-_nvnth_715:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_715
+nvnth_715:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #11440
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_716
-_nvnth_716:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_716
+nvnth_716:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #11456
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_717
-_nvnth_717:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_717
+nvnth_717:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #11472
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_718
-_nvnth_718:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_718
+nvnth_718:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #11488
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_719
-_nvnth_719:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_719
+nvnth_719:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #11504
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_720
-_nvnth_720:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_720
+nvnth_720:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #11520
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_721
-_nvnth_721:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_721
+nvnth_721:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #11536
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_722
-_nvnth_722:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_722
+nvnth_722:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #11552
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_723
-_nvnth_723:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_723
+nvnth_723:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #11568
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_724
-_nvnth_724:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_724
+nvnth_724:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #11584
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_725
-_nvnth_725:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_725
+nvnth_725:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #11600
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_726
-_nvnth_726:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_726
+nvnth_726:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #11616
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_727
-_nvnth_727:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_727
+nvnth_727:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #11632
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_728
-_nvnth_728:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_728
+nvnth_728:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #11648
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_729
-_nvnth_729:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_729
+nvnth_729:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #11664
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_730
-_nvnth_730:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_730
+nvnth_730:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #11680
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_731
-_nvnth_731:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_731
+nvnth_731:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #11696
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_732
-_nvnth_732:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_732
+nvnth_732:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #11712
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_733
-_nvnth_733:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_733
+nvnth_733:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #11728
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_734
-_nvnth_734:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_734
+nvnth_734:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #11744
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_735
-_nvnth_735:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_735
+nvnth_735:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #11760
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_736
-_nvnth_736:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_736
+nvnth_736:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #11776
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_737
-_nvnth_737:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_737
+nvnth_737:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #11792
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnth_738
-_nvnth_738:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnth_738
+nvnth_738:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #11808
     add x16, x16, x17
     mov x17, #1
     stadd x17, [x16]
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_0
-_nvnthf_0:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_0
+nvnthf_0:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #0
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_1
-_nvnthf_1:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_1
+nvnthf_1:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #16
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_2
-_nvnthf_2:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_2
+nvnthf_2:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #32
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_3
-_nvnthf_3:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_3
+nvnthf_3:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #48
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_4
-_nvnthf_4:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_4
+nvnthf_4:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #64
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_5
-_nvnthf_5:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_5
+nvnthf_5:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #80
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_6
-_nvnthf_6:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_6
+nvnthf_6:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #96
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_7
-_nvnthf_7:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_7
+nvnthf_7:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #112
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_8
-_nvnthf_8:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_8
+nvnthf_8:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #128
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_9
-_nvnthf_9:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_9
+nvnthf_9:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #144
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_10
-_nvnthf_10:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_10
+nvnthf_10:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #160
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_11
-_nvnthf_11:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_11
+nvnthf_11:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #176
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_12
-_nvnthf_12:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_12
+nvnthf_12:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #192
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_13
-_nvnthf_13:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_13
+nvnthf_13:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #208
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_14
-_nvnthf_14:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_14
+nvnthf_14:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #224
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_15
-_nvnthf_15:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_15
+nvnthf_15:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #240
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_16
-_nvnthf_16:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_16
+nvnthf_16:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #256
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_17
-_nvnthf_17:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_17
+nvnthf_17:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #272
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_18
-_nvnthf_18:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_18
+nvnthf_18:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #288
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_19
-_nvnthf_19:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_19
+nvnthf_19:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #304
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_20
-_nvnthf_20:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_20
+nvnthf_20:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #320
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_21
-_nvnthf_21:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_21
+nvnthf_21:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #336
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_22
-_nvnthf_22:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_22
+nvnthf_22:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #352
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_23
-_nvnthf_23:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_23
+nvnthf_23:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #368
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_24
-_nvnthf_24:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_24
+nvnthf_24:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #384
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_25
-_nvnthf_25:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_25
+nvnthf_25:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #400
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_26
-_nvnthf_26:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_26
+nvnthf_26:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #416
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_27
-_nvnthf_27:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_27
+nvnthf_27:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #432
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_28
-_nvnthf_28:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_28
+nvnthf_28:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #448
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_29
-_nvnthf_29:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_29
+nvnthf_29:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #464
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_30
-_nvnthf_30:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_30
+nvnthf_30:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #480
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_31
-_nvnthf_31:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_31
+nvnthf_31:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #496
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_32
-_nvnthf_32:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_32
+nvnthf_32:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #512
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_33
-_nvnthf_33:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_33
+nvnthf_33:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #528
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_34
-_nvnthf_34:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_34
+nvnthf_34:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #544
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_35
-_nvnthf_35:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_35
+nvnthf_35:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #560
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_36
-_nvnthf_36:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_36
+nvnthf_36:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #576
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_37
-_nvnthf_37:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_37
+nvnthf_37:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #592
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_38
-_nvnthf_38:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_38
+nvnthf_38:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #608
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_39
-_nvnthf_39:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_39
+nvnthf_39:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #624
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_40
-_nvnthf_40:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_40
+nvnthf_40:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #640
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_41
-_nvnthf_41:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_41
+nvnthf_41:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #656
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_42
-_nvnthf_42:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_42
+nvnthf_42:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #672
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_43
-_nvnthf_43:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_43
+nvnthf_43:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #688
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_44
-_nvnthf_44:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_44
+nvnthf_44:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #704
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_45
-_nvnthf_45:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_45
+nvnthf_45:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #720
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_46
-_nvnthf_46:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_46
+nvnthf_46:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #736
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_47
-_nvnthf_47:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_47
+nvnthf_47:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #752
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_48
-_nvnthf_48:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_48
+nvnthf_48:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #768
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_49
-_nvnthf_49:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_49
+nvnthf_49:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #784
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_50
-_nvnthf_50:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_50
+nvnthf_50:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #800
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_51
-_nvnthf_51:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_51
+nvnthf_51:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #816
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_52
-_nvnthf_52:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_52
+nvnthf_52:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #832
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_53
-_nvnthf_53:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_53
+nvnthf_53:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #848
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_54
-_nvnthf_54:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_54
+nvnthf_54:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #864
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_55
-_nvnthf_55:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_55
+nvnthf_55:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #880
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_56
-_nvnthf_56:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_56
+nvnthf_56:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #896
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_57
-_nvnthf_57:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_57
+nvnthf_57:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #912
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_58
-_nvnthf_58:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_58
+nvnthf_58:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #928
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_59
-_nvnthf_59:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_59
+nvnthf_59:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #944
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_60
-_nvnthf_60:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_60
+nvnthf_60:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #960
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_61
-_nvnthf_61:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_61
+nvnthf_61:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #976
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_62
-_nvnthf_62:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_62
+nvnthf_62:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #992
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_63
-_nvnthf_63:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_63
+nvnthf_63:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #1008
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_64
-_nvnthf_64:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_64
+nvnthf_64:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #1024
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_65
-_nvnthf_65:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_65
+nvnthf_65:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #1040
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_66
-_nvnthf_66:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_66
+nvnthf_66:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #1056
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_67
-_nvnthf_67:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_67
+nvnthf_67:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #1072
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_68
-_nvnthf_68:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_68
+nvnthf_68:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #1088
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_69
-_nvnthf_69:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_69
+nvnthf_69:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #1104
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_70
-_nvnthf_70:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_70
+nvnthf_70:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #1120
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_71
-_nvnthf_71:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_71
+nvnthf_71:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #1136
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_72
-_nvnthf_72:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_72
+nvnthf_72:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #1152
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_73
-_nvnthf_73:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_73
+nvnthf_73:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #1168
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_74
-_nvnthf_74:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_74
+nvnthf_74:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #1184
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_75
-_nvnthf_75:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_75
+nvnthf_75:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #1200
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_76
-_nvnthf_76:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_76
+nvnthf_76:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #1216
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_77
-_nvnthf_77:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_77
+nvnthf_77:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #1232
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_78
-_nvnthf_78:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_78
+nvnthf_78:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #1248
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_79
-_nvnthf_79:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_79
+nvnthf_79:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #1264
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_80
-_nvnthf_80:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_80
+nvnthf_80:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #1280
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_81
-_nvnthf_81:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_81
+nvnthf_81:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #1296
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_82
-_nvnthf_82:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_82
+nvnthf_82:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #1312
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_83
-_nvnthf_83:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_83
+nvnthf_83:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #1328
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_84
-_nvnthf_84:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_84
+nvnthf_84:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #1344
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_85
-_nvnthf_85:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_85
+nvnthf_85:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #1360
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_86
-_nvnthf_86:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_86
+nvnthf_86:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #1376
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_87
-_nvnthf_87:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_87
+nvnthf_87:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #1392
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_88
-_nvnthf_88:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_88
+nvnthf_88:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #1408
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_89
-_nvnthf_89:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_89
+nvnthf_89:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #1424
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_90
-_nvnthf_90:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_90
+nvnthf_90:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #1440
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_91
-_nvnthf_91:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_91
+nvnthf_91:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #1456
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_92
-_nvnthf_92:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_92
+nvnthf_92:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #1472
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_93
-_nvnthf_93:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_93
+nvnthf_93:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #1488
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_94
-_nvnthf_94:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_94
+nvnthf_94:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #1504
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_95
-_nvnthf_95:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_95
+nvnthf_95:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #1520
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_96
-_nvnthf_96:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_96
+nvnthf_96:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #1536
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_97
-_nvnthf_97:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_97
+nvnthf_97:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #1552
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_98
-_nvnthf_98:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_98
+nvnthf_98:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #1568
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_99
-_nvnthf_99:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_99
+nvnthf_99:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #1584
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_100
-_nvnthf_100:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_100
+nvnthf_100:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #1600
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_101
-_nvnthf_101:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_101
+nvnthf_101:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #1616
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_102
-_nvnthf_102:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_102
+nvnthf_102:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #1632
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_103
-_nvnthf_103:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_103
+nvnthf_103:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #1648
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_104
-_nvnthf_104:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_104
+nvnthf_104:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #1664
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_105
-_nvnthf_105:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_105
+nvnthf_105:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #1680
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_106
-_nvnthf_106:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_106
+nvnthf_106:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #1696
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_107
-_nvnthf_107:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_107
+nvnthf_107:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #1712
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_108
-_nvnthf_108:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_108
+nvnthf_108:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #1728
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_109
-_nvnthf_109:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_109
+nvnthf_109:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #1744
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_110
-_nvnthf_110:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_110
+nvnthf_110:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #1760
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_111
-_nvnthf_111:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_111
+nvnthf_111:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #1776
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_112
-_nvnthf_112:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_112
+nvnthf_112:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #1792
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_113
-_nvnthf_113:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_113
+nvnthf_113:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #1808
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_114
-_nvnthf_114:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_114
+nvnthf_114:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #1824
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_115
-_nvnthf_115:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_115
+nvnthf_115:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #1840
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_116
-_nvnthf_116:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_116
+nvnthf_116:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #1856
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_117
-_nvnthf_117:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_117
+nvnthf_117:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #1872
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_118
-_nvnthf_118:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_118
+nvnthf_118:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #1888
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_119
-_nvnthf_119:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_119
+nvnthf_119:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #1904
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_120
-_nvnthf_120:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_120
+nvnthf_120:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #1920
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_121
-_nvnthf_121:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_121
+nvnthf_121:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #1936
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_122
-_nvnthf_122:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_122
+nvnthf_122:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #1952
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_123
-_nvnthf_123:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_123
+nvnthf_123:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #1968
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_124
-_nvnthf_124:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_124
+nvnthf_124:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #1984
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_125
-_nvnthf_125:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_125
+nvnthf_125:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #2000
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_126
-_nvnthf_126:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_126
+nvnthf_126:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #2016
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_127
-_nvnthf_127:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_127
+nvnthf_127:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #2032
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_128
-_nvnthf_128:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_128
+nvnthf_128:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #2048
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_129
-_nvnthf_129:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_129
+nvnthf_129:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #2064
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_130
-_nvnthf_130:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_130
+nvnthf_130:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #2080
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_131
-_nvnthf_131:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_131
+nvnthf_131:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #2096
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_132
-_nvnthf_132:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_132
+nvnthf_132:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #2112
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_133
-_nvnthf_133:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_133
+nvnthf_133:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #2128
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_134
-_nvnthf_134:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_134
+nvnthf_134:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #2144
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_135
-_nvnthf_135:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_135
+nvnthf_135:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #2160
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_136
-_nvnthf_136:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_136
+nvnthf_136:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #2176
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_137
-_nvnthf_137:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_137
+nvnthf_137:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #2192
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_138
-_nvnthf_138:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_138
+nvnthf_138:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #2208
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_139
-_nvnthf_139:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_139
+nvnthf_139:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #2224
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_140
-_nvnthf_140:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_140
+nvnthf_140:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #2240
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_141
-_nvnthf_141:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_141
+nvnthf_141:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #2256
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_142
-_nvnthf_142:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_142
+nvnthf_142:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #2272
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_143
-_nvnthf_143:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_143
+nvnthf_143:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #2288
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_144
-_nvnthf_144:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_144
+nvnthf_144:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #2304
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_145
-_nvnthf_145:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_145
+nvnthf_145:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #2320
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_146
-_nvnthf_146:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_146
+nvnthf_146:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #2336
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_147
-_nvnthf_147:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_147
+nvnthf_147:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #2352
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_148
-_nvnthf_148:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_148
+nvnthf_148:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #2368
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_149
-_nvnthf_149:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_149
+nvnthf_149:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #2384
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_150
-_nvnthf_150:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_150
+nvnthf_150:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #2400
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_151
-_nvnthf_151:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_151
+nvnthf_151:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #2416
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_152
-_nvnthf_152:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_152
+nvnthf_152:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #2432
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_153
-_nvnthf_153:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_153
+nvnthf_153:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #2448
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_154
-_nvnthf_154:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_154
+nvnthf_154:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #2464
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_155
-_nvnthf_155:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_155
+nvnthf_155:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #2480
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_156
-_nvnthf_156:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_156
+nvnthf_156:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #2496
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_157
-_nvnthf_157:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_157
+nvnthf_157:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #2512
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_158
-_nvnthf_158:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_158
+nvnthf_158:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #2528
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_159
-_nvnthf_159:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_159
+nvnthf_159:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #2544
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_160
-_nvnthf_160:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_160
+nvnthf_160:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #2560
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_161
-_nvnthf_161:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_161
+nvnthf_161:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #2576
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_162
-_nvnthf_162:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_162
+nvnthf_162:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #2592
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_163
-_nvnthf_163:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_163
+nvnthf_163:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #2608
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_164
-_nvnthf_164:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_164
+nvnthf_164:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #2624
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_165
-_nvnthf_165:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_165
+nvnthf_165:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #2640
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_166
-_nvnthf_166:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_166
+nvnthf_166:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #2656
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_167
-_nvnthf_167:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_167
+nvnthf_167:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #2672
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_168
-_nvnthf_168:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_168
+nvnthf_168:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #2688
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_169
-_nvnthf_169:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_169
+nvnthf_169:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #2704
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_170
-_nvnthf_170:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_170
+nvnthf_170:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #2720
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_171
-_nvnthf_171:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_171
+nvnthf_171:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #2736
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_172
-_nvnthf_172:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_172
+nvnthf_172:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #2752
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_173
-_nvnthf_173:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_173
+nvnthf_173:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #2768
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_174
-_nvnthf_174:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_174
+nvnthf_174:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #2784
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_175
-_nvnthf_175:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_175
+nvnthf_175:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #2800
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_176
-_nvnthf_176:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_176
+nvnthf_176:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #2816
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_177
-_nvnthf_177:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_177
+nvnthf_177:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #2832
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_178
-_nvnthf_178:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_178
+nvnthf_178:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #2848
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_179
-_nvnthf_179:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_179
+nvnthf_179:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #2864
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_180
-_nvnthf_180:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_180
+nvnthf_180:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #2880
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_181
-_nvnthf_181:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_181
+nvnthf_181:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #2896
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_182
-_nvnthf_182:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_182
+nvnthf_182:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #2912
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_183
-_nvnthf_183:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_183
+nvnthf_183:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #2928
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_184
-_nvnthf_184:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_184
+nvnthf_184:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #2944
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_185
-_nvnthf_185:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_185
+nvnthf_185:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #2960
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_186
-_nvnthf_186:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_186
+nvnthf_186:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #2976
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_187
-_nvnthf_187:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_187
+nvnthf_187:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #2992
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_188
-_nvnthf_188:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_188
+nvnthf_188:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #3008
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_189
-_nvnthf_189:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_189
+nvnthf_189:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #3024
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_190
-_nvnthf_190:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_190
+nvnthf_190:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #3040
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_191
-_nvnthf_191:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_191
+nvnthf_191:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #3056
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_192
-_nvnthf_192:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_192
+nvnthf_192:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #3072
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_193
-_nvnthf_193:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_193
+nvnthf_193:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #3088
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_194
-_nvnthf_194:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_194
+nvnthf_194:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #3104
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_195
-_nvnthf_195:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_195
+nvnthf_195:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #3120
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_196
-_nvnthf_196:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_196
+nvnthf_196:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #3136
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_197
-_nvnthf_197:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_197
+nvnthf_197:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #3152
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_198
-_nvnthf_198:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_198
+nvnthf_198:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #3168
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_199
-_nvnthf_199:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_199
+nvnthf_199:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #3184
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_200
-_nvnthf_200:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_200
+nvnthf_200:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #3200
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_201
-_nvnthf_201:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_201
+nvnthf_201:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #3216
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_202
-_nvnthf_202:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_202
+nvnthf_202:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #3232
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_203
-_nvnthf_203:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_203
+nvnthf_203:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #3248
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_204
-_nvnthf_204:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_204
+nvnthf_204:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #3264
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_205
-_nvnthf_205:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_205
+nvnthf_205:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #3280
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_206
-_nvnthf_206:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_206
+nvnthf_206:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #3296
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_207
-_nvnthf_207:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_207
+nvnthf_207:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #3312
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_208
-_nvnthf_208:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_208
+nvnthf_208:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #3328
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_209
-_nvnthf_209:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_209
+nvnthf_209:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #3344
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_210
-_nvnthf_210:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_210
+nvnthf_210:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #3360
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_211
-_nvnthf_211:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_211
+nvnthf_211:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #3376
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_212
-_nvnthf_212:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_212
+nvnthf_212:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #3392
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_213
-_nvnthf_213:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_213
+nvnthf_213:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #3408
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_214
-_nvnthf_214:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_214
+nvnthf_214:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #3424
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_215
-_nvnthf_215:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_215
+nvnthf_215:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #3440
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_216
-_nvnthf_216:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_216
+nvnthf_216:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #3456
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_217
-_nvnthf_217:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_217
+nvnthf_217:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #3472
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_218
-_nvnthf_218:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_218
+nvnthf_218:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #3488
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_219
-_nvnthf_219:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_219
+nvnthf_219:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #3504
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_220
-_nvnthf_220:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_220
+nvnthf_220:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #3520
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_221
-_nvnthf_221:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_221
+nvnthf_221:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #3536
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_222
-_nvnthf_222:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_222
+nvnthf_222:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #3552
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_223
-_nvnthf_223:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_223
+nvnthf_223:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #3568
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_224
-_nvnthf_224:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_224
+nvnthf_224:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #3584
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_225
-_nvnthf_225:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_225
+nvnthf_225:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #3600
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_226
-_nvnthf_226:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_226
+nvnthf_226:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #3616
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_227
-_nvnthf_227:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_227
+nvnthf_227:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #3632
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_228
-_nvnthf_228:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_228
+nvnthf_228:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #3648
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_229
-_nvnthf_229:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_229
+nvnthf_229:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #3664
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_230
-_nvnthf_230:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_230
+nvnthf_230:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #3680
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_231
-_nvnthf_231:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_231
+nvnthf_231:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #3696
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_232
-_nvnthf_232:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_232
+nvnthf_232:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #3712
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_233
-_nvnthf_233:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_233
+nvnthf_233:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #3728
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_234
-_nvnthf_234:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_234
+nvnthf_234:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #3744
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_235
-_nvnthf_235:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_235
+nvnthf_235:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #3760
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_236
-_nvnthf_236:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_236
+nvnthf_236:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #3776
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_237
-_nvnthf_237:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_237
+nvnthf_237:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #3792
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_238
-_nvnthf_238:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_238
+nvnthf_238:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #3808
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_239
-_nvnthf_239:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_239
+nvnthf_239:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #3824
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_240
-_nvnthf_240:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_240
+nvnthf_240:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #3840
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_241
-_nvnthf_241:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_241
+nvnthf_241:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #3856
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_242
-_nvnthf_242:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_242
+nvnthf_242:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #3872
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_243
-_nvnthf_243:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_243
+nvnthf_243:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #3888
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_244
-_nvnthf_244:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_244
+nvnthf_244:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #3904
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_245
-_nvnthf_245:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_245
+nvnthf_245:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #3920
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_246
-_nvnthf_246:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_246
+nvnthf_246:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #3936
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_247
-_nvnthf_247:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_247
+nvnthf_247:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #3952
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_248
-_nvnthf_248:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_248
+nvnthf_248:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #3968
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_249
-_nvnthf_249:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_249
+nvnthf_249:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #3984
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_250
-_nvnthf_250:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_250
+nvnthf_250:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #4000
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_251
-_nvnthf_251:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_251
+nvnthf_251:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #4016
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_252
-_nvnthf_252:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_252
+nvnthf_252:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #4032
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_253
-_nvnthf_253:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_253
+nvnthf_253:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #4048
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_254
-_nvnthf_254:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_254
+nvnthf_254:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #4064
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_255
-_nvnthf_255:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_255
+nvnthf_255:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #4080
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_256
-_nvnthf_256:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_256
+nvnthf_256:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #4096
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_257
-_nvnthf_257:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_257
+nvnthf_257:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #4112
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_258
-_nvnthf_258:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_258
+nvnthf_258:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #4128
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_259
-_nvnthf_259:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_259
+nvnthf_259:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #4144
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_260
-_nvnthf_260:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_260
+nvnthf_260:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #4160
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_261
-_nvnthf_261:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_261
+nvnthf_261:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #4176
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_262
-_nvnthf_262:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_262
+nvnthf_262:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #4192
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_263
-_nvnthf_263:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_263
+nvnthf_263:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #4208
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_264
-_nvnthf_264:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_264
+nvnthf_264:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #4224
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_265
-_nvnthf_265:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_265
+nvnthf_265:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #4240
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_266
-_nvnthf_266:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_266
+nvnthf_266:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #4256
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_267
-_nvnthf_267:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_267
+nvnthf_267:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #4272
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_268
-_nvnthf_268:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_268
+nvnthf_268:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #4288
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_269
-_nvnthf_269:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_269
+nvnthf_269:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #4304
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_270
-_nvnthf_270:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_270
+nvnthf_270:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #4320
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_271
-_nvnthf_271:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_271
+nvnthf_271:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #4336
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_272
-_nvnthf_272:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_272
+nvnthf_272:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #4352
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_273
-_nvnthf_273:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_273
+nvnthf_273:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #4368
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_274
-_nvnthf_274:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_274
+nvnthf_274:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #4384
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_275
-_nvnthf_275:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_275
+nvnthf_275:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #4400
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_276
-_nvnthf_276:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_276
+nvnthf_276:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #4416
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_277
-_nvnthf_277:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_277
+nvnthf_277:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #4432
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_278
-_nvnthf_278:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_278
+nvnthf_278:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #4448
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_279
-_nvnthf_279:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_279
+nvnthf_279:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #4464
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_280
-_nvnthf_280:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_280
+nvnthf_280:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #4480
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_281
-_nvnthf_281:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_281
+nvnthf_281:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #4496
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_282
-_nvnthf_282:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_282
+nvnthf_282:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #4512
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_283
-_nvnthf_283:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_283
+nvnthf_283:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #4528
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_284
-_nvnthf_284:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_284
+nvnthf_284:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #4544
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_285
-_nvnthf_285:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_285
+nvnthf_285:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #4560
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_286
-_nvnthf_286:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_286
+nvnthf_286:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #4576
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_287
-_nvnthf_287:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_287
+nvnthf_287:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #4592
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_288
-_nvnthf_288:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_288
+nvnthf_288:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #4608
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_289
-_nvnthf_289:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_289
+nvnthf_289:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #4624
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_290
-_nvnthf_290:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_290
+nvnthf_290:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #4640
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_291
-_nvnthf_291:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_291
+nvnthf_291:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #4656
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_292
-_nvnthf_292:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_292
+nvnthf_292:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #4672
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_293
-_nvnthf_293:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_293
+nvnthf_293:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #4688
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_294
-_nvnthf_294:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_294
+nvnthf_294:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #4704
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_295
-_nvnthf_295:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_295
+nvnthf_295:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #4720
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_296
-_nvnthf_296:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_296
+nvnthf_296:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #4736
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_297
-_nvnthf_297:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_297
+nvnthf_297:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #4752
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_298
-_nvnthf_298:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_298
+nvnthf_298:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #4768
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_299
-_nvnthf_299:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_299
+nvnthf_299:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #4784
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_300
-_nvnthf_300:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_300
+nvnthf_300:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #4800
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_301
-_nvnthf_301:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_301
+nvnthf_301:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #4816
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_302
-_nvnthf_302:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_302
+nvnthf_302:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #4832
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_303
-_nvnthf_303:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_303
+nvnthf_303:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #4848
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_304
-_nvnthf_304:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_304
+nvnthf_304:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #4864
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_305
-_nvnthf_305:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_305
+nvnthf_305:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #4880
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_306
-_nvnthf_306:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_306
+nvnthf_306:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #4896
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_307
-_nvnthf_307:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_307
+nvnthf_307:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #4912
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_308
-_nvnthf_308:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_308
+nvnthf_308:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #4928
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_309
-_nvnthf_309:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_309
+nvnthf_309:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #4944
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_310
-_nvnthf_310:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_310
+nvnthf_310:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #4960
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_311
-_nvnthf_311:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_311
+nvnthf_311:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #4976
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_312
-_nvnthf_312:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_312
+nvnthf_312:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #4992
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_313
-_nvnthf_313:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_313
+nvnthf_313:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #5008
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_314
-_nvnthf_314:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_314
+nvnthf_314:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #5024
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_315
-_nvnthf_315:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_315
+nvnthf_315:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #5040
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_316
-_nvnthf_316:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_316
+nvnthf_316:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #5056
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_317
-_nvnthf_317:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_317
+nvnthf_317:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #5072
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_318
-_nvnthf_318:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_318
+nvnthf_318:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #5088
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_319
-_nvnthf_319:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_319
+nvnthf_319:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #5104
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_320
-_nvnthf_320:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_320
+nvnthf_320:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #5120
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_321
-_nvnthf_321:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_321
+nvnthf_321:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #5136
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_322
-_nvnthf_322:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_322
+nvnthf_322:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #5152
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_323
-_nvnthf_323:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_323
+nvnthf_323:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #5168
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_324
-_nvnthf_324:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_324
+nvnthf_324:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #5184
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_325
-_nvnthf_325:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_325
+nvnthf_325:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #5200
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_326
-_nvnthf_326:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_326
+nvnthf_326:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #5216
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_327
-_nvnthf_327:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_327
+nvnthf_327:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #5232
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_328
-_nvnthf_328:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_328
+nvnthf_328:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #5248
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_329
-_nvnthf_329:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_329
+nvnthf_329:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #5264
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_330
-_nvnthf_330:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_330
+nvnthf_330:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #5280
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_331
-_nvnthf_331:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_331
+nvnthf_331:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #5296
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_332
-_nvnthf_332:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_332
+nvnthf_332:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #5312
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_333
-_nvnthf_333:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_333
+nvnthf_333:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #5328
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_334
-_nvnthf_334:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_334
+nvnthf_334:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #5344
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_335
-_nvnthf_335:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_335
+nvnthf_335:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #5360
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_336
-_nvnthf_336:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_336
+nvnthf_336:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #5376
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_337
-_nvnthf_337:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_337
+nvnthf_337:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #5392
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_338
-_nvnthf_338:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_338
+nvnthf_338:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #5408
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_339
-_nvnthf_339:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_339
+nvnthf_339:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #5424
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_340
-_nvnthf_340:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_340
+nvnthf_340:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #5440
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_341
-_nvnthf_341:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_341
+nvnthf_341:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #5456
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_342
-_nvnthf_342:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_342
+nvnthf_342:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #5472
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_343
-_nvnthf_343:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_343
+nvnthf_343:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #5488
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_344
-_nvnthf_344:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_344
+nvnthf_344:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #5504
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_345
-_nvnthf_345:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_345
+nvnthf_345:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #5520
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_346
-_nvnthf_346:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_346
+nvnthf_346:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #5536
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_347
-_nvnthf_347:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_347
+nvnthf_347:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #5552
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_348
-_nvnthf_348:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_348
+nvnthf_348:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #5568
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_349
-_nvnthf_349:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_349
+nvnthf_349:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #5584
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_350
-_nvnthf_350:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_350
+nvnthf_350:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #5600
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_351
-_nvnthf_351:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_351
+nvnthf_351:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #5616
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_352
-_nvnthf_352:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_352
+nvnthf_352:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #5632
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_353
-_nvnthf_353:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_353
+nvnthf_353:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #5648
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_354
-_nvnthf_354:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_354
+nvnthf_354:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #5664
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_355
-_nvnthf_355:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_355
+nvnthf_355:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #5680
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_356
-_nvnthf_356:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_356
+nvnthf_356:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #5696
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_357
-_nvnthf_357:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_357
+nvnthf_357:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #5712
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_358
-_nvnthf_358:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_358
+nvnthf_358:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #5728
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_359
-_nvnthf_359:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_359
+nvnthf_359:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #5744
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_360
-_nvnthf_360:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_360
+nvnthf_360:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #5760
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_361
-_nvnthf_361:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_361
+nvnthf_361:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #5776
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_362
-_nvnthf_362:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_362
+nvnthf_362:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #5792
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_363
-_nvnthf_363:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_363
+nvnthf_363:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #5808
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_364
-_nvnthf_364:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_364
+nvnthf_364:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #5824
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_365
-_nvnthf_365:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_365
+nvnthf_365:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #5840
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_366
-_nvnthf_366:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_366
+nvnthf_366:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #5856
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_367
-_nvnthf_367:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_367
+nvnthf_367:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #5872
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_368
-_nvnthf_368:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_368
+nvnthf_368:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #5888
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_369
-_nvnthf_369:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_369
+nvnthf_369:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #5904
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_370
-_nvnthf_370:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_370
+nvnthf_370:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #5920
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_371
-_nvnthf_371:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_371
+nvnthf_371:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #5936
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_372
-_nvnthf_372:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_372
+nvnthf_372:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #5952
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_373
-_nvnthf_373:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_373
+nvnthf_373:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #5968
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_374
-_nvnthf_374:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_374
+nvnthf_374:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #5984
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_375
-_nvnthf_375:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_375
+nvnthf_375:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #6000
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_376
-_nvnthf_376:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_376
+nvnthf_376:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #6016
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_377
-_nvnthf_377:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_377
+nvnthf_377:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #6032
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_378
-_nvnthf_378:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_378
+nvnthf_378:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #6048
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_379
-_nvnthf_379:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_379
+nvnthf_379:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #6064
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_380
-_nvnthf_380:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_380
+nvnthf_380:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #6080
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_381
-_nvnthf_381:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_381
+nvnthf_381:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #6096
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_382
-_nvnthf_382:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_382
+nvnthf_382:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #6112
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_383
-_nvnthf_383:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_383
+nvnthf_383:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #6128
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_384
-_nvnthf_384:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_384
+nvnthf_384:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #6144
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_385
-_nvnthf_385:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_385
+nvnthf_385:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #6160
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_386
-_nvnthf_386:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_386
+nvnthf_386:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #6176
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_387
-_nvnthf_387:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_387
+nvnthf_387:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #6192
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_388
-_nvnthf_388:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_388
+nvnthf_388:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #6208
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_389
-_nvnthf_389:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_389
+nvnthf_389:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #6224
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_390
-_nvnthf_390:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_390
+nvnthf_390:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #6240
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_391
-_nvnthf_391:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_391
+nvnthf_391:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #6256
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_392
-_nvnthf_392:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_392
+nvnthf_392:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #6272
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_393
-_nvnthf_393:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_393
+nvnthf_393:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #6288
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_394
-_nvnthf_394:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_394
+nvnthf_394:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #6304
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_395
-_nvnthf_395:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_395
+nvnthf_395:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #6320
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_396
-_nvnthf_396:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_396
+nvnthf_396:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #6336
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_397
-_nvnthf_397:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_397
+nvnthf_397:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #6352
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_398
-_nvnthf_398:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_398
+nvnthf_398:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #6368
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_399
-_nvnthf_399:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_399
+nvnthf_399:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #6384
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_400
-_nvnthf_400:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_400
+nvnthf_400:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #6400
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_401
-_nvnthf_401:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_401
+nvnthf_401:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #6416
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_402
-_nvnthf_402:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_402
+nvnthf_402:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #6432
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_403
-_nvnthf_403:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_403
+nvnthf_403:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #6448
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_404
-_nvnthf_404:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_404
+nvnthf_404:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #6464
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_405
-_nvnthf_405:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_405
+nvnthf_405:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #6480
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_406
-_nvnthf_406:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_406
+nvnthf_406:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #6496
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_407
-_nvnthf_407:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_407
+nvnthf_407:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #6512
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_408
-_nvnthf_408:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_408
+nvnthf_408:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #6528
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_409
-_nvnthf_409:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_409
+nvnthf_409:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #6544
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_410
-_nvnthf_410:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_410
+nvnthf_410:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #6560
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_411
-_nvnthf_411:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_411
+nvnthf_411:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #6576
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_412
-_nvnthf_412:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_412
+nvnthf_412:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #6592
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_413
-_nvnthf_413:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_413
+nvnthf_413:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #6608
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_414
-_nvnthf_414:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_414
+nvnthf_414:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #6624
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_415
-_nvnthf_415:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_415
+nvnthf_415:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #6640
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_416
-_nvnthf_416:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_416
+nvnthf_416:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #6656
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_417
-_nvnthf_417:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_417
+nvnthf_417:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #6672
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_418
-_nvnthf_418:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_418
+nvnthf_418:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #6688
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_419
-_nvnthf_419:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_419
+nvnthf_419:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #6704
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_420
-_nvnthf_420:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_420
+nvnthf_420:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #6720
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_421
-_nvnthf_421:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_421
+nvnthf_421:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #6736
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_422
-_nvnthf_422:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_422
+nvnthf_422:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #6752
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_423
-_nvnthf_423:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_423
+nvnthf_423:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #6768
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_424
-_nvnthf_424:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_424
+nvnthf_424:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #6784
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_425
-_nvnthf_425:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_425
+nvnthf_425:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #6800
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_426
-_nvnthf_426:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_426
+nvnthf_426:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #6816
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_427
-_nvnthf_427:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_427
+nvnthf_427:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #6832
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_428
-_nvnthf_428:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_428
+nvnthf_428:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #6848
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_429
-_nvnthf_429:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_429
+nvnthf_429:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #6864
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_430
-_nvnthf_430:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_430
+nvnthf_430:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #6880
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_431
-_nvnthf_431:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_431
+nvnthf_431:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #6896
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_432
-_nvnthf_432:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_432
+nvnthf_432:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #6912
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_433
-_nvnthf_433:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_433
+nvnthf_433:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #6928
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_434
-_nvnthf_434:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_434
+nvnthf_434:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #6944
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_435
-_nvnthf_435:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_435
+nvnthf_435:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #6960
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_436
-_nvnthf_436:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_436
+nvnthf_436:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #6976
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_437
-_nvnthf_437:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_437
+nvnthf_437:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #6992
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_438
-_nvnthf_438:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_438
+nvnthf_438:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #7008
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_439
-_nvnthf_439:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_439
+nvnthf_439:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #7024
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_440
-_nvnthf_440:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_440
+nvnthf_440:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #7040
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_441
-_nvnthf_441:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_441
+nvnthf_441:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #7056
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_442
-_nvnthf_442:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_442
+nvnthf_442:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #7072
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_443
-_nvnthf_443:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_443
+nvnthf_443:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #7088
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_444
-_nvnthf_444:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_444
+nvnthf_444:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #7104
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_445
-_nvnthf_445:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_445
+nvnthf_445:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #7120
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_446
-_nvnthf_446:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_446
+nvnthf_446:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #7136
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_447
-_nvnthf_447:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_447
+nvnthf_447:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #7152
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_448
-_nvnthf_448:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_448
+nvnthf_448:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #7168
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_449
-_nvnthf_449:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_449
+nvnthf_449:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #7184
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_450
-_nvnthf_450:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_450
+nvnthf_450:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #7200
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_451
-_nvnthf_451:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_451
+nvnthf_451:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #7216
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_452
-_nvnthf_452:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_452
+nvnthf_452:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #7232
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_453
-_nvnthf_453:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_453
+nvnthf_453:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #7248
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_454
-_nvnthf_454:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_454
+nvnthf_454:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #7264
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_455
-_nvnthf_455:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_455
+nvnthf_455:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #7280
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_456
-_nvnthf_456:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_456
+nvnthf_456:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #7296
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_457
-_nvnthf_457:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_457
+nvnthf_457:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #7312
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_458
-_nvnthf_458:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_458
+nvnthf_458:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #7328
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_459
-_nvnthf_459:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_459
+nvnthf_459:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #7344
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_460
-_nvnthf_460:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_460
+nvnthf_460:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #7360
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_461
-_nvnthf_461:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_461
+nvnthf_461:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #7376
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_462
-_nvnthf_462:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_462
+nvnthf_462:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #7392
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_463
-_nvnthf_463:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_463
+nvnthf_463:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #7408
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_464
-_nvnthf_464:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_464
+nvnthf_464:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #7424
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_465
-_nvnthf_465:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_465
+nvnthf_465:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #7440
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_466
-_nvnthf_466:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_466
+nvnthf_466:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #7456
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_467
-_nvnthf_467:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_467
+nvnthf_467:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #7472
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_468
-_nvnthf_468:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_468
+nvnthf_468:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #7488
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_469
-_nvnthf_469:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_469
+nvnthf_469:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #7504
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_470
-_nvnthf_470:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_470
+nvnthf_470:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #7520
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_471
-_nvnthf_471:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_471
+nvnthf_471:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #7536
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_472
-_nvnthf_472:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_472
+nvnthf_472:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #7552
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_473
-_nvnthf_473:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_473
+nvnthf_473:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #7568
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_474
-_nvnthf_474:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_474
+nvnthf_474:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #7584
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_475
-_nvnthf_475:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_475
+nvnthf_475:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #7600
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_476
-_nvnthf_476:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_476
+nvnthf_476:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #7616
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_477
-_nvnthf_477:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_477
+nvnthf_477:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #7632
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_478
-_nvnthf_478:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_478
+nvnthf_478:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #7648
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_479
-_nvnthf_479:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_479
+nvnthf_479:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #7664
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_480
-_nvnthf_480:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_480
+nvnthf_480:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #7680
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_481
-_nvnthf_481:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_481
+nvnthf_481:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #7696
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_482
-_nvnthf_482:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_482
+nvnthf_482:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #7712
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_483
-_nvnthf_483:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_483
+nvnthf_483:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #7728
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_484
-_nvnthf_484:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_484
+nvnthf_484:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #7744
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_485
-_nvnthf_485:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_485
+nvnthf_485:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #7760
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_486
-_nvnthf_486:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_486
+nvnthf_486:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #7776
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_487
-_nvnthf_487:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_487
+nvnthf_487:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #7792
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_488
-_nvnthf_488:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_488
+nvnthf_488:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #7808
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_489
-_nvnthf_489:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_489
+nvnthf_489:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #7824
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_490
-_nvnthf_490:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_490
+nvnthf_490:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #7840
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_491
-_nvnthf_491:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_491
+nvnthf_491:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #7856
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_492
-_nvnthf_492:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_492
+nvnthf_492:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #7872
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_493
-_nvnthf_493:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_493
+nvnthf_493:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #7888
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_494
-_nvnthf_494:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_494
+nvnthf_494:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #7904
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_495
-_nvnthf_495:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_495
+nvnthf_495:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #7920
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_496
-_nvnthf_496:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_496
+nvnthf_496:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #7936
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_497
-_nvnthf_497:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_497
+nvnthf_497:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #7952
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_498
-_nvnthf_498:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_498
+nvnthf_498:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #7968
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_499
-_nvnthf_499:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_499
+nvnthf_499:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #7984
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_500
-_nvnthf_500:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_500
+nvnthf_500:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #8000
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_501
-_nvnthf_501:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_501
+nvnthf_501:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #8016
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_502
-_nvnthf_502:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_502
+nvnthf_502:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #8032
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_503
-_nvnthf_503:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_503
+nvnthf_503:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #8048
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_504
-_nvnthf_504:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_504
+nvnthf_504:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #8064
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_505
-_nvnthf_505:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_505
+nvnthf_505:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #8080
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_506
-_nvnthf_506:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_506
+nvnthf_506:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #8096
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_507
-_nvnthf_507:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_507
+nvnthf_507:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #8112
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_508
-_nvnthf_508:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_508
+nvnthf_508:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #8128
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_509
-_nvnthf_509:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_509
+nvnthf_509:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #8144
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_510
-_nvnthf_510:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_510
+nvnthf_510:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #8160
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_511
-_nvnthf_511:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_511
+nvnthf_511:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #8176
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_512
-_nvnthf_512:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_512
+nvnthf_512:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #8192
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_513
-_nvnthf_513:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_513
+nvnthf_513:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #8208
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_514
-_nvnthf_514:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_514
+nvnthf_514:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #8224
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_515
-_nvnthf_515:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_515
+nvnthf_515:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #8240
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_516
-_nvnthf_516:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_516
+nvnthf_516:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #8256
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_517
-_nvnthf_517:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_517
+nvnthf_517:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #8272
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_518
-_nvnthf_518:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_518
+nvnthf_518:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #8288
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_519
-_nvnthf_519:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_519
+nvnthf_519:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #8304
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_520
-_nvnthf_520:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_520
+nvnthf_520:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #8320
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_521
-_nvnthf_521:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_521
+nvnthf_521:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #8336
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_522
-_nvnthf_522:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_522
+nvnthf_522:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #8352
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_523
-_nvnthf_523:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_523
+nvnthf_523:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #8368
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_524
-_nvnthf_524:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_524
+nvnthf_524:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #8384
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_525
-_nvnthf_525:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_525
+nvnthf_525:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #8400
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_526
-_nvnthf_526:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_526
+nvnthf_526:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #8416
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_527
-_nvnthf_527:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_527
+nvnthf_527:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #8432
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_528
-_nvnthf_528:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_528
+nvnthf_528:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #8448
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_529
-_nvnthf_529:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_529
+nvnthf_529:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #8464
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_530
-_nvnthf_530:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_530
+nvnthf_530:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #8480
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_531
-_nvnthf_531:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_531
+nvnthf_531:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #8496
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_532
-_nvnthf_532:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_532
+nvnthf_532:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #8512
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_533
-_nvnthf_533:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_533
+nvnthf_533:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #8528
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_534
-_nvnthf_534:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_534
+nvnthf_534:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #8544
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_535
-_nvnthf_535:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_535
+nvnthf_535:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #8560
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_536
-_nvnthf_536:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_536
+nvnthf_536:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #8576
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_537
-_nvnthf_537:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_537
+nvnthf_537:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #8592
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_538
-_nvnthf_538:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_538
+nvnthf_538:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #8608
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_539
-_nvnthf_539:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_539
+nvnthf_539:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #8624
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_540
-_nvnthf_540:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_540
+nvnthf_540:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #8640
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_541
-_nvnthf_541:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_541
+nvnthf_541:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #8656
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_542
-_nvnthf_542:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_542
+nvnthf_542:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #8672
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_543
-_nvnthf_543:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_543
+nvnthf_543:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #8688
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_544
-_nvnthf_544:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_544
+nvnthf_544:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #8704
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_545
-_nvnthf_545:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_545
+nvnthf_545:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #8720
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_546
-_nvnthf_546:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_546
+nvnthf_546:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #8736
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_547
-_nvnthf_547:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_547
+nvnthf_547:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #8752
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_548
-_nvnthf_548:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_548
+nvnthf_548:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #8768
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_549
-_nvnthf_549:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_549
+nvnthf_549:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #8784
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_550
-_nvnthf_550:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_550
+nvnthf_550:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #8800
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_551
-_nvnthf_551:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_551
+nvnthf_551:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #8816
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_552
-_nvnthf_552:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_552
+nvnthf_552:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #8832
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_553
-_nvnthf_553:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_553
+nvnthf_553:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #8848
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_554
-_nvnthf_554:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_554
+nvnthf_554:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #8864
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_555
-_nvnthf_555:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_555
+nvnthf_555:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #8880
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_556
-_nvnthf_556:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_556
+nvnthf_556:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #8896
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_557
-_nvnthf_557:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_557
+nvnthf_557:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #8912
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_558
-_nvnthf_558:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_558
+nvnthf_558:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #8928
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_559
-_nvnthf_559:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_559
+nvnthf_559:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #8944
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_560
-_nvnthf_560:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_560
+nvnthf_560:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #8960
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_561
-_nvnthf_561:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_561
+nvnthf_561:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #8976
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_562
-_nvnthf_562:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_562
+nvnthf_562:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #8992
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_563
-_nvnthf_563:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_563
+nvnthf_563:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #9008
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_564
-_nvnthf_564:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_564
+nvnthf_564:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #9024
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_565
-_nvnthf_565:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_565
+nvnthf_565:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #9040
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_566
-_nvnthf_566:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_566
+nvnthf_566:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #9056
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_567
-_nvnthf_567:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_567
+nvnthf_567:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #9072
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_568
-_nvnthf_568:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_568
+nvnthf_568:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #9088
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_569
-_nvnthf_569:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_569
+nvnthf_569:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #9104
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_570
-_nvnthf_570:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_570
+nvnthf_570:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #9120
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_571
-_nvnthf_571:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_571
+nvnthf_571:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #9136
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_572
-_nvnthf_572:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_572
+nvnthf_572:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #9152
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_573
-_nvnthf_573:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_573
+nvnthf_573:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #9168
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_574
-_nvnthf_574:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_574
+nvnthf_574:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #9184
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_575
-_nvnthf_575:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_575
+nvnthf_575:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #9200
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_576
-_nvnthf_576:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_576
+nvnthf_576:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #9216
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_577
-_nvnthf_577:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_577
+nvnthf_577:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #9232
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_578
-_nvnthf_578:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_578
+nvnthf_578:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #9248
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_579
-_nvnthf_579:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_579
+nvnthf_579:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #9264
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_580
-_nvnthf_580:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_580
+nvnthf_580:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #9280
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_581
-_nvnthf_581:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_581
+nvnthf_581:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #9296
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_582
-_nvnthf_582:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_582
+nvnthf_582:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #9312
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_583
-_nvnthf_583:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_583
+nvnthf_583:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #9328
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_584
-_nvnthf_584:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_584
+nvnthf_584:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #9344
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_585
-_nvnthf_585:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_585
+nvnthf_585:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #9360
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_586
-_nvnthf_586:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_586
+nvnthf_586:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #9376
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_587
-_nvnthf_587:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_587
+nvnthf_587:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #9392
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_588
-_nvnthf_588:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_588
+nvnthf_588:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #9408
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_589
-_nvnthf_589:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_589
+nvnthf_589:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #9424
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_590
-_nvnthf_590:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_590
+nvnthf_590:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #9440
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_591
-_nvnthf_591:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_591
+nvnthf_591:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #9456
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_592
-_nvnthf_592:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_592
+nvnthf_592:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #9472
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_593
-_nvnthf_593:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_593
+nvnthf_593:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #9488
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_594
-_nvnthf_594:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_594
+nvnthf_594:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #9504
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_595
-_nvnthf_595:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_595
+nvnthf_595:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #9520
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_596
-_nvnthf_596:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_596
+nvnthf_596:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #9536
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_597
-_nvnthf_597:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_597
+nvnthf_597:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #9552
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_598
-_nvnthf_598:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_598
+nvnthf_598:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #9568
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_599
-_nvnthf_599:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_599
+nvnthf_599:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #9584
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_600
-_nvnthf_600:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_600
+nvnthf_600:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #9600
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_601
-_nvnthf_601:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_601
+nvnthf_601:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #9616
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_602
-_nvnthf_602:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_602
+nvnthf_602:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #9632
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_603
-_nvnthf_603:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_603
+nvnthf_603:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #9648
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_604
-_nvnthf_604:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_604
+nvnthf_604:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #9664
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_605
-_nvnthf_605:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_605
+nvnthf_605:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #9680
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_606
-_nvnthf_606:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_606
+nvnthf_606:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #9696
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_607
-_nvnthf_607:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_607
+nvnthf_607:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #9712
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_608
-_nvnthf_608:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_608
+nvnthf_608:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #9728
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_609
-_nvnthf_609:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_609
+nvnthf_609:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #9744
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_610
-_nvnthf_610:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_610
+nvnthf_610:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #9760
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_611
-_nvnthf_611:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_611
+nvnthf_611:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #9776
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_612
-_nvnthf_612:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_612
+nvnthf_612:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #9792
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_613
-_nvnthf_613:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_613
+nvnthf_613:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #9808
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_614
-_nvnthf_614:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_614
+nvnthf_614:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #9824
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_615
-_nvnthf_615:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_615
+nvnthf_615:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #9840
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_616
-_nvnthf_616:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_616
+nvnthf_616:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #9856
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_617
-_nvnthf_617:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_617
+nvnthf_617:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #9872
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_618
-_nvnthf_618:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_618
+nvnthf_618:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #9888
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_619
-_nvnthf_619:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_619
+nvnthf_619:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #9904
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_620
-_nvnthf_620:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_620
+nvnthf_620:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #9920
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_621
-_nvnthf_621:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_621
+nvnthf_621:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #9936
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_622
-_nvnthf_622:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_622
+nvnthf_622:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #9952
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_623
-_nvnthf_623:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_623
+nvnthf_623:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #9968
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_624
-_nvnthf_624:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_624
+nvnthf_624:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #9984
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_625
-_nvnthf_625:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_625
+nvnthf_625:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #10000
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_626
-_nvnthf_626:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_626
+nvnthf_626:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #10016
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_627
-_nvnthf_627:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_627
+nvnthf_627:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #10032
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_628
-_nvnthf_628:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_628
+nvnthf_628:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #10048
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_629
-_nvnthf_629:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_629
+nvnthf_629:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #10064
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_630
-_nvnthf_630:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_630
+nvnthf_630:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #10080
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_631
-_nvnthf_631:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_631
+nvnthf_631:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #10096
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_632
-_nvnthf_632:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_632
+nvnthf_632:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #10112
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_633
-_nvnthf_633:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_633
+nvnthf_633:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #10128
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_634
-_nvnthf_634:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_634
+nvnthf_634:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #10144
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_635
-_nvnthf_635:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_635
+nvnthf_635:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #10160
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_636
-_nvnthf_636:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_636
+nvnthf_636:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #10176
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_637
-_nvnthf_637:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_637
+nvnthf_637:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #10192
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_638
-_nvnthf_638:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_638
+nvnthf_638:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #10208
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_639
-_nvnthf_639:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_639
+nvnthf_639:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #10224
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_640
-_nvnthf_640:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_640
+nvnthf_640:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #10240
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_641
-_nvnthf_641:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_641
+nvnthf_641:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #10256
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_642
-_nvnthf_642:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_642
+nvnthf_642:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #10272
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_643
-_nvnthf_643:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_643
+nvnthf_643:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #10288
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_644
-_nvnthf_644:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_644
+nvnthf_644:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #10304
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_645
-_nvnthf_645:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_645
+nvnthf_645:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #10320
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_646
-_nvnthf_646:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_646
+nvnthf_646:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #10336
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_647
-_nvnthf_647:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_647
+nvnthf_647:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #10352
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_648
-_nvnthf_648:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_648
+nvnthf_648:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #10368
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_649
-_nvnthf_649:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_649
+nvnthf_649:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #10384
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_650
-_nvnthf_650:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_650
+nvnthf_650:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #10400
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_651
-_nvnthf_651:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_651
+nvnthf_651:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #10416
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_652
-_nvnthf_652:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_652
+nvnthf_652:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #10432
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_653
-_nvnthf_653:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_653
+nvnthf_653:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #10448
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_654
-_nvnthf_654:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_654
+nvnthf_654:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #10464
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_655
-_nvnthf_655:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_655
+nvnthf_655:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #10480
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_656
-_nvnthf_656:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_656
+nvnthf_656:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #10496
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_657
-_nvnthf_657:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_657
+nvnthf_657:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #10512
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_658
-_nvnthf_658:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_658
+nvnthf_658:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #10528
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_659
-_nvnthf_659:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_659
+nvnthf_659:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #10544
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_660
-_nvnthf_660:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_660
+nvnthf_660:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #10560
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_661
-_nvnthf_661:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_661
+nvnthf_661:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #10576
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_662
-_nvnthf_662:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_662
+nvnthf_662:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #10592
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_663
-_nvnthf_663:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_663
+nvnthf_663:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #10608
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_664
-_nvnthf_664:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_664
+nvnthf_664:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #10624
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_665
-_nvnthf_665:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_665
+nvnthf_665:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #10640
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_666
-_nvnthf_666:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_666
+nvnthf_666:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #10656
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_667
-_nvnthf_667:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_667
+nvnthf_667:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #10672
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_668
-_nvnthf_668:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_668
+nvnthf_668:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #10688
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_669
-_nvnthf_669:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_669
+nvnthf_669:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #10704
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_670
-_nvnthf_670:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_670
+nvnthf_670:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #10720
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_671
-_nvnthf_671:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_671
+nvnthf_671:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #10736
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_672
-_nvnthf_672:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_672
+nvnthf_672:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #10752
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_673
-_nvnthf_673:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_673
+nvnthf_673:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #10768
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_674
-_nvnthf_674:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_674
+nvnthf_674:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #10784
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_675
-_nvnthf_675:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_675
+nvnthf_675:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #10800
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_676
-_nvnthf_676:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_676
+nvnthf_676:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #10816
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_677
-_nvnthf_677:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_677
+nvnthf_677:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #10832
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_678
-_nvnthf_678:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_678
+nvnthf_678:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #10848
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_679
-_nvnthf_679:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_679
+nvnthf_679:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #10864
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_680
-_nvnthf_680:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_680
+nvnthf_680:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #10880
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_681
-_nvnthf_681:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_681
+nvnthf_681:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #10896
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_682
-_nvnthf_682:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_682
+nvnthf_682:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #10912
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_683
-_nvnthf_683:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_683
+nvnthf_683:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #10928
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_684
-_nvnthf_684:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_684
+nvnthf_684:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #10944
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_685
-_nvnthf_685:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_685
+nvnthf_685:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #10960
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_686
-_nvnthf_686:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_686
+nvnthf_686:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #10976
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_687
-_nvnthf_687:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_687
+nvnthf_687:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #10992
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_688
-_nvnthf_688:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_688
+nvnthf_688:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #11008
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_689
-_nvnthf_689:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_689
+nvnthf_689:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #11024
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_690
-_nvnthf_690:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_690
+nvnthf_690:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #11040
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_691
-_nvnthf_691:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_691
+nvnthf_691:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #11056
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_692
-_nvnthf_692:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_692
+nvnthf_692:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #11072
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_693
-_nvnthf_693:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_693
+nvnthf_693:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #11088
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_694
-_nvnthf_694:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_694
+nvnthf_694:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #11104
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_695
-_nvnthf_695:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_695
+nvnthf_695:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #11120
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_696
-_nvnthf_696:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_696
+nvnthf_696:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #11136
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_697
-_nvnthf_697:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_697
+nvnthf_697:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #11152
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_698
-_nvnthf_698:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_698
+nvnthf_698:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #11168
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_699
-_nvnthf_699:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_699
+nvnthf_699:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #11184
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_700
-_nvnthf_700:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_700
+nvnthf_700:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #11200
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_701
-_nvnthf_701:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_701
+nvnthf_701:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #11216
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_702
-_nvnthf_702:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_702
+nvnthf_702:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #11232
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_703
-_nvnthf_703:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_703
+nvnthf_703:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #11248
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_704
-_nvnthf_704:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_704
+nvnthf_704:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #11264
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_705
-_nvnthf_705:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_705
+nvnthf_705:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #11280
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_706
-_nvnthf_706:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_706
+nvnthf_706:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #11296
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_707
-_nvnthf_707:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_707
+nvnthf_707:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #11312
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_708
-_nvnthf_708:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_708
+nvnthf_708:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #11328
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_709
-_nvnthf_709:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_709
+nvnthf_709:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #11344
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_710
-_nvnthf_710:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_710
+nvnthf_710:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #11360
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_711
-_nvnthf_711:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_711
+nvnthf_711:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #11376
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_712
-_nvnthf_712:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_712
+nvnthf_712:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #11392
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_713
-_nvnthf_713:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_713
+nvnthf_713:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #11408
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_714
-_nvnthf_714:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_714
+nvnthf_714:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #11424
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_715
-_nvnthf_715:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_715
+nvnthf_715:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #11440
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_716
-_nvnthf_716:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_716
+nvnthf_716:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #11456
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_717
-_nvnthf_717:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_717
+nvnthf_717:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #11472
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_718
-_nvnthf_718:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_718
+nvnthf_718:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #11488
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_719
-_nvnthf_719:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_719
+nvnthf_719:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #11504
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_720
-_nvnthf_720:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_720
+nvnthf_720:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #11520
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_721
-_nvnthf_721:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_721
+nvnthf_721:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #11536
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_722
-_nvnthf_722:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_722
+nvnthf_722:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #11552
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_723
-_nvnthf_723:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_723
+nvnthf_723:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #11568
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_724
-_nvnthf_724:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_724
+nvnthf_724:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #11584
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_725
-_nvnthf_725:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_725
+nvnthf_725:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #11600
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_726
-_nvnthf_726:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_726
+nvnthf_726:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #11616
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_727
-_nvnthf_727:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_727
+nvnthf_727:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #11632
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_728
-_nvnthf_728:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_728
+nvnthf_728:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #11648
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_729
-_nvnthf_729:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_729
+nvnthf_729:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #11664
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_730
-_nvnthf_730:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_730
+nvnthf_730:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #11680
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_731
-_nvnthf_731:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_731
+nvnthf_731:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #11696
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_732
-_nvnthf_732:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_732
+nvnthf_732:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #11712
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_733
-_nvnthf_733:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_733
+nvnthf_733:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #11728
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_734
-_nvnthf_734:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_734
+nvnthf_734:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #11744
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_735
-_nvnthf_735:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_735
+nvnthf_735:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #11760
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_736
-_nvnthf_736:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_736
+nvnthf_736:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #11776
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_737
-_nvnthf_737:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_737
+nvnthf_737:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #11792
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
-    .globl _nvnthf_738
-_nvnthf_738:
-    adrp x16, _nvn_slot@PAGE
-    add x16, x16, _nvn_slot@PAGEOFF
+    .globl nvnthf_738
+nvnthf_738:
+    adrp x16, nvn_slot
+    add x16, x16, :lo12:nvn_slot
     mov x17, #11808
     add x16, x16, x17
     ldr x17, [x16, #8]
     br x17
     .data
     .p2align 3
-    .globl _nvn_thunk
-_nvn_thunk:
-    .quad _nvnth_0
-    .quad _nvnth_1
-    .quad _nvnth_2
-    .quad _nvnth_3
-    .quad _nvnth_4
-    .quad _nvnth_5
-    .quad _nvnth_6
-    .quad _nvnth_7
-    .quad _nvnth_8
-    .quad _nvnth_9
-    .quad _nvnth_10
-    .quad _nvnth_11
-    .quad _nvnth_12
-    .quad _nvnth_13
-    .quad _nvnth_14
-    .quad _nvnth_15
-    .quad _nvnth_16
-    .quad _nvnth_17
-    .quad _nvnth_18
-    .quad _nvnth_19
-    .quad _nvnth_20
-    .quad _nvnth_21
-    .quad _nvnth_22
-    .quad _nvnth_23
-    .quad _nvnth_24
-    .quad _nvnth_25
-    .quad _nvnth_26
-    .quad _nvnth_27
-    .quad _nvnth_28
-    .quad _nvnth_29
-    .quad _nvnth_30
-    .quad _nvnth_31
-    .quad _nvnth_32
-    .quad _nvnth_33
-    .quad _nvnth_34
-    .quad _nvnth_35
-    .quad _nvnth_36
-    .quad _nvnth_37
-    .quad _nvnth_38
-    .quad _nvnth_39
-    .quad _nvnth_40
-    .quad _nvnth_41
-    .quad _nvnth_42
-    .quad _nvnth_43
-    .quad _nvnth_44
-    .quad _nvnth_45
-    .quad _nvnth_46
-    .quad _nvnth_47
-    .quad _nvnth_48
-    .quad _nvnth_49
-    .quad _nvnth_50
-    .quad _nvnth_51
-    .quad _nvnth_52
-    .quad _nvnth_53
-    .quad _nvnth_54
-    .quad _nvnth_55
-    .quad _nvnth_56
-    .quad _nvnth_57
-    .quad _nvnth_58
-    .quad _nvnth_59
-    .quad _nvnth_60
-    .quad _nvnth_61
-    .quad _nvnth_62
-    .quad _nvnth_63
-    .quad _nvnth_64
-    .quad _nvnth_65
-    .quad _nvnth_66
-    .quad _nvnth_67
-    .quad _nvnth_68
-    .quad _nvnth_69
-    .quad _nvnth_70
-    .quad _nvnth_71
-    .quad _nvnth_72
-    .quad _nvnth_73
-    .quad _nvnth_74
-    .quad _nvnth_75
-    .quad _nvnth_76
-    .quad _nvnth_77
-    .quad _nvnth_78
-    .quad _nvnth_79
-    .quad _nvnth_80
-    .quad _nvnth_81
-    .quad _nvnth_82
-    .quad _nvnth_83
-    .quad _nvnth_84
-    .quad _nvnth_85
-    .quad _nvnth_86
-    .quad _nvnth_87
-    .quad _nvnth_88
-    .quad _nvnth_89
-    .quad _nvnth_90
-    .quad _nvnth_91
-    .quad _nvnth_92
-    .quad _nvnth_93
-    .quad _nvnth_94
-    .quad _nvnth_95
-    .quad _nvnth_96
-    .quad _nvnth_97
-    .quad _nvnth_98
-    .quad _nvnth_99
-    .quad _nvnth_100
-    .quad _nvnth_101
-    .quad _nvnth_102
-    .quad _nvnth_103
-    .quad _nvnth_104
-    .quad _nvnth_105
-    .quad _nvnth_106
-    .quad _nvnth_107
-    .quad _nvnth_108
-    .quad _nvnth_109
-    .quad _nvnth_110
-    .quad _nvnth_111
-    .quad _nvnth_112
-    .quad _nvnth_113
-    .quad _nvnth_114
-    .quad _nvnth_115
-    .quad _nvnth_116
-    .quad _nvnth_117
-    .quad _nvnth_118
-    .quad _nvnth_119
-    .quad _nvnth_120
-    .quad _nvnth_121
-    .quad _nvnth_122
-    .quad _nvnth_123
-    .quad _nvnth_124
-    .quad _nvnth_125
-    .quad _nvnth_126
-    .quad _nvnth_127
-    .quad _nvnth_128
-    .quad _nvnth_129
-    .quad _nvnth_130
-    .quad _nvnth_131
-    .quad _nvnth_132
-    .quad _nvnth_133
-    .quad _nvnth_134
-    .quad _nvnth_135
-    .quad _nvnth_136
-    .quad _nvnth_137
-    .quad _nvnth_138
-    .quad _nvnth_139
-    .quad _nvnth_140
-    .quad _nvnth_141
-    .quad _nvnth_142
-    .quad _nvnth_143
-    .quad _nvnth_144
-    .quad _nvnth_145
-    .quad _nvnth_146
-    .quad _nvnth_147
-    .quad _nvnth_148
-    .quad _nvnth_149
-    .quad _nvnth_150
-    .quad _nvnth_151
-    .quad _nvnth_152
-    .quad _nvnth_153
-    .quad _nvnth_154
-    .quad _nvnth_155
-    .quad _nvnth_156
-    .quad _nvnth_157
-    .quad _nvnth_158
-    .quad _nvnth_159
-    .quad _nvnth_160
-    .quad _nvnth_161
-    .quad _nvnth_162
-    .quad _nvnth_163
-    .quad _nvnth_164
-    .quad _nvnth_165
-    .quad _nvnth_166
-    .quad _nvnth_167
-    .quad _nvnth_168
-    .quad _nvnth_169
-    .quad _nvnth_170
-    .quad _nvnth_171
-    .quad _nvnth_172
-    .quad _nvnth_173
-    .quad _nvnth_174
-    .quad _nvnth_175
-    .quad _nvnth_176
-    .quad _nvnth_177
-    .quad _nvnth_178
-    .quad _nvnth_179
-    .quad _nvnth_180
-    .quad _nvnth_181
-    .quad _nvnth_182
-    .quad _nvnth_183
-    .quad _nvnth_184
-    .quad _nvnth_185
-    .quad _nvnth_186
-    .quad _nvnth_187
-    .quad _nvnth_188
-    .quad _nvnth_189
-    .quad _nvnth_190
-    .quad _nvnth_191
-    .quad _nvnth_192
-    .quad _nvnth_193
-    .quad _nvnth_194
-    .quad _nvnth_195
-    .quad _nvnth_196
-    .quad _nvnth_197
-    .quad _nvnth_198
-    .quad _nvnth_199
-    .quad _nvnth_200
-    .quad _nvnth_201
-    .quad _nvnth_202
-    .quad _nvnth_203
-    .quad _nvnth_204
-    .quad _nvnth_205
-    .quad _nvnth_206
-    .quad _nvnth_207
-    .quad _nvnth_208
-    .quad _nvnth_209
-    .quad _nvnth_210
-    .quad _nvnth_211
-    .quad _nvnth_212
-    .quad _nvnth_213
-    .quad _nvnth_214
-    .quad _nvnth_215
-    .quad _nvnth_216
-    .quad _nvnth_217
-    .quad _nvnth_218
-    .quad _nvnth_219
-    .quad _nvnth_220
-    .quad _nvnth_221
-    .quad _nvnth_222
-    .quad _nvnth_223
-    .quad _nvnth_224
-    .quad _nvnth_225
-    .quad _nvnth_226
-    .quad _nvnth_227
-    .quad _nvnth_228
-    .quad _nvnth_229
-    .quad _nvnth_230
-    .quad _nvnth_231
-    .quad _nvnth_232
-    .quad _nvnth_233
-    .quad _nvnth_234
-    .quad _nvnth_235
-    .quad _nvnth_236
-    .quad _nvnth_237
-    .quad _nvnth_238
-    .quad _nvnth_239
-    .quad _nvnth_240
-    .quad _nvnth_241
-    .quad _nvnth_242
-    .quad _nvnth_243
-    .quad _nvnth_244
-    .quad _nvnth_245
-    .quad _nvnth_246
-    .quad _nvnth_247
-    .quad _nvnth_248
-    .quad _nvnth_249
-    .quad _nvnth_250
-    .quad _nvnth_251
-    .quad _nvnth_252
-    .quad _nvnth_253
-    .quad _nvnth_254
-    .quad _nvnth_255
-    .quad _nvnth_256
-    .quad _nvnth_257
-    .quad _nvnth_258
-    .quad _nvnth_259
-    .quad _nvnth_260
-    .quad _nvnth_261
-    .quad _nvnth_262
-    .quad _nvnth_263
-    .quad _nvnth_264
-    .quad _nvnth_265
-    .quad _nvnth_266
-    .quad _nvnth_267
-    .quad _nvnth_268
-    .quad _nvnth_269
-    .quad _nvnth_270
-    .quad _nvnth_271
-    .quad _nvnth_272
-    .quad _nvnth_273
-    .quad _nvnth_274
-    .quad _nvnth_275
-    .quad _nvnth_276
-    .quad _nvnth_277
-    .quad _nvnth_278
-    .quad _nvnth_279
-    .quad _nvnth_280
-    .quad _nvnth_281
-    .quad _nvnth_282
-    .quad _nvnth_283
-    .quad _nvnth_284
-    .quad _nvnth_285
-    .quad _nvnth_286
-    .quad _nvnth_287
-    .quad _nvnth_288
-    .quad _nvnth_289
-    .quad _nvnth_290
-    .quad _nvnth_291
-    .quad _nvnth_292
-    .quad _nvnth_293
-    .quad _nvnth_294
-    .quad _nvnth_295
-    .quad _nvnth_296
-    .quad _nvnth_297
-    .quad _nvnth_298
-    .quad _nvnth_299
-    .quad _nvnth_300
-    .quad _nvnth_301
-    .quad _nvnth_302
-    .quad _nvnth_303
-    .quad _nvnth_304
-    .quad _nvnth_305
-    .quad _nvnth_306
-    .quad _nvnth_307
-    .quad _nvnth_308
-    .quad _nvnth_309
-    .quad _nvnth_310
-    .quad _nvnth_311
-    .quad _nvnth_312
-    .quad _nvnth_313
-    .quad _nvnth_314
-    .quad _nvnth_315
-    .quad _nvnth_316
-    .quad _nvnth_317
-    .quad _nvnth_318
-    .quad _nvnth_319
-    .quad _nvnth_320
-    .quad _nvnth_321
-    .quad _nvnth_322
-    .quad _nvnth_323
-    .quad _nvnth_324
-    .quad _nvnth_325
-    .quad _nvnth_326
-    .quad _nvnth_327
-    .quad _nvnth_328
-    .quad _nvnth_329
-    .quad _nvnth_330
-    .quad _nvnth_331
-    .quad _nvnth_332
-    .quad _nvnth_333
-    .quad _nvnth_334
-    .quad _nvnth_335
-    .quad _nvnth_336
-    .quad _nvnth_337
-    .quad _nvnth_338
-    .quad _nvnth_339
-    .quad _nvnth_340
-    .quad _nvnth_341
-    .quad _nvnth_342
-    .quad _nvnth_343
-    .quad _nvnth_344
-    .quad _nvnth_345
-    .quad _nvnth_346
-    .quad _nvnth_347
-    .quad _nvnth_348
-    .quad _nvnth_349
-    .quad _nvnth_350
-    .quad _nvnth_351
-    .quad _nvnth_352
-    .quad _nvnth_353
-    .quad _nvnth_354
-    .quad _nvnth_355
-    .quad _nvnth_356
-    .quad _nvnth_357
-    .quad _nvnth_358
-    .quad _nvnth_359
-    .quad _nvnth_360
-    .quad _nvnth_361
-    .quad _nvnth_362
-    .quad _nvnth_363
-    .quad _nvnth_364
-    .quad _nvnth_365
-    .quad _nvnth_366
-    .quad _nvnth_367
-    .quad _nvnth_368
-    .quad _nvnth_369
-    .quad _nvnth_370
-    .quad _nvnth_371
-    .quad _nvnth_372
-    .quad _nvnth_373
-    .quad _nvnth_374
-    .quad _nvnth_375
-    .quad _nvnth_376
-    .quad _nvnth_377
-    .quad _nvnth_378
-    .quad _nvnth_379
-    .quad _nvnth_380
-    .quad _nvnth_381
-    .quad _nvnth_382
-    .quad _nvnth_383
-    .quad _nvnth_384
-    .quad _nvnth_385
-    .quad _nvnth_386
-    .quad _nvnth_387
-    .quad _nvnth_388
-    .quad _nvnth_389
-    .quad _nvnth_390
-    .quad _nvnth_391
-    .quad _nvnth_392
-    .quad _nvnth_393
-    .quad _nvnth_394
-    .quad _nvnth_395
-    .quad _nvnth_396
-    .quad _nvnth_397
-    .quad _nvnth_398
-    .quad _nvnth_399
-    .quad _nvnth_400
-    .quad _nvnth_401
-    .quad _nvnth_402
-    .quad _nvnth_403
-    .quad _nvnth_404
-    .quad _nvnth_405
-    .quad _nvnth_406
-    .quad _nvnth_407
-    .quad _nvnth_408
-    .quad _nvnth_409
-    .quad _nvnth_410
-    .quad _nvnth_411
-    .quad _nvnth_412
-    .quad _nvnth_413
-    .quad _nvnth_414
-    .quad _nvnth_415
-    .quad _nvnth_416
-    .quad _nvnth_417
-    .quad _nvnth_418
-    .quad _nvnth_419
-    .quad _nvnth_420
-    .quad _nvnth_421
-    .quad _nvnth_422
-    .quad _nvnth_423
-    .quad _nvnth_424
-    .quad _nvnth_425
-    .quad _nvnth_426
-    .quad _nvnth_427
-    .quad _nvnth_428
-    .quad _nvnth_429
-    .quad _nvnth_430
-    .quad _nvnth_431
-    .quad _nvnth_432
-    .quad _nvnth_433
-    .quad _nvnth_434
-    .quad _nvnth_435
-    .quad _nvnth_436
-    .quad _nvnth_437
-    .quad _nvnth_438
-    .quad _nvnth_439
-    .quad _nvnth_440
-    .quad _nvnth_441
-    .quad _nvnth_442
-    .quad _nvnth_443
-    .quad _nvnth_444
-    .quad _nvnth_445
-    .quad _nvnth_446
-    .quad _nvnth_447
-    .quad _nvnth_448
-    .quad _nvnth_449
-    .quad _nvnth_450
-    .quad _nvnth_451
-    .quad _nvnth_452
-    .quad _nvnth_453
-    .quad _nvnth_454
-    .quad _nvnth_455
-    .quad _nvnth_456
-    .quad _nvnth_457
-    .quad _nvnth_458
-    .quad _nvnth_459
-    .quad _nvnth_460
-    .quad _nvnth_461
-    .quad _nvnth_462
-    .quad _nvnth_463
-    .quad _nvnth_464
-    .quad _nvnth_465
-    .quad _nvnth_466
-    .quad _nvnth_467
-    .quad _nvnth_468
-    .quad _nvnth_469
-    .quad _nvnth_470
-    .quad _nvnth_471
-    .quad _nvnth_472
-    .quad _nvnth_473
-    .quad _nvnth_474
-    .quad _nvnth_475
-    .quad _nvnth_476
-    .quad _nvnth_477
-    .quad _nvnth_478
-    .quad _nvnth_479
-    .quad _nvnth_480
-    .quad _nvnth_481
-    .quad _nvnth_482
-    .quad _nvnth_483
-    .quad _nvnth_484
-    .quad _nvnth_485
-    .quad _nvnth_486
-    .quad _nvnth_487
-    .quad _nvnth_488
-    .quad _nvnth_489
-    .quad _nvnth_490
-    .quad _nvnth_491
-    .quad _nvnth_492
-    .quad _nvnth_493
-    .quad _nvnth_494
-    .quad _nvnth_495
-    .quad _nvnth_496
-    .quad _nvnth_497
-    .quad _nvnth_498
-    .quad _nvnth_499
-    .quad _nvnth_500
-    .quad _nvnth_501
-    .quad _nvnth_502
-    .quad _nvnth_503
-    .quad _nvnth_504
-    .quad _nvnth_505
-    .quad _nvnth_506
-    .quad _nvnth_507
-    .quad _nvnth_508
-    .quad _nvnth_509
-    .quad _nvnth_510
-    .quad _nvnth_511
-    .quad _nvnth_512
-    .quad _nvnth_513
-    .quad _nvnth_514
-    .quad _nvnth_515
-    .quad _nvnth_516
-    .quad _nvnth_517
-    .quad _nvnth_518
-    .quad _nvnth_519
-    .quad _nvnth_520
-    .quad _nvnth_521
-    .quad _nvnth_522
-    .quad _nvnth_523
-    .quad _nvnth_524
-    .quad _nvnth_525
-    .quad _nvnth_526
-    .quad _nvnth_527
-    .quad _nvnth_528
-    .quad _nvnth_529
-    .quad _nvnth_530
-    .quad _nvnth_531
-    .quad _nvnth_532
-    .quad _nvnth_533
-    .quad _nvnth_534
-    .quad _nvnth_535
-    .quad _nvnth_536
-    .quad _nvnth_537
-    .quad _nvnth_538
-    .quad _nvnth_539
-    .quad _nvnth_540
-    .quad _nvnth_541
-    .quad _nvnth_542
-    .quad _nvnth_543
-    .quad _nvnth_544
-    .quad _nvnth_545
-    .quad _nvnth_546
-    .quad _nvnth_547
-    .quad _nvnth_548
-    .quad _nvnth_549
-    .quad _nvnth_550
-    .quad _nvnth_551
-    .quad _nvnth_552
-    .quad _nvnth_553
-    .quad _nvnth_554
-    .quad _nvnth_555
-    .quad _nvnth_556
-    .quad _nvnth_557
-    .quad _nvnth_558
-    .quad _nvnth_559
-    .quad _nvnth_560
-    .quad _nvnth_561
-    .quad _nvnth_562
-    .quad _nvnth_563
-    .quad _nvnth_564
-    .quad _nvnth_565
-    .quad _nvnth_566
-    .quad _nvnth_567
-    .quad _nvnth_568
-    .quad _nvnth_569
-    .quad _nvnth_570
-    .quad _nvnth_571
-    .quad _nvnth_572
-    .quad _nvnth_573
-    .quad _nvnth_574
-    .quad _nvnth_575
-    .quad _nvnth_576
-    .quad _nvnth_577
-    .quad _nvnth_578
-    .quad _nvnth_579
-    .quad _nvnth_580
-    .quad _nvnth_581
-    .quad _nvnth_582
-    .quad _nvnth_583
-    .quad _nvnth_584
-    .quad _nvnth_585
-    .quad _nvnth_586
-    .quad _nvnth_587
-    .quad _nvnth_588
-    .quad _nvnth_589
-    .quad _nvnth_590
-    .quad _nvnth_591
-    .quad _nvnth_592
-    .quad _nvnth_593
-    .quad _nvnth_594
-    .quad _nvnth_595
-    .quad _nvnth_596
-    .quad _nvnth_597
-    .quad _nvnth_598
-    .quad _nvnth_599
-    .quad _nvnth_600
-    .quad _nvnth_601
-    .quad _nvnth_602
-    .quad _nvnth_603
-    .quad _nvnth_604
-    .quad _nvnth_605
-    .quad _nvnth_606
-    .quad _nvnth_607
-    .quad _nvnth_608
-    .quad _nvnth_609
-    .quad _nvnth_610
-    .quad _nvnth_611
-    .quad _nvnth_612
-    .quad _nvnth_613
-    .quad _nvnth_614
-    .quad _nvnth_615
-    .quad _nvnth_616
-    .quad _nvnth_617
-    .quad _nvnth_618
-    .quad _nvnth_619
-    .quad _nvnth_620
-    .quad _nvnth_621
-    .quad _nvnth_622
-    .quad _nvnth_623
-    .quad _nvnth_624
-    .quad _nvnth_625
-    .quad _nvnth_626
-    .quad _nvnth_627
-    .quad _nvnth_628
-    .quad _nvnth_629
-    .quad _nvnth_630
-    .quad _nvnth_631
-    .quad _nvnth_632
-    .quad _nvnth_633
-    .quad _nvnth_634
-    .quad _nvnth_635
-    .quad _nvnth_636
-    .quad _nvnth_637
-    .quad _nvnth_638
-    .quad _nvnth_639
-    .quad _nvnth_640
-    .quad _nvnth_641
-    .quad _nvnth_642
-    .quad _nvnth_643
-    .quad _nvnth_644
-    .quad _nvnth_645
-    .quad _nvnth_646
-    .quad _nvnth_647
-    .quad _nvnth_648
-    .quad _nvnth_649
-    .quad _nvnth_650
-    .quad _nvnth_651
-    .quad _nvnth_652
-    .quad _nvnth_653
-    .quad _nvnth_654
-    .quad _nvnth_655
-    .quad _nvnth_656
-    .quad _nvnth_657
-    .quad _nvnth_658
-    .quad _nvnth_659
-    .quad _nvnth_660
-    .quad _nvnth_661
-    .quad _nvnth_662
-    .quad _nvnth_663
-    .quad _nvnth_664
-    .quad _nvnth_665
-    .quad _nvnth_666
-    .quad _nvnth_667
-    .quad _nvnth_668
-    .quad _nvnth_669
-    .quad _nvnth_670
-    .quad _nvnth_671
-    .quad _nvnth_672
-    .quad _nvnth_673
-    .quad _nvnth_674
-    .quad _nvnth_675
-    .quad _nvnth_676
-    .quad _nvnth_677
-    .quad _nvnth_678
-    .quad _nvnth_679
-    .quad _nvnth_680
-    .quad _nvnth_681
-    .quad _nvnth_682
-    .quad _nvnth_683
-    .quad _nvnth_684
-    .quad _nvnth_685
-    .quad _nvnth_686
-    .quad _nvnth_687
-    .quad _nvnth_688
-    .quad _nvnth_689
-    .quad _nvnth_690
-    .quad _nvnth_691
-    .quad _nvnth_692
-    .quad _nvnth_693
-    .quad _nvnth_694
-    .quad _nvnth_695
-    .quad _nvnth_696
-    .quad _nvnth_697
-    .quad _nvnth_698
-    .quad _nvnth_699
-    .quad _nvnth_700
-    .quad _nvnth_701
-    .quad _nvnth_702
-    .quad _nvnth_703
-    .quad _nvnth_704
-    .quad _nvnth_705
-    .quad _nvnth_706
-    .quad _nvnth_707
-    .quad _nvnth_708
-    .quad _nvnth_709
-    .quad _nvnth_710
-    .quad _nvnth_711
-    .quad _nvnth_712
-    .quad _nvnth_713
-    .quad _nvnth_714
-    .quad _nvnth_715
-    .quad _nvnth_716
-    .quad _nvnth_717
-    .quad _nvnth_718
-    .quad _nvnth_719
-    .quad _nvnth_720
-    .quad _nvnth_721
-    .quad _nvnth_722
-    .quad _nvnth_723
-    .quad _nvnth_724
-    .quad _nvnth_725
-    .quad _nvnth_726
-    .quad _nvnth_727
-    .quad _nvnth_728
-    .quad _nvnth_729
-    .quad _nvnth_730
-    .quad _nvnth_731
-    .quad _nvnth_732
-    .quad _nvnth_733
-    .quad _nvnth_734
-    .quad _nvnth_735
-    .quad _nvnth_736
-    .quad _nvnth_737
-    .quad _nvnth_738
-    .globl _nvn_thunk_fast
-_nvn_thunk_fast:
-    .quad _nvnthf_0
-    .quad _nvnthf_1
-    .quad _nvnthf_2
-    .quad _nvnthf_3
-    .quad _nvnthf_4
-    .quad _nvnthf_5
-    .quad _nvnthf_6
-    .quad _nvnthf_7
-    .quad _nvnthf_8
-    .quad _nvnthf_9
-    .quad _nvnthf_10
-    .quad _nvnthf_11
-    .quad _nvnthf_12
-    .quad _nvnthf_13
-    .quad _nvnthf_14
-    .quad _nvnthf_15
-    .quad _nvnthf_16
-    .quad _nvnthf_17
-    .quad _nvnthf_18
-    .quad _nvnthf_19
-    .quad _nvnthf_20
-    .quad _nvnthf_21
-    .quad _nvnthf_22
-    .quad _nvnthf_23
-    .quad _nvnthf_24
-    .quad _nvnthf_25
-    .quad _nvnthf_26
-    .quad _nvnthf_27
-    .quad _nvnthf_28
-    .quad _nvnthf_29
-    .quad _nvnthf_30
-    .quad _nvnthf_31
-    .quad _nvnthf_32
-    .quad _nvnthf_33
-    .quad _nvnthf_34
-    .quad _nvnthf_35
-    .quad _nvnthf_36
-    .quad _nvnthf_37
-    .quad _nvnthf_38
-    .quad _nvnthf_39
-    .quad _nvnthf_40
-    .quad _nvnthf_41
-    .quad _nvnthf_42
-    .quad _nvnthf_43
-    .quad _nvnthf_44
-    .quad _nvnthf_45
-    .quad _nvnthf_46
-    .quad _nvnthf_47
-    .quad _nvnthf_48
-    .quad _nvnthf_49
-    .quad _nvnthf_50
-    .quad _nvnthf_51
-    .quad _nvnthf_52
-    .quad _nvnthf_53
-    .quad _nvnthf_54
-    .quad _nvnthf_55
-    .quad _nvnthf_56
-    .quad _nvnthf_57
-    .quad _nvnthf_58
-    .quad _nvnthf_59
-    .quad _nvnthf_60
-    .quad _nvnthf_61
-    .quad _nvnthf_62
-    .quad _nvnthf_63
-    .quad _nvnthf_64
-    .quad _nvnthf_65
-    .quad _nvnthf_66
-    .quad _nvnthf_67
-    .quad _nvnthf_68
-    .quad _nvnthf_69
-    .quad _nvnthf_70
-    .quad _nvnthf_71
-    .quad _nvnthf_72
-    .quad _nvnthf_73
-    .quad _nvnthf_74
-    .quad _nvnthf_75
-    .quad _nvnthf_76
-    .quad _nvnthf_77
-    .quad _nvnthf_78
-    .quad _nvnthf_79
-    .quad _nvnthf_80
-    .quad _nvnthf_81
-    .quad _nvnthf_82
-    .quad _nvnthf_83
-    .quad _nvnthf_84
-    .quad _nvnthf_85
-    .quad _nvnthf_86
-    .quad _nvnthf_87
-    .quad _nvnthf_88
-    .quad _nvnthf_89
-    .quad _nvnthf_90
-    .quad _nvnthf_91
-    .quad _nvnthf_92
-    .quad _nvnthf_93
-    .quad _nvnthf_94
-    .quad _nvnthf_95
-    .quad _nvnthf_96
-    .quad _nvnthf_97
-    .quad _nvnthf_98
-    .quad _nvnthf_99
-    .quad _nvnthf_100
-    .quad _nvnthf_101
-    .quad _nvnthf_102
-    .quad _nvnthf_103
-    .quad _nvnthf_104
-    .quad _nvnthf_105
-    .quad _nvnthf_106
-    .quad _nvnthf_107
-    .quad _nvnthf_108
-    .quad _nvnthf_109
-    .quad _nvnthf_110
-    .quad _nvnthf_111
-    .quad _nvnthf_112
-    .quad _nvnthf_113
-    .quad _nvnthf_114
-    .quad _nvnthf_115
-    .quad _nvnthf_116
-    .quad _nvnthf_117
-    .quad _nvnthf_118
-    .quad _nvnthf_119
-    .quad _nvnthf_120
-    .quad _nvnthf_121
-    .quad _nvnthf_122
-    .quad _nvnthf_123
-    .quad _nvnthf_124
-    .quad _nvnthf_125
-    .quad _nvnthf_126
-    .quad _nvnthf_127
-    .quad _nvnthf_128
-    .quad _nvnthf_129
-    .quad _nvnthf_130
-    .quad _nvnthf_131
-    .quad _nvnthf_132
-    .quad _nvnthf_133
-    .quad _nvnthf_134
-    .quad _nvnthf_135
-    .quad _nvnthf_136
-    .quad _nvnthf_137
-    .quad _nvnthf_138
-    .quad _nvnthf_139
-    .quad _nvnthf_140
-    .quad _nvnthf_141
-    .quad _nvnthf_142
-    .quad _nvnthf_143
-    .quad _nvnthf_144
-    .quad _nvnthf_145
-    .quad _nvnthf_146
-    .quad _nvnthf_147
-    .quad _nvnthf_148
-    .quad _nvnthf_149
-    .quad _nvnthf_150
-    .quad _nvnthf_151
-    .quad _nvnthf_152
-    .quad _nvnthf_153
-    .quad _nvnthf_154
-    .quad _nvnthf_155
-    .quad _nvnthf_156
-    .quad _nvnthf_157
-    .quad _nvnthf_158
-    .quad _nvnthf_159
-    .quad _nvnthf_160
-    .quad _nvnthf_161
-    .quad _nvnthf_162
-    .quad _nvnthf_163
-    .quad _nvnthf_164
-    .quad _nvnthf_165
-    .quad _nvnthf_166
-    .quad _nvnthf_167
-    .quad _nvnthf_168
-    .quad _nvnthf_169
-    .quad _nvnthf_170
-    .quad _nvnthf_171
-    .quad _nvnthf_172
-    .quad _nvnthf_173
-    .quad _nvnthf_174
-    .quad _nvnthf_175
-    .quad _nvnthf_176
-    .quad _nvnthf_177
-    .quad _nvnthf_178
-    .quad _nvnthf_179
-    .quad _nvnthf_180
-    .quad _nvnthf_181
-    .quad _nvnthf_182
-    .quad _nvnthf_183
-    .quad _nvnthf_184
-    .quad _nvnthf_185
-    .quad _nvnthf_186
-    .quad _nvnthf_187
-    .quad _nvnthf_188
-    .quad _nvnthf_189
-    .quad _nvnthf_190
-    .quad _nvnthf_191
-    .quad _nvnthf_192
-    .quad _nvnthf_193
-    .quad _nvnthf_194
-    .quad _nvnthf_195
-    .quad _nvnthf_196
-    .quad _nvnthf_197
-    .quad _nvnthf_198
-    .quad _nvnthf_199
-    .quad _nvnthf_200
-    .quad _nvnthf_201
-    .quad _nvnthf_202
-    .quad _nvnthf_203
-    .quad _nvnthf_204
-    .quad _nvnthf_205
-    .quad _nvnthf_206
-    .quad _nvnthf_207
-    .quad _nvnthf_208
-    .quad _nvnthf_209
-    .quad _nvnthf_210
-    .quad _nvnthf_211
-    .quad _nvnthf_212
-    .quad _nvnthf_213
-    .quad _nvnthf_214
-    .quad _nvnthf_215
-    .quad _nvnthf_216
-    .quad _nvnthf_217
-    .quad _nvnthf_218
-    .quad _nvnthf_219
-    .quad _nvnthf_220
-    .quad _nvnthf_221
-    .quad _nvnthf_222
-    .quad _nvnthf_223
-    .quad _nvnthf_224
-    .quad _nvnthf_225
-    .quad _nvnthf_226
-    .quad _nvnthf_227
-    .quad _nvnthf_228
-    .quad _nvnthf_229
-    .quad _nvnthf_230
-    .quad _nvnthf_231
-    .quad _nvnthf_232
-    .quad _nvnthf_233
-    .quad _nvnthf_234
-    .quad _nvnthf_235
-    .quad _nvnthf_236
-    .quad _nvnthf_237
-    .quad _nvnthf_238
-    .quad _nvnthf_239
-    .quad _nvnthf_240
-    .quad _nvnthf_241
-    .quad _nvnthf_242
-    .quad _nvnthf_243
-    .quad _nvnthf_244
-    .quad _nvnthf_245
-    .quad _nvnthf_246
-    .quad _nvnthf_247
-    .quad _nvnthf_248
-    .quad _nvnthf_249
-    .quad _nvnthf_250
-    .quad _nvnthf_251
-    .quad _nvnthf_252
-    .quad _nvnthf_253
-    .quad _nvnthf_254
-    .quad _nvnthf_255
-    .quad _nvnthf_256
-    .quad _nvnthf_257
-    .quad _nvnthf_258
-    .quad _nvnthf_259
-    .quad _nvnthf_260
-    .quad _nvnthf_261
-    .quad _nvnthf_262
-    .quad _nvnthf_263
-    .quad _nvnthf_264
-    .quad _nvnthf_265
-    .quad _nvnthf_266
-    .quad _nvnthf_267
-    .quad _nvnthf_268
-    .quad _nvnthf_269
-    .quad _nvnthf_270
-    .quad _nvnthf_271
-    .quad _nvnthf_272
-    .quad _nvnthf_273
-    .quad _nvnthf_274
-    .quad _nvnthf_275
-    .quad _nvnthf_276
-    .quad _nvnthf_277
-    .quad _nvnthf_278
-    .quad _nvnthf_279
-    .quad _nvnthf_280
-    .quad _nvnthf_281
-    .quad _nvnthf_282
-    .quad _nvnthf_283
-    .quad _nvnthf_284
-    .quad _nvnthf_285
-    .quad _nvnthf_286
-    .quad _nvnthf_287
-    .quad _nvnthf_288
-    .quad _nvnthf_289
-    .quad _nvnthf_290
-    .quad _nvnthf_291
-    .quad _nvnthf_292
-    .quad _nvnthf_293
-    .quad _nvnthf_294
-    .quad _nvnthf_295
-    .quad _nvnthf_296
-    .quad _nvnthf_297
-    .quad _nvnthf_298
-    .quad _nvnthf_299
-    .quad _nvnthf_300
-    .quad _nvnthf_301
-    .quad _nvnthf_302
-    .quad _nvnthf_303
-    .quad _nvnthf_304
-    .quad _nvnthf_305
-    .quad _nvnthf_306
-    .quad _nvnthf_307
-    .quad _nvnthf_308
-    .quad _nvnthf_309
-    .quad _nvnthf_310
-    .quad _nvnthf_311
-    .quad _nvnthf_312
-    .quad _nvnthf_313
-    .quad _nvnthf_314
-    .quad _nvnthf_315
-    .quad _nvnthf_316
-    .quad _nvnthf_317
-    .quad _nvnthf_318
-    .quad _nvnthf_319
-    .quad _nvnthf_320
-    .quad _nvnthf_321
-    .quad _nvnthf_322
-    .quad _nvnthf_323
-    .quad _nvnthf_324
-    .quad _nvnthf_325
-    .quad _nvnthf_326
-    .quad _nvnthf_327
-    .quad _nvnthf_328
-    .quad _nvnthf_329
-    .quad _nvnthf_330
-    .quad _nvnthf_331
-    .quad _nvnthf_332
-    .quad _nvnthf_333
-    .quad _nvnthf_334
-    .quad _nvnthf_335
-    .quad _nvnthf_336
-    .quad _nvnthf_337
-    .quad _nvnthf_338
-    .quad _nvnthf_339
-    .quad _nvnthf_340
-    .quad _nvnthf_341
-    .quad _nvnthf_342
-    .quad _nvnthf_343
-    .quad _nvnthf_344
-    .quad _nvnthf_345
-    .quad _nvnthf_346
-    .quad _nvnthf_347
-    .quad _nvnthf_348
-    .quad _nvnthf_349
-    .quad _nvnthf_350
-    .quad _nvnthf_351
-    .quad _nvnthf_352
-    .quad _nvnthf_353
-    .quad _nvnthf_354
-    .quad _nvnthf_355
-    .quad _nvnthf_356
-    .quad _nvnthf_357
-    .quad _nvnthf_358
-    .quad _nvnthf_359
-    .quad _nvnthf_360
-    .quad _nvnthf_361
-    .quad _nvnthf_362
-    .quad _nvnthf_363
-    .quad _nvnthf_364
-    .quad _nvnthf_365
-    .quad _nvnthf_366
-    .quad _nvnthf_367
-    .quad _nvnthf_368
-    .quad _nvnthf_369
-    .quad _nvnthf_370
-    .quad _nvnthf_371
-    .quad _nvnthf_372
-    .quad _nvnthf_373
-    .quad _nvnthf_374
-    .quad _nvnthf_375
-    .quad _nvnthf_376
-    .quad _nvnthf_377
-    .quad _nvnthf_378
-    .quad _nvnthf_379
-    .quad _nvnthf_380
-    .quad _nvnthf_381
-    .quad _nvnthf_382
-    .quad _nvnthf_383
-    .quad _nvnthf_384
-    .quad _nvnthf_385
-    .quad _nvnthf_386
-    .quad _nvnthf_387
-    .quad _nvnthf_388
-    .quad _nvnthf_389
-    .quad _nvnthf_390
-    .quad _nvnthf_391
-    .quad _nvnthf_392
-    .quad _nvnthf_393
-    .quad _nvnthf_394
-    .quad _nvnthf_395
-    .quad _nvnthf_396
-    .quad _nvnthf_397
-    .quad _nvnthf_398
-    .quad _nvnthf_399
-    .quad _nvnthf_400
-    .quad _nvnthf_401
-    .quad _nvnthf_402
-    .quad _nvnthf_403
-    .quad _nvnthf_404
-    .quad _nvnthf_405
-    .quad _nvnthf_406
-    .quad _nvnthf_407
-    .quad _nvnthf_408
-    .quad _nvnthf_409
-    .quad _nvnthf_410
-    .quad _nvnthf_411
-    .quad _nvnthf_412
-    .quad _nvnthf_413
-    .quad _nvnthf_414
-    .quad _nvnthf_415
-    .quad _nvnthf_416
-    .quad _nvnthf_417
-    .quad _nvnthf_418
-    .quad _nvnthf_419
-    .quad _nvnthf_420
-    .quad _nvnthf_421
-    .quad _nvnthf_422
-    .quad _nvnthf_423
-    .quad _nvnthf_424
-    .quad _nvnthf_425
-    .quad _nvnthf_426
-    .quad _nvnthf_427
-    .quad _nvnthf_428
-    .quad _nvnthf_429
-    .quad _nvnthf_430
-    .quad _nvnthf_431
-    .quad _nvnthf_432
-    .quad _nvnthf_433
-    .quad _nvnthf_434
-    .quad _nvnthf_435
-    .quad _nvnthf_436
-    .quad _nvnthf_437
-    .quad _nvnthf_438
-    .quad _nvnthf_439
-    .quad _nvnthf_440
-    .quad _nvnthf_441
-    .quad _nvnthf_442
-    .quad _nvnthf_443
-    .quad _nvnthf_444
-    .quad _nvnthf_445
-    .quad _nvnthf_446
-    .quad _nvnthf_447
-    .quad _nvnthf_448
-    .quad _nvnthf_449
-    .quad _nvnthf_450
-    .quad _nvnthf_451
-    .quad _nvnthf_452
-    .quad _nvnthf_453
-    .quad _nvnthf_454
-    .quad _nvnthf_455
-    .quad _nvnthf_456
-    .quad _nvnthf_457
-    .quad _nvnthf_458
-    .quad _nvnthf_459
-    .quad _nvnthf_460
-    .quad _nvnthf_461
-    .quad _nvnthf_462
-    .quad _nvnthf_463
-    .quad _nvnthf_464
-    .quad _nvnthf_465
-    .quad _nvnthf_466
-    .quad _nvnthf_467
-    .quad _nvnthf_468
-    .quad _nvnthf_469
-    .quad _nvnthf_470
-    .quad _nvnthf_471
-    .quad _nvnthf_472
-    .quad _nvnthf_473
-    .quad _nvnthf_474
-    .quad _nvnthf_475
-    .quad _nvnthf_476
-    .quad _nvnthf_477
-    .quad _nvnthf_478
-    .quad _nvnthf_479
-    .quad _nvnthf_480
-    .quad _nvnthf_481
-    .quad _nvnthf_482
-    .quad _nvnthf_483
-    .quad _nvnthf_484
-    .quad _nvnthf_485
-    .quad _nvnthf_486
-    .quad _nvnthf_487
-    .quad _nvnthf_488
-    .quad _nvnthf_489
-    .quad _nvnthf_490
-    .quad _nvnthf_491
-    .quad _nvnthf_492
-    .quad _nvnthf_493
-    .quad _nvnthf_494
-    .quad _nvnthf_495
-    .quad _nvnthf_496
-    .quad _nvnthf_497
-    .quad _nvnthf_498
-    .quad _nvnthf_499
-    .quad _nvnthf_500
-    .quad _nvnthf_501
-    .quad _nvnthf_502
-    .quad _nvnthf_503
-    .quad _nvnthf_504
-    .quad _nvnthf_505
-    .quad _nvnthf_506
-    .quad _nvnthf_507
-    .quad _nvnthf_508
-    .quad _nvnthf_509
-    .quad _nvnthf_510
-    .quad _nvnthf_511
-    .quad _nvnthf_512
-    .quad _nvnthf_513
-    .quad _nvnthf_514
-    .quad _nvnthf_515
-    .quad _nvnthf_516
-    .quad _nvnthf_517
-    .quad _nvnthf_518
-    .quad _nvnthf_519
-    .quad _nvnthf_520
-    .quad _nvnthf_521
-    .quad _nvnthf_522
-    .quad _nvnthf_523
-    .quad _nvnthf_524
-    .quad _nvnthf_525
-    .quad _nvnthf_526
-    .quad _nvnthf_527
-    .quad _nvnthf_528
-    .quad _nvnthf_529
-    .quad _nvnthf_530
-    .quad _nvnthf_531
-    .quad _nvnthf_532
-    .quad _nvnthf_533
-    .quad _nvnthf_534
-    .quad _nvnthf_535
-    .quad _nvnthf_536
-    .quad _nvnthf_537
-    .quad _nvnthf_538
-    .quad _nvnthf_539
-    .quad _nvnthf_540
-    .quad _nvnthf_541
-    .quad _nvnthf_542
-    .quad _nvnthf_543
-    .quad _nvnthf_544
-    .quad _nvnthf_545
-    .quad _nvnthf_546
-    .quad _nvnthf_547
-    .quad _nvnthf_548
-    .quad _nvnthf_549
-    .quad _nvnthf_550
-    .quad _nvnthf_551
-    .quad _nvnthf_552
-    .quad _nvnthf_553
-    .quad _nvnthf_554
-    .quad _nvnthf_555
-    .quad _nvnthf_556
-    .quad _nvnthf_557
-    .quad _nvnthf_558
-    .quad _nvnthf_559
-    .quad _nvnthf_560
-    .quad _nvnthf_561
-    .quad _nvnthf_562
-    .quad _nvnthf_563
-    .quad _nvnthf_564
-    .quad _nvnthf_565
-    .quad _nvnthf_566
-    .quad _nvnthf_567
-    .quad _nvnthf_568
-    .quad _nvnthf_569
-    .quad _nvnthf_570
-    .quad _nvnthf_571
-    .quad _nvnthf_572
-    .quad _nvnthf_573
-    .quad _nvnthf_574
-    .quad _nvnthf_575
-    .quad _nvnthf_576
-    .quad _nvnthf_577
-    .quad _nvnthf_578
-    .quad _nvnthf_579
-    .quad _nvnthf_580
-    .quad _nvnthf_581
-    .quad _nvnthf_582
-    .quad _nvnthf_583
-    .quad _nvnthf_584
-    .quad _nvnthf_585
-    .quad _nvnthf_586
-    .quad _nvnthf_587
-    .quad _nvnthf_588
-    .quad _nvnthf_589
-    .quad _nvnthf_590
-    .quad _nvnthf_591
-    .quad _nvnthf_592
-    .quad _nvnthf_593
-    .quad _nvnthf_594
-    .quad _nvnthf_595
-    .quad _nvnthf_596
-    .quad _nvnthf_597
-    .quad _nvnthf_598
-    .quad _nvnthf_599
-    .quad _nvnthf_600
-    .quad _nvnthf_601
-    .quad _nvnthf_602
-    .quad _nvnthf_603
-    .quad _nvnthf_604
-    .quad _nvnthf_605
-    .quad _nvnthf_606
-    .quad _nvnthf_607
-    .quad _nvnthf_608
-    .quad _nvnthf_609
-    .quad _nvnthf_610
-    .quad _nvnthf_611
-    .quad _nvnthf_612
-    .quad _nvnthf_613
-    .quad _nvnthf_614
-    .quad _nvnthf_615
-    .quad _nvnthf_616
-    .quad _nvnthf_617
-    .quad _nvnthf_618
-    .quad _nvnthf_619
-    .quad _nvnthf_620
-    .quad _nvnthf_621
-    .quad _nvnthf_622
-    .quad _nvnthf_623
-    .quad _nvnthf_624
-    .quad _nvnthf_625
-    .quad _nvnthf_626
-    .quad _nvnthf_627
-    .quad _nvnthf_628
-    .quad _nvnthf_629
-    .quad _nvnthf_630
-    .quad _nvnthf_631
-    .quad _nvnthf_632
-    .quad _nvnthf_633
-    .quad _nvnthf_634
-    .quad _nvnthf_635
-    .quad _nvnthf_636
-    .quad _nvnthf_637
-    .quad _nvnthf_638
-    .quad _nvnthf_639
-    .quad _nvnthf_640
-    .quad _nvnthf_641
-    .quad _nvnthf_642
-    .quad _nvnthf_643
-    .quad _nvnthf_644
-    .quad _nvnthf_645
-    .quad _nvnthf_646
-    .quad _nvnthf_647
-    .quad _nvnthf_648
-    .quad _nvnthf_649
-    .quad _nvnthf_650
-    .quad _nvnthf_651
-    .quad _nvnthf_652
-    .quad _nvnthf_653
-    .quad _nvnthf_654
-    .quad _nvnthf_655
-    .quad _nvnthf_656
-    .quad _nvnthf_657
-    .quad _nvnthf_658
-    .quad _nvnthf_659
-    .quad _nvnthf_660
-    .quad _nvnthf_661
-    .quad _nvnthf_662
-    .quad _nvnthf_663
-    .quad _nvnthf_664
-    .quad _nvnthf_665
-    .quad _nvnthf_666
-    .quad _nvnthf_667
-    .quad _nvnthf_668
-    .quad _nvnthf_669
-    .quad _nvnthf_670
-    .quad _nvnthf_671
-    .quad _nvnthf_672
-    .quad _nvnthf_673
-    .quad _nvnthf_674
-    .quad _nvnthf_675
-    .quad _nvnthf_676
-    .quad _nvnthf_677
-    .quad _nvnthf_678
-    .quad _nvnthf_679
-    .quad _nvnthf_680
-    .quad _nvnthf_681
-    .quad _nvnthf_682
-    .quad _nvnthf_683
-    .quad _nvnthf_684
-    .quad _nvnthf_685
-    .quad _nvnthf_686
-    .quad _nvnthf_687
-    .quad _nvnthf_688
-    .quad _nvnthf_689
-    .quad _nvnthf_690
-    .quad _nvnthf_691
-    .quad _nvnthf_692
-    .quad _nvnthf_693
-    .quad _nvnthf_694
-    .quad _nvnthf_695
-    .quad _nvnthf_696
-    .quad _nvnthf_697
-    .quad _nvnthf_698
-    .quad _nvnthf_699
-    .quad _nvnthf_700
-    .quad _nvnthf_701
-    .quad _nvnthf_702
-    .quad _nvnthf_703
-    .quad _nvnthf_704
-    .quad _nvnthf_705
-    .quad _nvnthf_706
-    .quad _nvnthf_707
-    .quad _nvnthf_708
-    .quad _nvnthf_709
-    .quad _nvnthf_710
-    .quad _nvnthf_711
-    .quad _nvnthf_712
-    .quad _nvnthf_713
-    .quad _nvnthf_714
-    .quad _nvnthf_715
-    .quad _nvnthf_716
-    .quad _nvnthf_717
-    .quad _nvnthf_718
-    .quad _nvnthf_719
-    .quad _nvnthf_720
-    .quad _nvnthf_721
-    .quad _nvnthf_722
-    .quad _nvnthf_723
-    .quad _nvnthf_724
-    .quad _nvnthf_725
-    .quad _nvnthf_726
-    .quad _nvnthf_727
-    .quad _nvnthf_728
-    .quad _nvnthf_729
-    .quad _nvnthf_730
-    .quad _nvnthf_731
-    .quad _nvnthf_732
-    .quad _nvnthf_733
-    .quad _nvnthf_734
-    .quad _nvnthf_735
-    .quad _nvnthf_736
-    .quad _nvnthf_737
-    .quad _nvnthf_738
-    .globl _nvn_names
-_nvn_names:
+    .globl nvn_thunk
+nvn_thunk:
+    .quad nvnth_0
+    .quad nvnth_1
+    .quad nvnth_2
+    .quad nvnth_3
+    .quad nvnth_4
+    .quad nvnth_5
+    .quad nvnth_6
+    .quad nvnth_7
+    .quad nvnth_8
+    .quad nvnth_9
+    .quad nvnth_10
+    .quad nvnth_11
+    .quad nvnth_12
+    .quad nvnth_13
+    .quad nvnth_14
+    .quad nvnth_15
+    .quad nvnth_16
+    .quad nvnth_17
+    .quad nvnth_18
+    .quad nvnth_19
+    .quad nvnth_20
+    .quad nvnth_21
+    .quad nvnth_22
+    .quad nvnth_23
+    .quad nvnth_24
+    .quad nvnth_25
+    .quad nvnth_26
+    .quad nvnth_27
+    .quad nvnth_28
+    .quad nvnth_29
+    .quad nvnth_30
+    .quad nvnth_31
+    .quad nvnth_32
+    .quad nvnth_33
+    .quad nvnth_34
+    .quad nvnth_35
+    .quad nvnth_36
+    .quad nvnth_37
+    .quad nvnth_38
+    .quad nvnth_39
+    .quad nvnth_40
+    .quad nvnth_41
+    .quad nvnth_42
+    .quad nvnth_43
+    .quad nvnth_44
+    .quad nvnth_45
+    .quad nvnth_46
+    .quad nvnth_47
+    .quad nvnth_48
+    .quad nvnth_49
+    .quad nvnth_50
+    .quad nvnth_51
+    .quad nvnth_52
+    .quad nvnth_53
+    .quad nvnth_54
+    .quad nvnth_55
+    .quad nvnth_56
+    .quad nvnth_57
+    .quad nvnth_58
+    .quad nvnth_59
+    .quad nvnth_60
+    .quad nvnth_61
+    .quad nvnth_62
+    .quad nvnth_63
+    .quad nvnth_64
+    .quad nvnth_65
+    .quad nvnth_66
+    .quad nvnth_67
+    .quad nvnth_68
+    .quad nvnth_69
+    .quad nvnth_70
+    .quad nvnth_71
+    .quad nvnth_72
+    .quad nvnth_73
+    .quad nvnth_74
+    .quad nvnth_75
+    .quad nvnth_76
+    .quad nvnth_77
+    .quad nvnth_78
+    .quad nvnth_79
+    .quad nvnth_80
+    .quad nvnth_81
+    .quad nvnth_82
+    .quad nvnth_83
+    .quad nvnth_84
+    .quad nvnth_85
+    .quad nvnth_86
+    .quad nvnth_87
+    .quad nvnth_88
+    .quad nvnth_89
+    .quad nvnth_90
+    .quad nvnth_91
+    .quad nvnth_92
+    .quad nvnth_93
+    .quad nvnth_94
+    .quad nvnth_95
+    .quad nvnth_96
+    .quad nvnth_97
+    .quad nvnth_98
+    .quad nvnth_99
+    .quad nvnth_100
+    .quad nvnth_101
+    .quad nvnth_102
+    .quad nvnth_103
+    .quad nvnth_104
+    .quad nvnth_105
+    .quad nvnth_106
+    .quad nvnth_107
+    .quad nvnth_108
+    .quad nvnth_109
+    .quad nvnth_110
+    .quad nvnth_111
+    .quad nvnth_112
+    .quad nvnth_113
+    .quad nvnth_114
+    .quad nvnth_115
+    .quad nvnth_116
+    .quad nvnth_117
+    .quad nvnth_118
+    .quad nvnth_119
+    .quad nvnth_120
+    .quad nvnth_121
+    .quad nvnth_122
+    .quad nvnth_123
+    .quad nvnth_124
+    .quad nvnth_125
+    .quad nvnth_126
+    .quad nvnth_127
+    .quad nvnth_128
+    .quad nvnth_129
+    .quad nvnth_130
+    .quad nvnth_131
+    .quad nvnth_132
+    .quad nvnth_133
+    .quad nvnth_134
+    .quad nvnth_135
+    .quad nvnth_136
+    .quad nvnth_137
+    .quad nvnth_138
+    .quad nvnth_139
+    .quad nvnth_140
+    .quad nvnth_141
+    .quad nvnth_142
+    .quad nvnth_143
+    .quad nvnth_144
+    .quad nvnth_145
+    .quad nvnth_146
+    .quad nvnth_147
+    .quad nvnth_148
+    .quad nvnth_149
+    .quad nvnth_150
+    .quad nvnth_151
+    .quad nvnth_152
+    .quad nvnth_153
+    .quad nvnth_154
+    .quad nvnth_155
+    .quad nvnth_156
+    .quad nvnth_157
+    .quad nvnth_158
+    .quad nvnth_159
+    .quad nvnth_160
+    .quad nvnth_161
+    .quad nvnth_162
+    .quad nvnth_163
+    .quad nvnth_164
+    .quad nvnth_165
+    .quad nvnth_166
+    .quad nvnth_167
+    .quad nvnth_168
+    .quad nvnth_169
+    .quad nvnth_170
+    .quad nvnth_171
+    .quad nvnth_172
+    .quad nvnth_173
+    .quad nvnth_174
+    .quad nvnth_175
+    .quad nvnth_176
+    .quad nvnth_177
+    .quad nvnth_178
+    .quad nvnth_179
+    .quad nvnth_180
+    .quad nvnth_181
+    .quad nvnth_182
+    .quad nvnth_183
+    .quad nvnth_184
+    .quad nvnth_185
+    .quad nvnth_186
+    .quad nvnth_187
+    .quad nvnth_188
+    .quad nvnth_189
+    .quad nvnth_190
+    .quad nvnth_191
+    .quad nvnth_192
+    .quad nvnth_193
+    .quad nvnth_194
+    .quad nvnth_195
+    .quad nvnth_196
+    .quad nvnth_197
+    .quad nvnth_198
+    .quad nvnth_199
+    .quad nvnth_200
+    .quad nvnth_201
+    .quad nvnth_202
+    .quad nvnth_203
+    .quad nvnth_204
+    .quad nvnth_205
+    .quad nvnth_206
+    .quad nvnth_207
+    .quad nvnth_208
+    .quad nvnth_209
+    .quad nvnth_210
+    .quad nvnth_211
+    .quad nvnth_212
+    .quad nvnth_213
+    .quad nvnth_214
+    .quad nvnth_215
+    .quad nvnth_216
+    .quad nvnth_217
+    .quad nvnth_218
+    .quad nvnth_219
+    .quad nvnth_220
+    .quad nvnth_221
+    .quad nvnth_222
+    .quad nvnth_223
+    .quad nvnth_224
+    .quad nvnth_225
+    .quad nvnth_226
+    .quad nvnth_227
+    .quad nvnth_228
+    .quad nvnth_229
+    .quad nvnth_230
+    .quad nvnth_231
+    .quad nvnth_232
+    .quad nvnth_233
+    .quad nvnth_234
+    .quad nvnth_235
+    .quad nvnth_236
+    .quad nvnth_237
+    .quad nvnth_238
+    .quad nvnth_239
+    .quad nvnth_240
+    .quad nvnth_241
+    .quad nvnth_242
+    .quad nvnth_243
+    .quad nvnth_244
+    .quad nvnth_245
+    .quad nvnth_246
+    .quad nvnth_247
+    .quad nvnth_248
+    .quad nvnth_249
+    .quad nvnth_250
+    .quad nvnth_251
+    .quad nvnth_252
+    .quad nvnth_253
+    .quad nvnth_254
+    .quad nvnth_255
+    .quad nvnth_256
+    .quad nvnth_257
+    .quad nvnth_258
+    .quad nvnth_259
+    .quad nvnth_260
+    .quad nvnth_261
+    .quad nvnth_262
+    .quad nvnth_263
+    .quad nvnth_264
+    .quad nvnth_265
+    .quad nvnth_266
+    .quad nvnth_267
+    .quad nvnth_268
+    .quad nvnth_269
+    .quad nvnth_270
+    .quad nvnth_271
+    .quad nvnth_272
+    .quad nvnth_273
+    .quad nvnth_274
+    .quad nvnth_275
+    .quad nvnth_276
+    .quad nvnth_277
+    .quad nvnth_278
+    .quad nvnth_279
+    .quad nvnth_280
+    .quad nvnth_281
+    .quad nvnth_282
+    .quad nvnth_283
+    .quad nvnth_284
+    .quad nvnth_285
+    .quad nvnth_286
+    .quad nvnth_287
+    .quad nvnth_288
+    .quad nvnth_289
+    .quad nvnth_290
+    .quad nvnth_291
+    .quad nvnth_292
+    .quad nvnth_293
+    .quad nvnth_294
+    .quad nvnth_295
+    .quad nvnth_296
+    .quad nvnth_297
+    .quad nvnth_298
+    .quad nvnth_299
+    .quad nvnth_300
+    .quad nvnth_301
+    .quad nvnth_302
+    .quad nvnth_303
+    .quad nvnth_304
+    .quad nvnth_305
+    .quad nvnth_306
+    .quad nvnth_307
+    .quad nvnth_308
+    .quad nvnth_309
+    .quad nvnth_310
+    .quad nvnth_311
+    .quad nvnth_312
+    .quad nvnth_313
+    .quad nvnth_314
+    .quad nvnth_315
+    .quad nvnth_316
+    .quad nvnth_317
+    .quad nvnth_318
+    .quad nvnth_319
+    .quad nvnth_320
+    .quad nvnth_321
+    .quad nvnth_322
+    .quad nvnth_323
+    .quad nvnth_324
+    .quad nvnth_325
+    .quad nvnth_326
+    .quad nvnth_327
+    .quad nvnth_328
+    .quad nvnth_329
+    .quad nvnth_330
+    .quad nvnth_331
+    .quad nvnth_332
+    .quad nvnth_333
+    .quad nvnth_334
+    .quad nvnth_335
+    .quad nvnth_336
+    .quad nvnth_337
+    .quad nvnth_338
+    .quad nvnth_339
+    .quad nvnth_340
+    .quad nvnth_341
+    .quad nvnth_342
+    .quad nvnth_343
+    .quad nvnth_344
+    .quad nvnth_345
+    .quad nvnth_346
+    .quad nvnth_347
+    .quad nvnth_348
+    .quad nvnth_349
+    .quad nvnth_350
+    .quad nvnth_351
+    .quad nvnth_352
+    .quad nvnth_353
+    .quad nvnth_354
+    .quad nvnth_355
+    .quad nvnth_356
+    .quad nvnth_357
+    .quad nvnth_358
+    .quad nvnth_359
+    .quad nvnth_360
+    .quad nvnth_361
+    .quad nvnth_362
+    .quad nvnth_363
+    .quad nvnth_364
+    .quad nvnth_365
+    .quad nvnth_366
+    .quad nvnth_367
+    .quad nvnth_368
+    .quad nvnth_369
+    .quad nvnth_370
+    .quad nvnth_371
+    .quad nvnth_372
+    .quad nvnth_373
+    .quad nvnth_374
+    .quad nvnth_375
+    .quad nvnth_376
+    .quad nvnth_377
+    .quad nvnth_378
+    .quad nvnth_379
+    .quad nvnth_380
+    .quad nvnth_381
+    .quad nvnth_382
+    .quad nvnth_383
+    .quad nvnth_384
+    .quad nvnth_385
+    .quad nvnth_386
+    .quad nvnth_387
+    .quad nvnth_388
+    .quad nvnth_389
+    .quad nvnth_390
+    .quad nvnth_391
+    .quad nvnth_392
+    .quad nvnth_393
+    .quad nvnth_394
+    .quad nvnth_395
+    .quad nvnth_396
+    .quad nvnth_397
+    .quad nvnth_398
+    .quad nvnth_399
+    .quad nvnth_400
+    .quad nvnth_401
+    .quad nvnth_402
+    .quad nvnth_403
+    .quad nvnth_404
+    .quad nvnth_405
+    .quad nvnth_406
+    .quad nvnth_407
+    .quad nvnth_408
+    .quad nvnth_409
+    .quad nvnth_410
+    .quad nvnth_411
+    .quad nvnth_412
+    .quad nvnth_413
+    .quad nvnth_414
+    .quad nvnth_415
+    .quad nvnth_416
+    .quad nvnth_417
+    .quad nvnth_418
+    .quad nvnth_419
+    .quad nvnth_420
+    .quad nvnth_421
+    .quad nvnth_422
+    .quad nvnth_423
+    .quad nvnth_424
+    .quad nvnth_425
+    .quad nvnth_426
+    .quad nvnth_427
+    .quad nvnth_428
+    .quad nvnth_429
+    .quad nvnth_430
+    .quad nvnth_431
+    .quad nvnth_432
+    .quad nvnth_433
+    .quad nvnth_434
+    .quad nvnth_435
+    .quad nvnth_436
+    .quad nvnth_437
+    .quad nvnth_438
+    .quad nvnth_439
+    .quad nvnth_440
+    .quad nvnth_441
+    .quad nvnth_442
+    .quad nvnth_443
+    .quad nvnth_444
+    .quad nvnth_445
+    .quad nvnth_446
+    .quad nvnth_447
+    .quad nvnth_448
+    .quad nvnth_449
+    .quad nvnth_450
+    .quad nvnth_451
+    .quad nvnth_452
+    .quad nvnth_453
+    .quad nvnth_454
+    .quad nvnth_455
+    .quad nvnth_456
+    .quad nvnth_457
+    .quad nvnth_458
+    .quad nvnth_459
+    .quad nvnth_460
+    .quad nvnth_461
+    .quad nvnth_462
+    .quad nvnth_463
+    .quad nvnth_464
+    .quad nvnth_465
+    .quad nvnth_466
+    .quad nvnth_467
+    .quad nvnth_468
+    .quad nvnth_469
+    .quad nvnth_470
+    .quad nvnth_471
+    .quad nvnth_472
+    .quad nvnth_473
+    .quad nvnth_474
+    .quad nvnth_475
+    .quad nvnth_476
+    .quad nvnth_477
+    .quad nvnth_478
+    .quad nvnth_479
+    .quad nvnth_480
+    .quad nvnth_481
+    .quad nvnth_482
+    .quad nvnth_483
+    .quad nvnth_484
+    .quad nvnth_485
+    .quad nvnth_486
+    .quad nvnth_487
+    .quad nvnth_488
+    .quad nvnth_489
+    .quad nvnth_490
+    .quad nvnth_491
+    .quad nvnth_492
+    .quad nvnth_493
+    .quad nvnth_494
+    .quad nvnth_495
+    .quad nvnth_496
+    .quad nvnth_497
+    .quad nvnth_498
+    .quad nvnth_499
+    .quad nvnth_500
+    .quad nvnth_501
+    .quad nvnth_502
+    .quad nvnth_503
+    .quad nvnth_504
+    .quad nvnth_505
+    .quad nvnth_506
+    .quad nvnth_507
+    .quad nvnth_508
+    .quad nvnth_509
+    .quad nvnth_510
+    .quad nvnth_511
+    .quad nvnth_512
+    .quad nvnth_513
+    .quad nvnth_514
+    .quad nvnth_515
+    .quad nvnth_516
+    .quad nvnth_517
+    .quad nvnth_518
+    .quad nvnth_519
+    .quad nvnth_520
+    .quad nvnth_521
+    .quad nvnth_522
+    .quad nvnth_523
+    .quad nvnth_524
+    .quad nvnth_525
+    .quad nvnth_526
+    .quad nvnth_527
+    .quad nvnth_528
+    .quad nvnth_529
+    .quad nvnth_530
+    .quad nvnth_531
+    .quad nvnth_532
+    .quad nvnth_533
+    .quad nvnth_534
+    .quad nvnth_535
+    .quad nvnth_536
+    .quad nvnth_537
+    .quad nvnth_538
+    .quad nvnth_539
+    .quad nvnth_540
+    .quad nvnth_541
+    .quad nvnth_542
+    .quad nvnth_543
+    .quad nvnth_544
+    .quad nvnth_545
+    .quad nvnth_546
+    .quad nvnth_547
+    .quad nvnth_548
+    .quad nvnth_549
+    .quad nvnth_550
+    .quad nvnth_551
+    .quad nvnth_552
+    .quad nvnth_553
+    .quad nvnth_554
+    .quad nvnth_555
+    .quad nvnth_556
+    .quad nvnth_557
+    .quad nvnth_558
+    .quad nvnth_559
+    .quad nvnth_560
+    .quad nvnth_561
+    .quad nvnth_562
+    .quad nvnth_563
+    .quad nvnth_564
+    .quad nvnth_565
+    .quad nvnth_566
+    .quad nvnth_567
+    .quad nvnth_568
+    .quad nvnth_569
+    .quad nvnth_570
+    .quad nvnth_571
+    .quad nvnth_572
+    .quad nvnth_573
+    .quad nvnth_574
+    .quad nvnth_575
+    .quad nvnth_576
+    .quad nvnth_577
+    .quad nvnth_578
+    .quad nvnth_579
+    .quad nvnth_580
+    .quad nvnth_581
+    .quad nvnth_582
+    .quad nvnth_583
+    .quad nvnth_584
+    .quad nvnth_585
+    .quad nvnth_586
+    .quad nvnth_587
+    .quad nvnth_588
+    .quad nvnth_589
+    .quad nvnth_590
+    .quad nvnth_591
+    .quad nvnth_592
+    .quad nvnth_593
+    .quad nvnth_594
+    .quad nvnth_595
+    .quad nvnth_596
+    .quad nvnth_597
+    .quad nvnth_598
+    .quad nvnth_599
+    .quad nvnth_600
+    .quad nvnth_601
+    .quad nvnth_602
+    .quad nvnth_603
+    .quad nvnth_604
+    .quad nvnth_605
+    .quad nvnth_606
+    .quad nvnth_607
+    .quad nvnth_608
+    .quad nvnth_609
+    .quad nvnth_610
+    .quad nvnth_611
+    .quad nvnth_612
+    .quad nvnth_613
+    .quad nvnth_614
+    .quad nvnth_615
+    .quad nvnth_616
+    .quad nvnth_617
+    .quad nvnth_618
+    .quad nvnth_619
+    .quad nvnth_620
+    .quad nvnth_621
+    .quad nvnth_622
+    .quad nvnth_623
+    .quad nvnth_624
+    .quad nvnth_625
+    .quad nvnth_626
+    .quad nvnth_627
+    .quad nvnth_628
+    .quad nvnth_629
+    .quad nvnth_630
+    .quad nvnth_631
+    .quad nvnth_632
+    .quad nvnth_633
+    .quad nvnth_634
+    .quad nvnth_635
+    .quad nvnth_636
+    .quad nvnth_637
+    .quad nvnth_638
+    .quad nvnth_639
+    .quad nvnth_640
+    .quad nvnth_641
+    .quad nvnth_642
+    .quad nvnth_643
+    .quad nvnth_644
+    .quad nvnth_645
+    .quad nvnth_646
+    .quad nvnth_647
+    .quad nvnth_648
+    .quad nvnth_649
+    .quad nvnth_650
+    .quad nvnth_651
+    .quad nvnth_652
+    .quad nvnth_653
+    .quad nvnth_654
+    .quad nvnth_655
+    .quad nvnth_656
+    .quad nvnth_657
+    .quad nvnth_658
+    .quad nvnth_659
+    .quad nvnth_660
+    .quad nvnth_661
+    .quad nvnth_662
+    .quad nvnth_663
+    .quad nvnth_664
+    .quad nvnth_665
+    .quad nvnth_666
+    .quad nvnth_667
+    .quad nvnth_668
+    .quad nvnth_669
+    .quad nvnth_670
+    .quad nvnth_671
+    .quad nvnth_672
+    .quad nvnth_673
+    .quad nvnth_674
+    .quad nvnth_675
+    .quad nvnth_676
+    .quad nvnth_677
+    .quad nvnth_678
+    .quad nvnth_679
+    .quad nvnth_680
+    .quad nvnth_681
+    .quad nvnth_682
+    .quad nvnth_683
+    .quad nvnth_684
+    .quad nvnth_685
+    .quad nvnth_686
+    .quad nvnth_687
+    .quad nvnth_688
+    .quad nvnth_689
+    .quad nvnth_690
+    .quad nvnth_691
+    .quad nvnth_692
+    .quad nvnth_693
+    .quad nvnth_694
+    .quad nvnth_695
+    .quad nvnth_696
+    .quad nvnth_697
+    .quad nvnth_698
+    .quad nvnth_699
+    .quad nvnth_700
+    .quad nvnth_701
+    .quad nvnth_702
+    .quad nvnth_703
+    .quad nvnth_704
+    .quad nvnth_705
+    .quad nvnth_706
+    .quad nvnth_707
+    .quad nvnth_708
+    .quad nvnth_709
+    .quad nvnth_710
+    .quad nvnth_711
+    .quad nvnth_712
+    .quad nvnth_713
+    .quad nvnth_714
+    .quad nvnth_715
+    .quad nvnth_716
+    .quad nvnth_717
+    .quad nvnth_718
+    .quad nvnth_719
+    .quad nvnth_720
+    .quad nvnth_721
+    .quad nvnth_722
+    .quad nvnth_723
+    .quad nvnth_724
+    .quad nvnth_725
+    .quad nvnth_726
+    .quad nvnth_727
+    .quad nvnth_728
+    .quad nvnth_729
+    .quad nvnth_730
+    .quad nvnth_731
+    .quad nvnth_732
+    .quad nvnth_733
+    .quad nvnth_734
+    .quad nvnth_735
+    .quad nvnth_736
+    .quad nvnth_737
+    .quad nvnth_738
+    .globl nvn_thunk_fast
+nvn_thunk_fast:
+    .quad nvnthf_0
+    .quad nvnthf_1
+    .quad nvnthf_2
+    .quad nvnthf_3
+    .quad nvnthf_4
+    .quad nvnthf_5
+    .quad nvnthf_6
+    .quad nvnthf_7
+    .quad nvnthf_8
+    .quad nvnthf_9
+    .quad nvnthf_10
+    .quad nvnthf_11
+    .quad nvnthf_12
+    .quad nvnthf_13
+    .quad nvnthf_14
+    .quad nvnthf_15
+    .quad nvnthf_16
+    .quad nvnthf_17
+    .quad nvnthf_18
+    .quad nvnthf_19
+    .quad nvnthf_20
+    .quad nvnthf_21
+    .quad nvnthf_22
+    .quad nvnthf_23
+    .quad nvnthf_24
+    .quad nvnthf_25
+    .quad nvnthf_26
+    .quad nvnthf_27
+    .quad nvnthf_28
+    .quad nvnthf_29
+    .quad nvnthf_30
+    .quad nvnthf_31
+    .quad nvnthf_32
+    .quad nvnthf_33
+    .quad nvnthf_34
+    .quad nvnthf_35
+    .quad nvnthf_36
+    .quad nvnthf_37
+    .quad nvnthf_38
+    .quad nvnthf_39
+    .quad nvnthf_40
+    .quad nvnthf_41
+    .quad nvnthf_42
+    .quad nvnthf_43
+    .quad nvnthf_44
+    .quad nvnthf_45
+    .quad nvnthf_46
+    .quad nvnthf_47
+    .quad nvnthf_48
+    .quad nvnthf_49
+    .quad nvnthf_50
+    .quad nvnthf_51
+    .quad nvnthf_52
+    .quad nvnthf_53
+    .quad nvnthf_54
+    .quad nvnthf_55
+    .quad nvnthf_56
+    .quad nvnthf_57
+    .quad nvnthf_58
+    .quad nvnthf_59
+    .quad nvnthf_60
+    .quad nvnthf_61
+    .quad nvnthf_62
+    .quad nvnthf_63
+    .quad nvnthf_64
+    .quad nvnthf_65
+    .quad nvnthf_66
+    .quad nvnthf_67
+    .quad nvnthf_68
+    .quad nvnthf_69
+    .quad nvnthf_70
+    .quad nvnthf_71
+    .quad nvnthf_72
+    .quad nvnthf_73
+    .quad nvnthf_74
+    .quad nvnthf_75
+    .quad nvnthf_76
+    .quad nvnthf_77
+    .quad nvnthf_78
+    .quad nvnthf_79
+    .quad nvnthf_80
+    .quad nvnthf_81
+    .quad nvnthf_82
+    .quad nvnthf_83
+    .quad nvnthf_84
+    .quad nvnthf_85
+    .quad nvnthf_86
+    .quad nvnthf_87
+    .quad nvnthf_88
+    .quad nvnthf_89
+    .quad nvnthf_90
+    .quad nvnthf_91
+    .quad nvnthf_92
+    .quad nvnthf_93
+    .quad nvnthf_94
+    .quad nvnthf_95
+    .quad nvnthf_96
+    .quad nvnthf_97
+    .quad nvnthf_98
+    .quad nvnthf_99
+    .quad nvnthf_100
+    .quad nvnthf_101
+    .quad nvnthf_102
+    .quad nvnthf_103
+    .quad nvnthf_104
+    .quad nvnthf_105
+    .quad nvnthf_106
+    .quad nvnthf_107
+    .quad nvnthf_108
+    .quad nvnthf_109
+    .quad nvnthf_110
+    .quad nvnthf_111
+    .quad nvnthf_112
+    .quad nvnthf_113
+    .quad nvnthf_114
+    .quad nvnthf_115
+    .quad nvnthf_116
+    .quad nvnthf_117
+    .quad nvnthf_118
+    .quad nvnthf_119
+    .quad nvnthf_120
+    .quad nvnthf_121
+    .quad nvnthf_122
+    .quad nvnthf_123
+    .quad nvnthf_124
+    .quad nvnthf_125
+    .quad nvnthf_126
+    .quad nvnthf_127
+    .quad nvnthf_128
+    .quad nvnthf_129
+    .quad nvnthf_130
+    .quad nvnthf_131
+    .quad nvnthf_132
+    .quad nvnthf_133
+    .quad nvnthf_134
+    .quad nvnthf_135
+    .quad nvnthf_136
+    .quad nvnthf_137
+    .quad nvnthf_138
+    .quad nvnthf_139
+    .quad nvnthf_140
+    .quad nvnthf_141
+    .quad nvnthf_142
+    .quad nvnthf_143
+    .quad nvnthf_144
+    .quad nvnthf_145
+    .quad nvnthf_146
+    .quad nvnthf_147
+    .quad nvnthf_148
+    .quad nvnthf_149
+    .quad nvnthf_150
+    .quad nvnthf_151
+    .quad nvnthf_152
+    .quad nvnthf_153
+    .quad nvnthf_154
+    .quad nvnthf_155
+    .quad nvnthf_156
+    .quad nvnthf_157
+    .quad nvnthf_158
+    .quad nvnthf_159
+    .quad nvnthf_160
+    .quad nvnthf_161
+    .quad nvnthf_162
+    .quad nvnthf_163
+    .quad nvnthf_164
+    .quad nvnthf_165
+    .quad nvnthf_166
+    .quad nvnthf_167
+    .quad nvnthf_168
+    .quad nvnthf_169
+    .quad nvnthf_170
+    .quad nvnthf_171
+    .quad nvnthf_172
+    .quad nvnthf_173
+    .quad nvnthf_174
+    .quad nvnthf_175
+    .quad nvnthf_176
+    .quad nvnthf_177
+    .quad nvnthf_178
+    .quad nvnthf_179
+    .quad nvnthf_180
+    .quad nvnthf_181
+    .quad nvnthf_182
+    .quad nvnthf_183
+    .quad nvnthf_184
+    .quad nvnthf_185
+    .quad nvnthf_186
+    .quad nvnthf_187
+    .quad nvnthf_188
+    .quad nvnthf_189
+    .quad nvnthf_190
+    .quad nvnthf_191
+    .quad nvnthf_192
+    .quad nvnthf_193
+    .quad nvnthf_194
+    .quad nvnthf_195
+    .quad nvnthf_196
+    .quad nvnthf_197
+    .quad nvnthf_198
+    .quad nvnthf_199
+    .quad nvnthf_200
+    .quad nvnthf_201
+    .quad nvnthf_202
+    .quad nvnthf_203
+    .quad nvnthf_204
+    .quad nvnthf_205
+    .quad nvnthf_206
+    .quad nvnthf_207
+    .quad nvnthf_208
+    .quad nvnthf_209
+    .quad nvnthf_210
+    .quad nvnthf_211
+    .quad nvnthf_212
+    .quad nvnthf_213
+    .quad nvnthf_214
+    .quad nvnthf_215
+    .quad nvnthf_216
+    .quad nvnthf_217
+    .quad nvnthf_218
+    .quad nvnthf_219
+    .quad nvnthf_220
+    .quad nvnthf_221
+    .quad nvnthf_222
+    .quad nvnthf_223
+    .quad nvnthf_224
+    .quad nvnthf_225
+    .quad nvnthf_226
+    .quad nvnthf_227
+    .quad nvnthf_228
+    .quad nvnthf_229
+    .quad nvnthf_230
+    .quad nvnthf_231
+    .quad nvnthf_232
+    .quad nvnthf_233
+    .quad nvnthf_234
+    .quad nvnthf_235
+    .quad nvnthf_236
+    .quad nvnthf_237
+    .quad nvnthf_238
+    .quad nvnthf_239
+    .quad nvnthf_240
+    .quad nvnthf_241
+    .quad nvnthf_242
+    .quad nvnthf_243
+    .quad nvnthf_244
+    .quad nvnthf_245
+    .quad nvnthf_246
+    .quad nvnthf_247
+    .quad nvnthf_248
+    .quad nvnthf_249
+    .quad nvnthf_250
+    .quad nvnthf_251
+    .quad nvnthf_252
+    .quad nvnthf_253
+    .quad nvnthf_254
+    .quad nvnthf_255
+    .quad nvnthf_256
+    .quad nvnthf_257
+    .quad nvnthf_258
+    .quad nvnthf_259
+    .quad nvnthf_260
+    .quad nvnthf_261
+    .quad nvnthf_262
+    .quad nvnthf_263
+    .quad nvnthf_264
+    .quad nvnthf_265
+    .quad nvnthf_266
+    .quad nvnthf_267
+    .quad nvnthf_268
+    .quad nvnthf_269
+    .quad nvnthf_270
+    .quad nvnthf_271
+    .quad nvnthf_272
+    .quad nvnthf_273
+    .quad nvnthf_274
+    .quad nvnthf_275
+    .quad nvnthf_276
+    .quad nvnthf_277
+    .quad nvnthf_278
+    .quad nvnthf_279
+    .quad nvnthf_280
+    .quad nvnthf_281
+    .quad nvnthf_282
+    .quad nvnthf_283
+    .quad nvnthf_284
+    .quad nvnthf_285
+    .quad nvnthf_286
+    .quad nvnthf_287
+    .quad nvnthf_288
+    .quad nvnthf_289
+    .quad nvnthf_290
+    .quad nvnthf_291
+    .quad nvnthf_292
+    .quad nvnthf_293
+    .quad nvnthf_294
+    .quad nvnthf_295
+    .quad nvnthf_296
+    .quad nvnthf_297
+    .quad nvnthf_298
+    .quad nvnthf_299
+    .quad nvnthf_300
+    .quad nvnthf_301
+    .quad nvnthf_302
+    .quad nvnthf_303
+    .quad nvnthf_304
+    .quad nvnthf_305
+    .quad nvnthf_306
+    .quad nvnthf_307
+    .quad nvnthf_308
+    .quad nvnthf_309
+    .quad nvnthf_310
+    .quad nvnthf_311
+    .quad nvnthf_312
+    .quad nvnthf_313
+    .quad nvnthf_314
+    .quad nvnthf_315
+    .quad nvnthf_316
+    .quad nvnthf_317
+    .quad nvnthf_318
+    .quad nvnthf_319
+    .quad nvnthf_320
+    .quad nvnthf_321
+    .quad nvnthf_322
+    .quad nvnthf_323
+    .quad nvnthf_324
+    .quad nvnthf_325
+    .quad nvnthf_326
+    .quad nvnthf_327
+    .quad nvnthf_328
+    .quad nvnthf_329
+    .quad nvnthf_330
+    .quad nvnthf_331
+    .quad nvnthf_332
+    .quad nvnthf_333
+    .quad nvnthf_334
+    .quad nvnthf_335
+    .quad nvnthf_336
+    .quad nvnthf_337
+    .quad nvnthf_338
+    .quad nvnthf_339
+    .quad nvnthf_340
+    .quad nvnthf_341
+    .quad nvnthf_342
+    .quad nvnthf_343
+    .quad nvnthf_344
+    .quad nvnthf_345
+    .quad nvnthf_346
+    .quad nvnthf_347
+    .quad nvnthf_348
+    .quad nvnthf_349
+    .quad nvnthf_350
+    .quad nvnthf_351
+    .quad nvnthf_352
+    .quad nvnthf_353
+    .quad nvnthf_354
+    .quad nvnthf_355
+    .quad nvnthf_356
+    .quad nvnthf_357
+    .quad nvnthf_358
+    .quad nvnthf_359
+    .quad nvnthf_360
+    .quad nvnthf_361
+    .quad nvnthf_362
+    .quad nvnthf_363
+    .quad nvnthf_364
+    .quad nvnthf_365
+    .quad nvnthf_366
+    .quad nvnthf_367
+    .quad nvnthf_368
+    .quad nvnthf_369
+    .quad nvnthf_370
+    .quad nvnthf_371
+    .quad nvnthf_372
+    .quad nvnthf_373
+    .quad nvnthf_374
+    .quad nvnthf_375
+    .quad nvnthf_376
+    .quad nvnthf_377
+    .quad nvnthf_378
+    .quad nvnthf_379
+    .quad nvnthf_380
+    .quad nvnthf_381
+    .quad nvnthf_382
+    .quad nvnthf_383
+    .quad nvnthf_384
+    .quad nvnthf_385
+    .quad nvnthf_386
+    .quad nvnthf_387
+    .quad nvnthf_388
+    .quad nvnthf_389
+    .quad nvnthf_390
+    .quad nvnthf_391
+    .quad nvnthf_392
+    .quad nvnthf_393
+    .quad nvnthf_394
+    .quad nvnthf_395
+    .quad nvnthf_396
+    .quad nvnthf_397
+    .quad nvnthf_398
+    .quad nvnthf_399
+    .quad nvnthf_400
+    .quad nvnthf_401
+    .quad nvnthf_402
+    .quad nvnthf_403
+    .quad nvnthf_404
+    .quad nvnthf_405
+    .quad nvnthf_406
+    .quad nvnthf_407
+    .quad nvnthf_408
+    .quad nvnthf_409
+    .quad nvnthf_410
+    .quad nvnthf_411
+    .quad nvnthf_412
+    .quad nvnthf_413
+    .quad nvnthf_414
+    .quad nvnthf_415
+    .quad nvnthf_416
+    .quad nvnthf_417
+    .quad nvnthf_418
+    .quad nvnthf_419
+    .quad nvnthf_420
+    .quad nvnthf_421
+    .quad nvnthf_422
+    .quad nvnthf_423
+    .quad nvnthf_424
+    .quad nvnthf_425
+    .quad nvnthf_426
+    .quad nvnthf_427
+    .quad nvnthf_428
+    .quad nvnthf_429
+    .quad nvnthf_430
+    .quad nvnthf_431
+    .quad nvnthf_432
+    .quad nvnthf_433
+    .quad nvnthf_434
+    .quad nvnthf_435
+    .quad nvnthf_436
+    .quad nvnthf_437
+    .quad nvnthf_438
+    .quad nvnthf_439
+    .quad nvnthf_440
+    .quad nvnthf_441
+    .quad nvnthf_442
+    .quad nvnthf_443
+    .quad nvnthf_444
+    .quad nvnthf_445
+    .quad nvnthf_446
+    .quad nvnthf_447
+    .quad nvnthf_448
+    .quad nvnthf_449
+    .quad nvnthf_450
+    .quad nvnthf_451
+    .quad nvnthf_452
+    .quad nvnthf_453
+    .quad nvnthf_454
+    .quad nvnthf_455
+    .quad nvnthf_456
+    .quad nvnthf_457
+    .quad nvnthf_458
+    .quad nvnthf_459
+    .quad nvnthf_460
+    .quad nvnthf_461
+    .quad nvnthf_462
+    .quad nvnthf_463
+    .quad nvnthf_464
+    .quad nvnthf_465
+    .quad nvnthf_466
+    .quad nvnthf_467
+    .quad nvnthf_468
+    .quad nvnthf_469
+    .quad nvnthf_470
+    .quad nvnthf_471
+    .quad nvnthf_472
+    .quad nvnthf_473
+    .quad nvnthf_474
+    .quad nvnthf_475
+    .quad nvnthf_476
+    .quad nvnthf_477
+    .quad nvnthf_478
+    .quad nvnthf_479
+    .quad nvnthf_480
+    .quad nvnthf_481
+    .quad nvnthf_482
+    .quad nvnthf_483
+    .quad nvnthf_484
+    .quad nvnthf_485
+    .quad nvnthf_486
+    .quad nvnthf_487
+    .quad nvnthf_488
+    .quad nvnthf_489
+    .quad nvnthf_490
+    .quad nvnthf_491
+    .quad nvnthf_492
+    .quad nvnthf_493
+    .quad nvnthf_494
+    .quad nvnthf_495
+    .quad nvnthf_496
+    .quad nvnthf_497
+    .quad nvnthf_498
+    .quad nvnthf_499
+    .quad nvnthf_500
+    .quad nvnthf_501
+    .quad nvnthf_502
+    .quad nvnthf_503
+    .quad nvnthf_504
+    .quad nvnthf_505
+    .quad nvnthf_506
+    .quad nvnthf_507
+    .quad nvnthf_508
+    .quad nvnthf_509
+    .quad nvnthf_510
+    .quad nvnthf_511
+    .quad nvnthf_512
+    .quad nvnthf_513
+    .quad nvnthf_514
+    .quad nvnthf_515
+    .quad nvnthf_516
+    .quad nvnthf_517
+    .quad nvnthf_518
+    .quad nvnthf_519
+    .quad nvnthf_520
+    .quad nvnthf_521
+    .quad nvnthf_522
+    .quad nvnthf_523
+    .quad nvnthf_524
+    .quad nvnthf_525
+    .quad nvnthf_526
+    .quad nvnthf_527
+    .quad nvnthf_528
+    .quad nvnthf_529
+    .quad nvnthf_530
+    .quad nvnthf_531
+    .quad nvnthf_532
+    .quad nvnthf_533
+    .quad nvnthf_534
+    .quad nvnthf_535
+    .quad nvnthf_536
+    .quad nvnthf_537
+    .quad nvnthf_538
+    .quad nvnthf_539
+    .quad nvnthf_540
+    .quad nvnthf_541
+    .quad nvnthf_542
+    .quad nvnthf_543
+    .quad nvnthf_544
+    .quad nvnthf_545
+    .quad nvnthf_546
+    .quad nvnthf_547
+    .quad nvnthf_548
+    .quad nvnthf_549
+    .quad nvnthf_550
+    .quad nvnthf_551
+    .quad nvnthf_552
+    .quad nvnthf_553
+    .quad nvnthf_554
+    .quad nvnthf_555
+    .quad nvnthf_556
+    .quad nvnthf_557
+    .quad nvnthf_558
+    .quad nvnthf_559
+    .quad nvnthf_560
+    .quad nvnthf_561
+    .quad nvnthf_562
+    .quad nvnthf_563
+    .quad nvnthf_564
+    .quad nvnthf_565
+    .quad nvnthf_566
+    .quad nvnthf_567
+    .quad nvnthf_568
+    .quad nvnthf_569
+    .quad nvnthf_570
+    .quad nvnthf_571
+    .quad nvnthf_572
+    .quad nvnthf_573
+    .quad nvnthf_574
+    .quad nvnthf_575
+    .quad nvnthf_576
+    .quad nvnthf_577
+    .quad nvnthf_578
+    .quad nvnthf_579
+    .quad nvnthf_580
+    .quad nvnthf_581
+    .quad nvnthf_582
+    .quad nvnthf_583
+    .quad nvnthf_584
+    .quad nvnthf_585
+    .quad nvnthf_586
+    .quad nvnthf_587
+    .quad nvnthf_588
+    .quad nvnthf_589
+    .quad nvnthf_590
+    .quad nvnthf_591
+    .quad nvnthf_592
+    .quad nvnthf_593
+    .quad nvnthf_594
+    .quad nvnthf_595
+    .quad nvnthf_596
+    .quad nvnthf_597
+    .quad nvnthf_598
+    .quad nvnthf_599
+    .quad nvnthf_600
+    .quad nvnthf_601
+    .quad nvnthf_602
+    .quad nvnthf_603
+    .quad nvnthf_604
+    .quad nvnthf_605
+    .quad nvnthf_606
+    .quad nvnthf_607
+    .quad nvnthf_608
+    .quad nvnthf_609
+    .quad nvnthf_610
+    .quad nvnthf_611
+    .quad nvnthf_612
+    .quad nvnthf_613
+    .quad nvnthf_614
+    .quad nvnthf_615
+    .quad nvnthf_616
+    .quad nvnthf_617
+    .quad nvnthf_618
+    .quad nvnthf_619
+    .quad nvnthf_620
+    .quad nvnthf_621
+    .quad nvnthf_622
+    .quad nvnthf_623
+    .quad nvnthf_624
+    .quad nvnthf_625
+    .quad nvnthf_626
+    .quad nvnthf_627
+    .quad nvnthf_628
+    .quad nvnthf_629
+    .quad nvnthf_630
+    .quad nvnthf_631
+    .quad nvnthf_632
+    .quad nvnthf_633
+    .quad nvnthf_634
+    .quad nvnthf_635
+    .quad nvnthf_636
+    .quad nvnthf_637
+    .quad nvnthf_638
+    .quad nvnthf_639
+    .quad nvnthf_640
+    .quad nvnthf_641
+    .quad nvnthf_642
+    .quad nvnthf_643
+    .quad nvnthf_644
+    .quad nvnthf_645
+    .quad nvnthf_646
+    .quad nvnthf_647
+    .quad nvnthf_648
+    .quad nvnthf_649
+    .quad nvnthf_650
+    .quad nvnthf_651
+    .quad nvnthf_652
+    .quad nvnthf_653
+    .quad nvnthf_654
+    .quad nvnthf_655
+    .quad nvnthf_656
+    .quad nvnthf_657
+    .quad nvnthf_658
+    .quad nvnthf_659
+    .quad nvnthf_660
+    .quad nvnthf_661
+    .quad nvnthf_662
+    .quad nvnthf_663
+    .quad nvnthf_664
+    .quad nvnthf_665
+    .quad nvnthf_666
+    .quad nvnthf_667
+    .quad nvnthf_668
+    .quad nvnthf_669
+    .quad nvnthf_670
+    .quad nvnthf_671
+    .quad nvnthf_672
+    .quad nvnthf_673
+    .quad nvnthf_674
+    .quad nvnthf_675
+    .quad nvnthf_676
+    .quad nvnthf_677
+    .quad nvnthf_678
+    .quad nvnthf_679
+    .quad nvnthf_680
+    .quad nvnthf_681
+    .quad nvnthf_682
+    .quad nvnthf_683
+    .quad nvnthf_684
+    .quad nvnthf_685
+    .quad nvnthf_686
+    .quad nvnthf_687
+    .quad nvnthf_688
+    .quad nvnthf_689
+    .quad nvnthf_690
+    .quad nvnthf_691
+    .quad nvnthf_692
+    .quad nvnthf_693
+    .quad nvnthf_694
+    .quad nvnthf_695
+    .quad nvnthf_696
+    .quad nvnthf_697
+    .quad nvnthf_698
+    .quad nvnthf_699
+    .quad nvnthf_700
+    .quad nvnthf_701
+    .quad nvnthf_702
+    .quad nvnthf_703
+    .quad nvnthf_704
+    .quad nvnthf_705
+    .quad nvnthf_706
+    .quad nvnthf_707
+    .quad nvnthf_708
+    .quad nvnthf_709
+    .quad nvnthf_710
+    .quad nvnthf_711
+    .quad nvnthf_712
+    .quad nvnthf_713
+    .quad nvnthf_714
+    .quad nvnthf_715
+    .quad nvnthf_716
+    .quad nvnthf_717
+    .quad nvnthf_718
+    .quad nvnthf_719
+    .quad nvnthf_720
+    .quad nvnthf_721
+    .quad nvnthf_722
+    .quad nvnthf_723
+    .quad nvnthf_724
+    .quad nvnthf_725
+    .quad nvnthf_726
+    .quad nvnthf_727
+    .quad nvnthf_728
+    .quad nvnthf_729
+    .quad nvnthf_730
+    .quad nvnthf_731
+    .quad nvnthf_732
+    .quad nvnthf_733
+    .quad nvnthf_734
+    .quad nvnthf_735
+    .quad nvnthf_736
+    .quad nvnthf_737
+    .quad nvnthf_738
+    .globl nvn_names
+nvn_names:
     .quad Ln0
     .quad Ln1
     .quad Ln2
@@ -15530,7 +15530,7 @@ _nvn_names:
     .quad Ln736
     .quad Ln737
     .quad Ln738
-    .cstring
+    .section .rodata.str1.1,"aMS",@progbits,1
 Ln0: .asciz "nvnDeviceBuilderSetDefaults"
 Ln1: .asciz "nvnDeviceBuilderSetFlags"
 Ln2: .asciz "nvnDeviceBuilderGetFlags"
@@ -16270,3 +16270,4 @@ Ln735: .asciz "nvnSamplerPoolWriteDescriptorTableData"
 Ln736: .asciz "nvnCommandBufferConvertCooperativeVectorMatrix"
 Ln737: .asciz "nvnDeviceGetCooperativeVectorMatrixSize"
 Ln738: .asciz "nvnDeviceConvertCooperativeVectorMatrix"
+    .section .note.GNU-stack,"",@progbits

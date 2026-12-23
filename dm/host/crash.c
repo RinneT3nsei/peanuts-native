@@ -154,10 +154,6 @@ static void crash_gate(int sig) {
     for (;;) pause();
 }
 static struct sigaction crash_prev[NSIG];   // the handlers before ours (crash_install), for the tombstone
-// Whether this CPU has pointer authentication (FEAT_PAuth). The emulation below and loader.c's return rewrite are only for CPUs without it: where it exists,
-// PACIBSP really signs the return address, so a plain RET would jump to a signed address, and a SIGILL at RETAB is a real authentication failure (FPAC)
-#include <sys/auxv.h>
-int dm_host_has_pac(void) { static int v = -1; if (v < 0) v = (getauxval(AT_HWCAP) & (1ul << 30)) != 0; return v; }   // HWCAP_PACA
 
 // What the faulting address was, for SIGSEGV / SIGBUS: the kernel's code (unmapped or no permission), whether the access was a write, and the mappings of
 // /proc/self/maps around it. A write into a page that a fault hook should have released (the dirty tracker's write protection, a pool swap's read-only window) and
@@ -191,47 +187,6 @@ __attribute__((weak)) void diag_flush_repeats(int try_only) { (void)try_only; }
 static void on_crash(int sig, siginfo_t *si, void *uc_) {
     ucontext_t *uc = uc_;
     if (sig == SIGTRAP && g_trap_hook && g_trap_hook(uc)) return;
-    // Armv9 pointer authentication on a host that has none. Switch 2 modules
-    // ("Ounce") are built with the B key: PACIBSP in every prologue, RETAB in
-    // every epilogue (main: 117,937 PACIBSP / 92,182 RETAB). On a core without
-    // FEAT_PAuth (Armv8.2 — Cortex-A78/X1 and older, so Snapdragon 888) the
-    // HINT forms decode as NOP, so the return address is never signed; but
-    // RETAA/RETAB are not hints — they are UNDEFINED there and raise SIGILL —
-    // and the register D/I forms fault the same way. Emulate what a core
-    // without PAC does: a return branches to the (unsigned) x30, and a
-    // sign/strip is a NOP. Hosts that implement PAC never reach this.
-    if (sig == SIGILL && !dm_host_has_pac()) {
-        uint32_t insn = 0;
-        if (!plat_mem_read(PLAT_UC_PC(uc), &insn, sizeof insn)) {
-            if (insn == 0xD65F0FFFu || insn == 0xD65F0BFFu) {          // RETAB / RETAA (fallback: loader.c rewrites these to RET)
-                PLAT_UC_PC(uc) = PLAT_UC_LR(uc);
-                return;
-            }
-            if ((insn & 0xFFC0FC00u) == 0x9AC03000u) {                 // PACGA Xd, Xn, Xm
-                // Generic-key PAC. NintendoSDK hashes the register file with it
-                // (sdk: 58 sites; the digest is stored and later recomputed).
-                // The G key is random per boot and the guest never sees it, so no
-                // code can compare a result against a constant -- a deterministic
-                // stand-in keeps every in-run use identical. The real layout has
-                // the code in the upper 32 bits and zero below, which is what the
-                // callers' "lsr #32" expects.
-                const uint32_t rd = insn & 0x1Fu, rn = (insn >> 5) & 0x1Fu, rm = (insn >> 16) & 0x1Fu;
-                const uint64_t a = rn == 31 ? 0 : PLAT_UC_X(uc, rn);
-                const uint64_t b = rm == 31 ? 0 : PLAT_UC_X(uc, rm);
-                uint64_t h = a ^ (b * 0x9E3779B97F4A7C15ull);
-                h ^= h >> 33; h *= 0xC2B2AE3D27D4EB4Full; h ^= h >> 29;
-                if (rd != 31) PLAT_UC_X(uc, rd) = (h & 0xFFFFFFFFull) << 32;
-                PLAT_UC_PC(uc) += 4;
-                return;
-            }
-            switch (insn & 0xFFFFFC00u) {                              // PACIA/IB/DA/DB, AUTIA/IB/DA/DB
-            case 0xDAC10000u: case 0xDAC10400u: case 0xDAC10800u: case 0xDAC10C00u:
-            case 0xDAC11000u: case 0xDAC11400u: case 0xDAC11800u: case 0xDAC11C00u:
-                PLAT_UC_PC(uc) += 4;
-                return;
-            }
-        }
-    }
     if (sig == SIGSEGV || sig == SIGBUS) {
         int is_write = (int)((PLAT_UC_ESR(uc) >> 6) & 1);   // The WnR bit of ESR
         for (int i = 0; i < g_nfault_hook; i++) if (g_fault_hook[i](si->si_addr, is_write, uc)) return;
@@ -273,12 +228,17 @@ static void on_crash(int sig, siginfo_t *si, void *uc_) {
     // Stack scan: when the frame chain is broken (a return address was overwritten, pc = lr lands on garbage) the backtrace prints nothing; scan 512 words up from sp and list everything that resolves to a module / host symbol (nearest callers first)
     {   uint64_t sp = PLAT_UC_SP(uc);   // The frame just popped (when a return address was overwritten, the bad value and the leftovers of whatever overwrote it sit below sp)
         fprintf(stderr, "[dm] fp=%#llx  0x100 bytes below sp:", (unsigned long long)PLAT_UC_FP(uc));
-        for (int i = -32; i < 0 && sp && !(sp & 7); i++) fprintf(stderr, "%s%llx", (i + 32) % 4 ? " " : "\n[dm]   ", (unsigned long long)((uint64_t *)sp)[i]);
+        for (int i = -32; i < 0 && sp && !(sp & 7); i++) {
+            uint64_t v = 0;
+            if (plat_mem_read(sp + (uint64_t)((int64_t)i * 8), &v, sizeof v)) fprintf(stderr, "%s<unmapped>", (i + 32) % 4 ? " " : "\n[dm]   ");
+            else fprintf(stderr, "%s%llx", (i + 32) % 4 ? " " : "\n[dm]   ", (unsigned long long)v);
+        }
         fputc('\n', stderr); }
     {   uint64_t sp = PLAT_UC_SP(uc); int n = 0;
         fprintf(stderr, "[dm] stack scan sp=%#llx:", (unsigned long long)sp);
         for (int i = -32; i < 512 && n < 24 && sp && !(sp & 7); i++) {
-            uint64_t v = ((uint64_t *)sp)[i]; Dl_info di;
+            uint64_t v = 0; Dl_info di;
+            if (plat_mem_read(sp + (uint64_t)((int64_t)i * 8), &v, sizeof v)) continue;
             if (v < 0x100000000ull || (v & 3)) continue;
             int mod = -1; for (int k = 0; k < g_nmod; k++) { uint64_t b = (uint64_t)(uintptr_t)g_mod[k].base; if (v >= b && v < b + g_mod[k].size) mod = k; }
             if (mod >= 0) { fprintf(stderr, " [%+d]%s+%#llx", i * 8, g_mod[mod].name, (unsigned long long)(v - (uint64_t)(uintptr_t)g_mod[mod].base)); n++; }

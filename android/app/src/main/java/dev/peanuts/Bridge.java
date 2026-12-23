@@ -8,26 +8,17 @@ import java.util.Map;
 public final class Bridge {
     private Bridge() {}
 
-    /** The newest snapshot as "key=value" lines (peanuts.h); empty before the host runs or without Peanuts in it. */
-    public static native String snapshot();
-    /** The companion page's size as w << 16 | h, 0 while there is no page. */
-    public static native int frameSize();
-    /** The newest page frame (RGBA8) into a direct buffer of at least w*h*4 bytes: true when a new one was written. */
-    public static native boolean frame(ByteBuffer out, int w, int h);
-    /** The next {@link #frame} writes the frame there is even when it was handed out before: for a page window made again, which has no pixels yet. */
-    public static native void frameAgain();
-    /** A touch on the page, in page pixels. */
-    public static native void touch(int id, float x, float y, boolean down);
-    /** The page's window is shown or gone: the runtime's presence; gone releases held fingers (dm/peanuts/peanuts.c nxhost_peanuts_present) */
-    public static native void present(boolean shown);
-    /** The page view's size in pixels: the runtime's panel. Touches are in these pixels from then on (nxhost_peanuts_panel) */
-    public static native void panel(int w, int h);
-    /** The device's battery for a companion that shows it (dm/peanuts/peanuts_services.c) */
-    public static native void battery(int percent, boolean charging);
-    /** 0 still deciding, 1 a companion package loaded, 2 none for this title, 3 found but refused (logcat "peanuts" says why). */
-    public static native int rtState();
-    /** One pending haptic pulse, packed (see peanuts_jni.c): kind(4 bits) &lt;&lt; 25 | respect_system &lt;&lt; 24 | amplitude(1..255) &lt;&lt; 16 | ms(1..65535); 0 = none to play. */
-    public static native int haptic();
+    // Single-screen S24 Ultra build: dual-screen Companion runtime is stripped; keep inert stubs for compile compatibility.
+    public static String snapshot() { return ""; }
+    public static int frameSize() { return 0; }
+    public static boolean frame(ByteBuffer out, int w, int h) { return false; }
+    public static void frameAgain() {}
+    public static void touch(int id, float x, float y, boolean down) {}
+    public static void present(boolean shown) {}
+    public static void panel(int w, int h) {}
+    public static void battery(int percent, boolean charging) {}
+    public static int rtState() { return RT_NONE; }
+    public static int haptic() { return 0; }
     /** The newest game frame times in ms into out, oldest first: how many were written (0 before the first frame; dm/peanuts/peanuts_jni.c) */
     public static native int frameTimes(float[] out);
     /** Where the frame-time bars sit in the overlay's top-right bitmap, in its pixels: the host paints a new bar there on every game frame (dm/peanuts/peanuts_graph.c); 0 size = none */

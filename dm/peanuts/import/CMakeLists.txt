@@ -145,9 +145,8 @@ else()
     set(NSP_AS_HOST "DM_NUP_ZSTD;DM_NSP_DIRECT;_GNU_SOURCE;__ANDROID__=1;__aarch64__=1;_ASM_X86_SIGCONTEXT_H")
     set(NSP_HOST_UNITS ${CMAKE_CURRENT_SOURCE_DIR}/tests/nsp_test.c ${CMAKE_CURRENT_SOURCE_DIR}/tests/nsp_compare.c ${NSP_ROOT}/dm/host/save_sync.c)
     set_source_files_properties(${NSP_HOST_UNITS} PROPERTIES COMPILE_DEFINITIONS "${NSP_AS_HOST}" COMPILE_OPTIONS "-Wno-unused-function;-Wno-format")
-    set_source_files_properties(${CMAKE_CURRENT_SOURCE_DIR}/../peanuts_nup.c PROPERTIES COMPILE_DEFINITIONS "${NSP_AS_HOST};PN_NUP_HOST_TEST" COMPILE_OPTIONS "-Wno-unused-function")
     set_source_files_properties(${CMAKE_CURRENT_SOURCE_DIR}/../peanuts_nsp.c PROPERTIES COMPILE_DEFINITIONS "DM_NSP_DIRECT" COMPILE_OPTIONS "-Wall;-Wextra;-Wno-unused-function")
-    add_executable(nsp_test ${CMAKE_CURRENT_SOURCE_DIR}/tests/nsp_test.c ${NSP_GEN}/game_profile.h ${CMAKE_CURRENT_SOURCE_DIR}/../peanuts_nsp.c ${CMAKE_CURRENT_SOURCE_DIR}/../peanuts_nup.c
+    add_executable(nsp_test ${CMAKE_CURRENT_SOURCE_DIR}/tests/nsp_test.c ${NSP_GEN}/game_profile.h ${CMAKE_CURRENT_SOURCE_DIR}/../peanuts_nsp.c
                    ${NSP_ROOT}/dm/host/save_sync.c ${NXIMPORT_SOURCES})   # NXIMPORT_SOURCES has zstd's decoder
     target_include_directories(nsp_test PRIVATE ${CMAKE_CURRENT_SOURCE_DIR} ${NSP_ROOT}/dm/host ${NSP_GEN} ${NSP_ROOT}/dm/games/${NSP_GAME})
     add_executable(nsp_compare ${CMAKE_CURRENT_SOURCE_DIR}/tests/nsp_compare.c ${CMAKE_CURRENT_SOURCE_DIR}/../peanuts_nsp.c ${NXIMPORT_SOURCES})

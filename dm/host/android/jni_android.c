@@ -77,23 +77,38 @@ static void j_motion_stop(JNIEnv *env, jclass c) { (void)env; (void)c; nxhost_mo
 static void j_motion_rotation(JNIEnv *env, jclass c, jint r) { (void)env; (void)c; nxhost_motion_rotation(r); }
 
 // Rumble: listener.onRumble(player: Int, intensity: Float, sharpness: Float), called on the host's rumble thread (attached to the VM once, for its life)
-static jobject _Atomic g_listener; static jmethodID g_on_rumble;
+static pthread_mutex_t g_rb_jni_mu = PTHREAD_MUTEX_INITIALIZER;
+static jobject g_listener; static jmethodID g_on_rumble;
 static void rumble(void *ctx, int player, float intensity, float sharpness) {
-    (void)ctx; jobject l = atomic_load(&g_listener); if (!l || !g_vm) return;
+    (void)ctx; if (!g_vm) return;
     JNIEnv *env = NULL;
     if ((*g_vm)->GetEnv(g_vm, (void **)&env, JNI_VERSION_1_6) != JNI_OK && (*g_vm)->AttachCurrentThread(g_vm, &env, NULL) != JNI_OK) return;
-    (*env)->CallVoidMethod(env, l, g_on_rumble, (jint)player, (jfloat)intensity, (jfloat)sharpness);
+    pthread_mutex_lock(&g_rb_jni_mu);
+    jobject l = g_listener ? (*env)->NewLocalRef(env, g_listener) : NULL;
+    jmethodID m = g_on_rumble;
+    pthread_mutex_unlock(&g_rb_jni_mu);
+    if (!l || !m) { if (l) (*env)->DeleteLocalRef(env, l); return; }
+    (*env)->CallVoidMethod(env, l, m, (jint)player, (jfloat)intensity, (jfloat)sharpness);
     if ((*env)->ExceptionCheck(env)) { (*env)->ExceptionDescribe(env); (*env)->ExceptionClear(env); }
+    (*env)->DeleteLocalRef(env, l);
 }
 static void j_rumble_listener(JNIEnv *env, jclass c, jobject l) {
     (void)c;
     if (l) {
         jclass k = (*env)->GetObjectClass(env, l); jmethodID m = (*env)->GetMethodID(env, k, "onRumble", "(IFF)V");
         if (!m) { (*env)->ExceptionClear(env); LOG("[RED] rumble: the listener has no onRumble(Int, Float, Float)"); return; }
-        g_on_rumble = m;
-        jobject old = atomic_exchange(&g_listener, (*env)->NewGlobalRef(env, l)); if (old) (*env)->DeleteGlobalRef(env, old);
+        jobject nr = (*env)->NewGlobalRef(env, l);
+        pthread_mutex_lock(&g_rb_jni_mu);
+        jobject old = g_listener; g_listener = nr; g_on_rumble = m;
+        pthread_mutex_unlock(&g_rb_jni_mu);
+        if (old) (*env)->DeleteGlobalRef(env, old);
         nxhost_rumble_callback(rumble, NULL);
-    } else { jobject old = atomic_exchange(&g_listener, NULL); if (old) (*env)->DeleteGlobalRef(env, old); }   // the callback stays installed and finds no listener
+    } else {
+        pthread_mutex_lock(&g_rb_jni_mu);
+        jobject old = g_listener; g_listener = NULL; g_on_rumble = NULL;
+        pthread_mutex_unlock(&g_rb_jni_mu);
+        if (old) (*env)->DeleteGlobalRef(env, old);
+    }   // the callback stays installed and finds no listener
 }
 static void j_rumble_route(JNIEnv *env, jclass c, jint p, jboolean on) { (void)env; (void)c; nxhost_rumble_route(p, on); }
 static void j_lifecycle(JNIEnv *env, jclass c, jint ev) { (void)env; (void)c; nxhost_lifecycle(ev); }

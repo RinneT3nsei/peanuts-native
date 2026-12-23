@@ -412,8 +412,10 @@ static int sk_getsockopt_(int g, int lvl, int opt, void *v, unsigned *n) {
 }
 static int sk_fcntl_(int g, int cmd, long arg, const char *name) {
     if (coop_fd(g)) return (int)coop_ret(coop_vnet_fcntl(dm_coop_node(), g, cmd, (int)arg));
-    int h = fd_host(g);
+    int h_slot __attribute__((cleanup(fd_put))) = -1;
+    int h = fd_get(g);
     if (h < 0) { int (*up)(int, int, long) = (int (*)(int, int, long))pn_upstream(name); return up ? up(g, cmd, arg) : fail_with(EBADF); }   // upstream's eventfds
+    h_slot = g;
     enum { G_F_GETFD = 1, G_F_SETFD = 2, G_F_GETFL = 3, G_F_SETFL = 4, G_O_NONBLOCK = 0x800, G_O_NONBLOCK_BSD = 4 };   // 0x800 as yuzu / Lemon; FreeBSD's 4 taken too
     int f = fcntl(h, F_GETFL);
     if (f < 0) return fail();

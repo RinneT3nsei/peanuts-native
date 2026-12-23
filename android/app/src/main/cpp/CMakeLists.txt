@@ -16,7 +16,7 @@ add_subdirectory(${CMAKE_CURRENT_SOURCE_DIR}/../../../../../dm/peanuts/import ${
 if(NX_GENERIC_HOST)
   add_library(nxlaunch SHARED nxlaunch.c ${CMAKE_CURRENT_SOURCE_DIR}/../../../../../dm/peanuts/peanuts_jni.c)
   target_include_directories(nxlaunch PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/../../../../../dm/host/android ${CMAKE_CURRENT_SOURCE_DIR}/../../../../../dm/gfx/vk_android)
-  target_compile_options(nxlaunch PRIVATE -O2 -g -Wall -Wextra -Wno-unused-parameter)
+  target_compile_options(nxlaunch PRIVATE -O2 -march=armv8.6-a+lse+dotprod+i8mm+fp16+crypto+crc -mtune=cortex-x4 -mno-outline-atomics -g -Wall -Wextra -Wno-unused-parameter)
   target_link_options(nxlaunch PRIVATE -Wl,--no-undefined)
   target_link_libraries(nxlaunch PRIVATE nxhost android log)
 else()
@@ -24,7 +24,7 @@ else()
   foreach(g ${games})
     add_library(nxlaunch_${g} SHARED nxlaunch.c ${CMAKE_CURRENT_SOURCE_DIR}/../../../../../dm/peanuts/peanuts_jni.c)   # PEANUTS: the companion page's JNI
     target_include_directories(nxlaunch_${g} PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/../../../../../dm/host/android ${CMAKE_CURRENT_SOURCE_DIR}/../../../../../dm/gfx/vk_android)   # the host's launcher interface
-    target_compile_options(nxlaunch_${g} PRIVATE -O2 -g -Wall -Wextra -Wno-unused-parameter)
+    target_compile_options(nxlaunch_${g} PRIVATE -O2 -march=armv8.6-a+lse+dotprod+i8mm+fp16+crypto+crc -mtune=cortex-x4 -mno-outline-atomics -g -Wall -Wextra -Wno-unused-parameter)
     target_link_options(nxlaunch_${g} PRIVATE -Wl,--no-undefined)
     target_link_libraries(nxlaunch_${g} PRIVATE nxhost_${g} android log)
   endforeach()

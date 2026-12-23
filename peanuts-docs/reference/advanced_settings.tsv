@@ -376,7 +376,7 @@ DM_VK_DRAW_SKIP_KEY	developer	Diagnostics			text			both
 DM_VK_DRIVER	advanced	Graphics	GPU driver		toggle			game		Settings > GPU driver				
 DM_VK_DRV_MEMO	developer	Memory			text			both						
 DM_VK_DRV_STAMP	developer	Graphics			text			both						
-DM_VK_DS_PASS	developer	Diagnostics			text			both						
+DM_VK_DS_PASS	developer	Diagnostics			text		1 with Qualcomm's driver before 512.800, 0 with Turnip and newer drivers	both						
 DM_VK_DYN_FILTER	developer	Diagnostics			text		On; 0 (off) with Qualcomm's driver before 512.800	both						
 DM_VK_EAGER_TEX	developer	Diagnostics			text			both						
 DM_VK_ENC	developer	Graphics			text			both						
@@ -396,7 +396,7 @@ DM_VK_FRAME_RATE_HOLD	developer	Memory			text			both
 DM_VK_FSR	developer	Graphics			text			both						
 DM_VK_FSR3_OUT	developer	Graphics			text			both						
 DM_VK_FSR3_SHARP	developer	Graphics			text			both						
-DM_VK_FSR3_WAVE	developer	Diagnostics			text		1 (quad shuffles) with Turnip, 0 with other drivers	both						
+DM_VK_FSR3_WAVE	developer	Diagnostics			text		1 (quad shuffles) with Turnip and Qualcomm, 0 with other drivers	both						
 DM_VK_FSR_SHARP	developer	Graphics			text			both						
 DM_VK_GATE_EVENT	developer	Graphics			text			both						
 DM_VK_GIVEBACK_ASYNC	developer	Graphics			text			both						

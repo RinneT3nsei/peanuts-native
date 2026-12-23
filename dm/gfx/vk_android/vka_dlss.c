@@ -68,19 +68,41 @@ static int dl_ready(void) {
         if (!r) r = vk.vkCreateComputePipelines(V.dev, VK_NULL_HANDLE, 1, &ci, NULL, &D.p[k]);
         if (m) vk.vkDestroyShaderModule(V.dev, m, NULL);
     }
-    if (r) { VRED("DLSS stand-in: pipelines %d: the bilinear blit instead", r); return 0; }
+    if (r) {
+        VRED("DLSS stand-in: pipelines %d: the bilinear blit instead", r);
+        for (int k = 0; k < NPIPE; k++) { if (D.p[k]) vk.vkDestroyPipeline(V.dev, D.p[k], NULL); D.p[k] = VK_NULL_HANDLE; }
+        if (D.ls) { vk.vkDestroySampler(V.dev, D.ls, NULL); D.ls = VK_NULL_HANDLE; }
+        if (D.ns) { vk.vkDestroySampler(V.dev, D.ns, NULL); D.ns = VK_NULL_HANDLE; }
+        if (D.lay) { vk.vkDestroyPipelineLayout(V.dev, D.lay, NULL); D.lay = VK_NULL_HANDLE; }
+        if (D.dsl) { vk.vkDestroyDescriptorSetLayout(V.dev, D.dsl, NULL); D.dsl = VK_NULL_HANDLE; }
+        return 0;
+    }
     VkFormatProperties fp; vk.vkGetPhysicalDeviceFormatProperties(V.pd, VK_FORMAT_R16G16B16A16_SFLOAT, &fp);
-    if (!(fp.optimalTilingFeatures & VK_FORMAT_FEATURE_STORAGE_IMAGE_BIT) || !(fp.optimalTilingFeatures & VK_FORMAT_FEATURE_BLIT_SRC_BIT)) { VRED("DLSS stand-in: RGBA16F is no storage image / blit source here: the bilinear blit instead"); return 0; }
+    if (!(fp.optimalTilingFeatures & VK_FORMAT_FEATURE_STORAGE_IMAGE_BIT) || !(fp.optimalTilingFeatures & VK_FORMAT_FEATURE_BLIT_SRC_BIT)) {
+        VRED("DLSS stand-in: RGBA16F is no storage image / blit source here: the bilinear blit instead");
+        for (int k = 0; k < NPIPE; k++) { if (D.p[k]) vk.vkDestroyPipeline(V.dev, D.p[k], NULL); D.p[k] = VK_NULL_HANDLE; }
+        if (D.ls) { vk.vkDestroySampler(V.dev, D.ls, NULL); D.ls = VK_NULL_HANDLE; }
+        if (D.ns) { vk.vkDestroySampler(V.dev, D.ns, NULL); D.ns = VK_NULL_HANDLE; }
+        if (D.lay) { vk.vkDestroyPipelineLayout(V.dev, D.lay, NULL); D.lay = VK_NULL_HANDLE; }
+        if (D.dsl) { vk.vkDestroyDescriptorSetLayout(V.dev, D.dsl, NULL); D.dsl = VK_NULL_HANDLE; }
+        return 0;
+    }
     VLOG("DLSS stand-in: FSR 1 and Snapdragon GSR2 3-pass pipelines ready (GSR2: BSD-3-Clause, dm/gfx/vk_android/gsr2/LICENSE)");
     D.state = 1; return 1;
 }
 static void wimg_free(void *p) { wimg *w = p; vk.vkDestroyImageView(V.dev, w->view, NULL); vk.vkDestroyImage(V.dev, w->img, NULL); vk.vkFreeMemory(V.dev, w->mem, NULL); free(p); }
+static void wimg_retire(wimg *w) {
+    if (!w->img) return;
+    wimg *o = malloc(sizeof *o);
+    if (o) { *o = *w; vka_after(vka_recorded_fence(), wimg_free, o); }
+    else { vka_queue_idle(); if (w->view) vk.vkDestroyImageView(V.dev, w->view, NULL); vk.vkDestroyImage(V.dev, w->img, NULL); if (w->mem) vk.vkFreeMemory(V.dev, w->mem, NULL); }
+    memset(w, 0, sizeof *w);
+}
 // An RGBA16F work image of w x h (storage, sampled, blit source, clear target) in GENERAL; a new one is cleared to zeros (a history's first read has weight 0, and 0 * NaN
 // is NaN). Returns 2 when it was made now (the history starts again), 1 when it was there, 0 on failure. The old one goes once the GPU is past it
 static int wimg_get(VkCommandBuffer cb, wimg *w, uint32_t width, uint32_t height) {
     if (w->img && w->w == width && w->h == height) return 1;
-    if (w->img) { wimg *o = malloc(sizeof *o); if (o) { *o = *w; vka_after(vka_fence_last(), wimg_free, o); } }
-    memset(w, 0, sizeof *w);
+    wimg_retire(w);
     VkImageCreateInfo ci = {VK_STRUCTURE_TYPE_IMAGE_CREATE_INFO, .imageType = VK_IMAGE_TYPE_2D, .format = VK_FORMAT_R16G16B16A16_SFLOAT, .extent = {width, height, 1}, .mipLevels = 1, .arrayLayers = 1,
         .samples = VK_SAMPLE_COUNT_1_BIT, .tiling = VK_IMAGE_TILING_OPTIMAL, .usage = VK_IMAGE_USAGE_STORAGE_BIT | VK_IMAGE_USAGE_SAMPLED_BIT | VK_IMAGE_USAGE_TRANSFER_SRC_BIT | VK_IMAGE_USAGE_TRANSFER_DST_BIT};
     VkResult r = vk.vkCreateImage(V.dev, &ci, NULL, &w->img);
@@ -174,6 +196,7 @@ int vka_dlss_run(VkCommandBuffer cb, const p_dlss *o, int mode, vka_img *s, uint
                 if (!(g = wimg_get(cb, &D.luma[k], iw, ih))) return 0; f |= g == 2;
                 if (!(g = wimg_get(cb, &D.h[k], ow, oh))) return 0; f |= g == 2;
             }
+            if (D.t.img) wimg_retire(&D.t);
             if (!wimg_get(cb, &D.e, ow, oh) || !wimg_get(cb, &D.r, ow, oh)) return 0;
             if (D.lmode != 3) f = 1;   // a switch back into GSR2 starts the history again
             vka_barrier(cb);
@@ -212,6 +235,7 @@ int vka_dlss_run(VkCommandBuffer cb, const p_dlss *o, int mode, vka_img *s, uint
         }
     }
     if (mode == 2) {
+        if (D.ycc.img) { wimg_retire(&D.ycc); wimg_retire(&D.mdc); for (int k = 0; k < 2; k++) { wimg_retire(&D.mda[k]); wimg_retire(&D.luma[k]); wimg_retire(&D.h[k]); } }
         if (!wimg_get(cb, &D.t, iw, ih) || !wimg_get(cb, &D.e, ow, oh) || !wimg_get(cb, &D.r, ow, oh)) return 0;
         vka_barrier(cb);
         float un = (float)VKA_ENV_OPT("DM_VK_UPSCALE_DEBUG", "unjitter", 1);

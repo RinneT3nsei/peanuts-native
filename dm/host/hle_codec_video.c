@@ -148,7 +148,7 @@ static void pool_native_write(cv_pool *p, uint32_t i, const vpx_image_t *im, int
     else if (stride == (uint32_t)p->w * 4) { md_rgba(im, dst, p->w, p->h); }
     else {
         uint8_t *tmp = malloc((size_t)p->w * p->h * 4);
-        if (!tmp) return;
+        if (!tmp) { if (hold) CV_UNHOLD_PAGES(); return; }
         md_rgba(im, tmp, p->w, p->h);
         for (uint32_t y = 0; y < p->h; y++) memcpy(dst + (size_t)y * stride, tmp + (size_t)y * p->w * 4, (size_t)p->w * 4);
         free(tmp);

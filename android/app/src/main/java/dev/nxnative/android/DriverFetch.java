@@ -35,17 +35,13 @@ import javax.net.ssl.HttpsURLConnection;
 final class DriverFetch {
     private DriverFetch() {}
 
-    /** The one list of driver repositories: { GitHub owner/name, label } */
+    /** Adreno 750 (Galaxy S24 Ultra) driver repositories: { GitHub owner/name, label } */
     static final String[][] REPOS = {
         {"MrPurple666/purple-turnip", "Mr. Purple Turnip"},
         {"K11MCH1/AdrenoToolsDrivers", "KIMCHI Turnip"},
-        {"whitebelyash/freedreno_turnip-CI", "whitebelyash Turnip CI"},
         {"Weab-chan/freedreno_turnip-CI", "Weab-chan Freedreno CI"},
-        {"crueter/GameHub-8Elite-Drivers", "GameHub Adreno 8xx"},
         {"StevenMXZ/Adreno-Tools-Drivers", "StevenMXZ Turnip and Qualcomm"},
-        {"Balemuni/Balemunis-Aurora", "Balemuni Turnip"},   // PEANUTS: Android driver releases
-        {"JimVulkan/mali-panvk", "PanVK for Mali"},   // PEANUTS: Android driver releases
-        {"faux123/panvk-faux123-driver-rp4pro", "PanVK faux123"},   // PEANUTS: PanVK with placed memory maps (#262)
+        {"Balemuni/Balemunis-Aurora", "Balemuni Turnip"},
     };
 
     private static final long MAX_ZIP = 512L << 20;

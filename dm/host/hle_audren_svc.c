@@ -35,7 +35,9 @@
 #include <math.h>
 #include <pthread.h>
 #include <stdatomic.h>
+#include <sys/resource.h>
 #include <time.h>
+#include <unistd.h>
 
 void *dm_pcmout_open(int ch);
 void dm_pcmout_close(void *k);
@@ -248,6 +250,7 @@ static int render_frame(ren_t *r, int16_t *out) {
 // One block per 5 ms by the clock (0.5 % fast, so the output's queue fills in the end and the output paces the thread), as hle_audren.c's render_main
 static void *ren_tick(void *arg) {
     ren_t *r = arg;
+    setpriority(PRIO_PROCESS, (id_t)gettid(), -16);   // THREAD_PRIORITY_AUDIO, matching hle_audren.c render_main
     void *out = dm_pcmout_open(2);
     gbuf *free_list[NBUF]; int nfree = NBUF;
     for (int i = 0; i < NBUF; i++) { r->bufs[i] = (gbuf){r->pcm[i], sizeof r->pcm[i], 0}; free_list[i] = &r->bufs[i]; }
@@ -285,10 +288,13 @@ static void *ren_tick(void *arg) {
 static void ren_close(ren_t *r) {
     if (r->kind == 1) {
         atomic_store(&r->open, 0);
-        if (r->ticking) pthread_join(r->tick, NULL);
+        if (r->ticking) { pthread_join(r->tick, NULL); r->ticking = 0; }
+        if (r->ev_r) { hle_close_event_handle(r->ev_r); r->ev_r = 0; }
+        if (r->ev_w) { hle_close_event_handle(r->ev_w); r->ev_w = 0; }
+        pthread_mutex_destroy(&r->mu);
         LOG("audren: renderer closed (%llu frames)", (unsigned long long)atomic_load(&r->frames));
     }
-    free(r->v); free(r->res); r->v = NULL; r->res = NULL; r->used = 0;
+    free(r->v); free(r->res); r->v = NULL; r->res = NULL;
 }
 
 static Result open_renderer(sf_req *q) {
@@ -412,7 +418,14 @@ Result dm_audren_serve(sf_req *q) {
     ren_t *r = ren_find(q->slot, q->obj);
     if (q->cmd == SF_CLOSE) {   // an object, or a whole session with its objects
         for (int i = 0; i < REN_MAX * 2; i++)
-            if (g_ren[i].used && g_ren[i].slot == q->slot && (q->obj == 0 || g_ren[i].obj == q->obj)) { ren_t *c = &g_ren[i]; pthread_mutex_unlock(&g_ren_mu); ren_close(c); pthread_mutex_lock(&g_ren_mu); }
+            if (g_ren[i].used && g_ren[i].slot == q->slot && (q->obj == 0 || g_ren[i].obj == q->obj)) {
+                ren_t *c = &g_ren[i];
+                c->slot = -1; c->obj = 0;   // detach under g_ren_mu so concurrent closes/opens cannot race
+                pthread_mutex_unlock(&g_ren_mu);
+                ren_close(c);
+                pthread_mutex_lock(&g_ren_mu);
+                c->used = 0;
+            }
         pthread_mutex_unlock(&g_ren_mu); return RES_OK;
     }
     pthread_mutex_unlock(&g_ren_mu);

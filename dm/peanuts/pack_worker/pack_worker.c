@@ -36,21 +36,41 @@ static int game_running(void) {
     closedir(d);
     return found;
 }
+static long cpu_max_khz(int c) {
+    char path[96]; snprintf(path, sizeof path, "/sys/devices/system/cpu/cpu%d/cpufreq/cpuinfo_max_freq", c);
+    FILE *f = fopen(path, "r"); long v = 0; if (f) { if (fscanf(f, "%ld", &v) != 1) v = 0; fclose(f); }
+    return v;
+}
 static void *yield_watch(void *arg) {
     (void)arg;
-    int lo = 0, hi = 2, yielded = -1;
+    int yielded = -1;
+    cpu_set_t little; CPU_ZERO(&little);
+    long ncpu = sysconf(_SC_NPROCESSORS_CONF);
+    if (ncpu > CPU_SETSIZE) ncpu = CPU_SETSIZE;
     const char *e = getenv("NXPACK_YIELD_CPUS");
-    if (e && sscanf(e, "%d-%d", &lo, &hi) != 2) { lo = 0; hi = 2; }
+    int lo = 0, hi = -1;
+    if (e && sscanf(e, "%d-%d", &lo, &hi) == 2 && lo >= 0 && hi >= lo) {
+        for (long c = lo; c <= hi && c < ncpu; c++) CPU_SET(c, &little);
+    } else {
+        // Dynamic little-core detection via cpuinfo_max_freq: on Snapdragon 8 Gen 3 (S24 Ultra) cpu0-1 are Cortex-A520 (<75% of 3.39 GHz X4),
+        // keeping pack workers completely off cpu2-3 (A720 2.96 GHz), cpu4-6 (A720 3.15 GHz), and cpu7 (X4 3.39 GHz).
+        long top = 0;
+        for (long c = 0; c < ncpu; c++) { long k = cpu_max_khz((int)c); if (k > top) top = k; }
+        for (long c = 0; c < ncpu; c++) { long k = cpu_max_khz((int)c); if (top > 0 && k > 0 && k * 4 < top * 3) CPU_SET(c, &little); }
+        if (!CPU_COUNT(&little)) { CPU_SET(0, &little); if (ncpu > 1) CPU_SET(1, &little); }
+    }
     for (;;) {
         int g = game_running();
         if (g != yielded) {
-            cpu_set_t set; CPU_ZERO(&set);
-            long ncpu = sysconf(_SC_NPROCESSORS_CONF);
-            for (long c = 0; c < ncpu && c < CPU_SETSIZE; c++) if (!g || (c >= lo && c <= hi)) CPU_SET(c, &set);
+            cpu_set_t set;
+            if (g) {
+                set = little;
+            } else {
+                CPU_ZERO(&set);
+                for (long c = 0; c < ncpu; c++) CPU_SET(c, &set);
+            }
             sched_setaffinity(0, sizeof set, &set);   // the whole process: every thread (pid 0 = this thread; the others follow below)
             DIR *t = opendir("/proc/self/task");
-            // the nice value is per thread on Linux, so each thread gets it too; an app cannot go back below its nice later (the restore to 0 may fail:
-            // the affinity is what matters, and it does come back)
             if (t) { struct dirent *te; while ((te = readdir(t))) if (te->d_name[0] >= '0' && te->d_name[0] <= '9') { sched_setaffinity(atoi(te->d_name), sizeof set, &set); setpriority(PRIO_PROCESS, atoi(te->d_name), g ? 19 : 0); } closedir(t); }
             yielded = g;
         }

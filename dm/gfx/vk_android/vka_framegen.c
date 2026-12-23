@@ -107,7 +107,7 @@ static int load(void) {
 
 static void teardown(void) {
     if (!F.chain && !F.out[0]) return;
-    vka_queue_idle();   // (a CPU wait: a gate holding the queue opens, vka_dev.c)
+    if (!vka_queue_idle()) { VRED("frame generation: teardown skipped while GPU is not idle"); return; }   // do not destroy active GPU resources if wait timed out / hung
     for (int i = 0; i < NFG; i++) if (F.fr[i].held) { vka_tex_drop(F.fr[i].held); F.fr[i].held = NULL; }
     lsfg_chain_free(F.chain); F.chain = NULL;
     for (int i = 0; i < LSFG_MAX_GENERATIONS; i++) {
@@ -206,6 +206,7 @@ static void fg_dump(unsigned k, uint64_t count, size_t ng) {
     cb = dcb; if (!r) vk.vkResetCommandBuffer(cb, 0);
     VkFenceCreateInfo fi = {VK_STRUCTURE_TYPE_FENCE_CREATE_INFO};
     if (!r) r = vk.vkCreateFence(V.dev, &fi, NULL, &fe);
+    int submitted = 0;
     if (!r) {
         VkCommandBufferBeginInfo cbi = {VK_STRUCTURE_TYPE_COMMAND_BUFFER_BEGIN_INFO, .flags = VK_COMMAND_BUFFER_USAGE_ONE_TIME_SUBMIT_BIT};
         vk.vkBeginCommandBuffer(cb, &cbi); vka_barrier(cb);
@@ -215,7 +216,7 @@ static void fg_dump(unsigned k, uint64_t count, size_t ng) {
         vk.vkEndCommandBuffer(cb);
         VkSubmitInfo si = {VK_STRUCTURE_TYPE_SUBMIT_INFO, .commandBufferCount = 1, .pCommandBuffers = &cb};
         pthread_mutex_lock(&V.qmu); r = vk.vkQueueSubmit(V.q, 1, &si, fe); pthread_mutex_unlock(&V.qmu);
-        if (!r) r = vk.vkWaitForFences(V.dev, 1, &fe, VK_TRUE, 2000000000ull);
+        if (!r) { submitted = 1; r = vk.vkWaitForFences(V.dev, 1, &fe, VK_TRUE, 2000000000ull); }
     }
     char line[600]; int o = snprintf(line, sizeof line, "frame generation: dump of game frame %llu (%zu generated, %ux%u, flow %d%%):", (unsigned long long)count, ng, F.ext.width, F.ext.height, F.flow);
     for (int i = 0; !r && i < n; i++) {
@@ -233,9 +234,11 @@ static void fg_dump(unsigned k, uint64_t count, size_t ng) {
         if (im[i].fmt == VK_FORMAT_R16G16B16A16_SFLOAT && o < (int)sizeof line) o += snprintf(line + o, sizeof line - (size_t)o, " [max %.3g %.3g %.3g]", mx[0], mx[1], mx[2]);
     }
     if (r) VLOG("frame generation: dump of game frame %llu failed (%d)", (unsigned long long)count, r); else VLOG("%s", line);
-    if (fe) vk.vkDestroyFence(V.dev, fe, NULL);
-    if (buf) vk.vkDestroyBuffer(V.dev, buf, NULL);
-    if (mem) vk.vkFreeMemory(V.dev, mem, NULL);
+    if (!submitted || !r) {   // never destroy fence/buffer/memory while the submitted copy is still in flight on GPU
+        if (fe) vk.vkDestroyFence(V.dev, fe, NULL);
+        if (buf) vk.vkDestroyBuffer(V.dev, buf, NULL);
+        if (mem) vk.vkFreeMemory(V.dev, mem, NULL);
+    }
 }
 
 int vka_fg_frame(uint64_t serial, const int *crop, double period, uint64_t fence, int format,

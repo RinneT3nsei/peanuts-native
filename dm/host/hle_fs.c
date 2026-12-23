@@ -72,12 +72,15 @@ static mount_t g_mnt[MAX_MOUNT];   // commit non-empty = transactional save moun
 static int g_nmnt;
 // PEANUTS begin: detached image slots with per-slot lock, atomic refcount, generation, and closing state so ReadFile/GetFileSize/CloseFile never block on g_path_lock during save copies
 #define MAX_IMG_SLOTS 1024
+typedef struct { uint32_t k, cnt; } img_open_ent;
 typedef struct {
     romfs_img *img;
     _Atomic int refs;
     uint16_t gen;
     uint8_t in_use;
     uint8_t closing;                 // unmounted: close img when refs reaches 0
+    img_open_ent *opens;             // open-addressed table of active OpenFile counts per entry k (prevents double-close refcount corruption)
+    uint32_t opens_cap, opens_used;
 } img_slot_t;
 static img_slot_t g_imgs[MAX_IMG_SLOTS];
 static pthread_mutex_t g_img_lock[MAX_IMG_SLOTS];
@@ -160,6 +163,60 @@ static void fslog_img_free_detached(char **p, uint64_t n) {
     for (uint64_t j = 0; j < n; j++) free(p[j]);
     free(p);
 }
+static void img_open_add(int si, uint32_t k) {
+    img_locks_ensure();
+    pthread_mutex_lock(&g_img_lock[si]);
+    img_slot_t *s = &g_imgs[si];
+    if (s->opens_used * 2 >= s->opens_cap) {
+        uint32_t ncap = s->opens_cap ? s->opens_cap * 2 : 64;
+        img_open_ent *nt = calloc(ncap, sizeof *nt);
+        if (nt) {
+            for (uint32_t i = 0; i < s->opens_cap; i++) if (s->opens[i].cnt) {
+                uint32_t p = (s->opens[i].k * 2654435761u) & (ncap - 1);
+                while (nt[p].cnt) p = (p + 1) & (ncap - 1);
+                nt[p] = s->opens[i];
+            }
+            free(s->opens); s->opens = nt; s->opens_cap = ncap;
+        }
+    }
+    if (s->opens && s->opens_cap) {
+        uint32_t mask = s->opens_cap - 1, p = (k * 2654435761u) & mask;
+        while (s->opens[p].cnt && s->opens[p].k != k) p = (p + 1) & mask;
+        if (!s->opens[p].cnt) { s->opens[p].k = k; s->opens_used++; }
+        s->opens[p].cnt++;
+    }
+    pthread_mutex_unlock(&g_img_lock[si]);
+}
+static int img_open_take_close(uint64_t h, int *si_out, uint32_t *k_out) {
+    int si = IMG_M(h); uint16_t gen = IMG_G(h); uint32_t k = IMG_K(h);
+    if (si < 0 || si >= MAX_IMG_SLOTS) return 0;
+    img_locks_ensure();
+    pthread_mutex_lock(&g_img_lock[si]);
+    img_slot_t *s = &g_imgs[si];
+    romfs_img *m = s->img;
+    if (!m || !s->in_use || s->gen != gen || k >= m->n || !s->opens || !s->opens_cap) {
+        pthread_mutex_unlock(&g_img_lock[si]);
+        return 0;
+    }
+    uint32_t mask = s->opens_cap - 1, p = (k * 2654435761u) & mask;
+    while (s->opens[p].cnt && s->opens[p].k != k) p = (p + 1) & mask;
+    if (!s->opens[p].cnt) {   // already closed (double-close guard)
+        pthread_mutex_unlock(&g_img_lock[si]);
+        return 0;
+    }
+    if (--s->opens[p].cnt == 0) {
+        s->opens_used--;
+        // backward-shift deletion to preserve linear-probing invariants
+        for (uint32_t hole = p, cur = (p + 1) & mask; s->opens[cur].cnt; cur = (cur + 1) & mask) {
+            uint32_t home = (s->opens[cur].k * 2654435761u) & mask;
+            if (((cur - home) & mask) >= ((cur - hole) & mask)) { s->opens[hole] = s->opens[cur]; s->opens[cur].cnt = 0; hole = cur; }
+        }
+    }
+    atomic_fetch_add(&s->refs, 1);   // temporary ref held by caller during CloseFile cleanup
+    pthread_mutex_unlock(&g_img_lock[si]);
+    *si_out = si; *k_out = k;
+    return 1;
+}
 static int img_slot_alloc(romfs_img *m) {
     img_locks_ensure();
     for (int si = 0; si < MAX_IMG_SLOTS; si++) {
@@ -168,6 +225,7 @@ static int img_slot_alloc(romfs_img *m) {
             g_imgs[si].in_use = 1;
             g_imgs[si].closing = 0;
             g_imgs[si].img = m;
+            g_imgs[si].opens = NULL; g_imgs[si].opens_cap = g_imgs[si].opens_used = 0;
             atomic_store(&g_imgs[si].refs, 0);
             g_imgs[si].gen++;
             pthread_mutex_unlock(&g_img_lock[si]);
@@ -181,24 +239,26 @@ static void img_slot_detach(int si) {   // called on Unmount: closes img immedia
     if (si < 0 || si >= MAX_IMG_SLOTS) return;
     img_locks_ensure();
     pthread_mutex_lock(&g_img_lock[si]);
-    romfs_img *to_close = NULL; char **imgpath = NULL;
+    romfs_img *to_close = NULL; char **imgpath = NULL; img_open_ent *opens = NULL;
     if (atomic_load(&g_imgs[si].refs) == 0 && g_imgs[si].img) {
         to_close = g_imgs[si].img;
         g_imgs[si].img = NULL;
         g_imgs[si].closing = 0;
         g_imgs[si].in_use = 0;
+        opens = g_imgs[si].opens; g_imgs[si].opens = NULL; g_imgs[si].opens_cap = g_imgs[si].opens_used = 0;
         imgpath = fslog_img_detach(si);
     } else if (g_imgs[si].img) {
         g_imgs[si].closing = 1;
     }
     pthread_mutex_unlock(&g_img_lock[si]);
+    free(opens);
     if (to_close) { fslog_img_free_detached(imgpath, to_close->n); romfs_image_close(to_close); }
 }
 static void img_put_ref(int si) {
     if (si < 0 || si >= MAX_IMG_SLOTS) return;
     img_locks_ensure();
     pthread_mutex_lock(&g_img_lock[si]);
-    romfs_img *to_close = NULL; char **imgpath = NULL;
+    romfs_img *to_close = NULL; char **imgpath = NULL; img_open_ent *opens = NULL;
     int r = atomic_load(&g_imgs[si].refs);
     if (r > 0) { r--; atomic_store(&g_imgs[si].refs, r); }
     if (r == 0 && g_imgs[si].closing && g_imgs[si].img) {
@@ -206,9 +266,11 @@ static void img_put_ref(int si) {
         g_imgs[si].img = NULL;
         g_imgs[si].closing = 0;
         g_imgs[si].in_use = 0;
+        opens = g_imgs[si].opens; g_imgs[si].opens = NULL; g_imgs[si].opens_cap = g_imgs[si].opens_used = 0;
         imgpath = fslog_img_detach(si);
     }
     pthread_mutex_unlock(&g_img_lock[si]);
+    free(opens);
     if (to_close) { fslog_img_free_detached(imgpath, to_close->n); romfs_image_close(to_close); }
 }
 static int img_get_handle_ref(uint64_t h, int *si_out, uint32_t *k_out) {
@@ -1367,6 +1429,7 @@ HLE_FORCE("_ZN2nn2fs8OpenFileEPNS0_10FileHandleEPKci", "fsp-srv → open(2)", Re
             char why[200] = "";
             if (!nup_z_get(m, ent->a, why, sizeof why)) { LOG("[RED] fs %s: cannot decompress it from %s: %s", path, ((nup_aux *)m->aux)->what, why); img_put_ref(si); return RES_FAIL; }
         }
+        img_open_add(si, (uint32_t)k);
         *out = FH_OUT(IMG_HANDLE(si, gen, k));
         fslog_img_open(si, k, path);   // DM_FSLOG names image files (fslog_img_open above)
         if (g_flag.fs) LOG("fs open [%.2fs] %s mode=%d → image entry %lld", (now_ns() - g_t0_ns) / 1e9, path, mode, (long long)k);
@@ -1523,11 +1586,11 @@ HLE_FORCE("_ZN2nn2fs9CloseFileENS0_10FileHandleE", "fsp-srv → close(2)", void,
     // PEANUTS begin: use detached image slot g_imgs[si] without g_path_lock
     if (h && IMG_H(h)) {   // an image entry holds no descriptor; a compressed NUP file gives back the bytes its open held
         int si = -1; uint32_t k = 0;
-        if (img_get_handle_ref(h, &si, &k)) {
+        if (img_open_take_close(h, &si, &k)) {
             romfs_img *m = g_imgs[si].img;
             const img_ent *x = &m->e[k];
             if (x->flags & IMG_ENT_ZSTD) nup_z_put(m, x->a);
-            img_put_ref(si);   // temporary ref from img_get_handle_ref
+            img_put_ref(si);   // temporary ref from img_open_take_close
             img_put_ref(si);   // open-file ref from OpenFile
         }
         return; }
@@ -1675,17 +1738,9 @@ static int labels_on(void) {
     return on;
 }
 static __thread int g_labels_busy;
-// An anonymous file for the patched archive: a memfd on Linux and Android; elsewhere (the Mac host has no memfd_create) an unlinked temporary file
+// An anonymous file for the patched archive: memfd on Android/Linux
 static int lb_anon_fd(void) {
-#ifdef __linux__
     return memfd_create("xbox-labels", MFD_CLOEXEC);
-#else
-    const char *td = getenv("TMPDIR"); char t[1024];
-    if (snprintf(t, sizeof t, "%s/xbox-labels-XXXXXX", td && *td ? td : "/tmp") >= (int)sizeof t) return -1;
-    int fd = mkstemp(t); if (fd < 0) return -1;
-    unlink(t); fcntl(fd, F_SETFD, FD_CLOEXEC);
-    return fd;
-#endif
 }
 static int labels_open(const char *path, int mode) {
     if (g_labels_busy || !labels_on() || (mode & (MODE_WRITE | MODE_APPEND))) return -1;

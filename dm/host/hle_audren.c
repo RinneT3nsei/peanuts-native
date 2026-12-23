@@ -111,7 +111,7 @@ typedef struct {
     uint64_t last_r; int updated;            // the render count at the last update, once there was one
     int effects;                             // the effect count it was opened with, -1 when the parameter's layout is not known (ar_effects); whether its updates are held (ar_holds)
     int16_t cq[CQ][FRAME_MAX * 2]; int cq_n[CQ]; _Atomic uint32_t cq_head, cq_tail;   // output queue of catch-up frames
-    pthread_mutex_t cq_mu; pthread_cond_t cq_cv;   // the render thread signals each frame it takes off the queue, and each render (catch-up pacing)
+    pthread_mutex_t cq_mu; pthread_cond_t cq_cv; int cq_waiters;   // the render thread signals each frame it takes off the queue, and each render (catch-up pacing)
     int sink_logged;
     int32_t up_buf[2 * (15 + FRAME_MAX)]; uint32_t up_pos;   // up_3_2's last samples and position
     int16_t pcm[NBUF][FRAME_MAX * 2]; gbuf bufs[NBUF];   // the blocks its output plays from: AudioOut queues only the pointer and copies the samples when the sound card asks (nxnative issue #1336)
@@ -349,12 +349,26 @@ HLE_FORCE("_ZN2nn5audio18CloseAudioRendererENS0_19AudioRendererHandleE", "close 
     // A fixed 20 ms sleep used to stand in for this, and a renderer reopened inside that window ran a second thread over the first one's blocks
     // PEANUTS: the renderer's own slot and thread; the slot is free again once the SDK has closed the renderer
     ar_t *a = NULL;
+    pthread_mutex_lock(&g_ar_mu);
     for (int i = 0; i < AR_MAX && !a; i++) if (g_ar[i].handle[0] == obj) a = &g_ar[i];
-    if (a && a->render_tt) { atomic_store(&a->open, 0); dm_guest_thread_join(a->render_tt); a->render_tt = NULL; }
+    if (a) atomic_store(&a->open, 0);
+    pthread_mutex_unlock(&g_ar_mu);
+    if (a) cq_popped(a);
+    if (a && a->render_tt) { dm_guest_thread_join(a->render_tt); a->render_tt = NULL; }
     void *owned = objmap_del(obj), *sev = rev_find(obj);
     orig(obj, state);
     free(owned);
-    if (a) { pthread_mutex_lock(&g_ar_mu); a->handle[0] = NULL; a->sys = NULL; pthread_cond_broadcast(&g_ar_cv); pthread_mutex_unlock(&g_ar_mu); }   // PEANUTS
+    if (a) {
+        pthread_mutex_lock(&a->cq_mu);
+        pthread_cond_broadcast(&a->cq_cv);
+        while (a->cq_waiters > 0) pthread_cond_wait(&a->cq_cv, &a->cq_mu);
+        pthread_mutex_unlock(&a->cq_mu);
+        pthread_mutex_lock(&g_ar_mu);
+        a->handle[0] = NULL; a->sys = NULL;
+        pthread_mutex_destroy(&a->cq_mu); pthread_cond_destroy(&a->cq_cv);
+        pthread_cond_broadcast(&g_ar_cv);
+        pthread_mutex_unlock(&g_ar_mu);
+    }   // PEANUTS
     if (sev) {   // the SDK's Close does not touch the event (SDK 3 to 18); destroying it closes the renderer's ends, and the game's copied read end stays the game's
         static void (*destroy)(void *); if (!destroy) destroy = gsym("_ZN2nn2os18DestroySystemEventEPNS0_15SystemEventTypeE");
         destroy(sev); rev_set(sev, NULL);
@@ -665,9 +679,11 @@ HLE_FORCE("_ZN2nn5audio6server17AudioRenderSystem6UpdateEPvmS3_mPKvm", "renderer
         if (wait_on && atomic_load(&a->cq_tail) == atomic_load(&a->cq_head)) {   // (no queued frame: the render thread renders its next one itself)   PEANUTS: a->
             struct timespec dl; clock_gettime(CLOCK_REALTIME, &dl); dl.tv_nsec += 15000000; if (dl.tv_nsec >= 1000000000) { dl.tv_sec++; dl.tv_nsec -= 1000000000; }
             pthread_mutex_lock(&a->cq_mu);   // PEANUTS: a->, to the end of this wait
+            a->cq_waiters++;
             dm_host_work++;   // a wait for the render thread is not a thread running on its core (see render_lock)
             while (atomic_load(&a->open) && atomic_load(&a->renders) == r && !pthread_cond_timedwait(&a->cq_cv, &a->cq_mu, &dl)) {}   // PEANUTS: a->
             dm_host_work--;
+            if (--a->cq_waiters == 0 && !atomic_load(&a->open)) pthread_cond_broadcast(&a->cq_cv);
             pthread_mutex_unlock(&a->cq_mu);   // PEANUTS: a->
             // PEANUTS: the frame this update waited for also signaled the renderer event, and the update answers that frame. Left set, the event let the game's next wait return
             // at once, so its next update again found nothing rendered and waited for the following frame, and so on until something delayed the game past a frame: every
@@ -689,9 +705,11 @@ HLE_FORCE("_ZN2nn5audio6server17AudioRenderSystem6UpdateEPvmS3_mPKvm", "renderer
         if (t - atomic_load(&a->cq_head) >= CQ) {   // queue full: wait for the render thread to play one (every 5 ms), so catch-up frames keep real time; at most 50 ms (an output that stopped)
             struct timespec dl; clock_gettime(CLOCK_REALTIME, &dl); dl.tv_nsec += 50000000; if (dl.tv_nsec >= 1000000000) { dl.tv_sec++; dl.tv_nsec -= 1000000000; }
             pthread_mutex_lock(&a->cq_mu);   // PEANUTS: a->
+            a->cq_waiters++;
             dm_host_work++;   // PEANUTS: a wait for the render thread is not a thread running on its core (same-core handoff, see render_lock)
             while (atomic_load(&a->open) && t - atomic_load(&a->cq_head) >= CQ && !pthread_cond_timedwait(&a->cq_cv, &a->cq_mu, &dl)) {}   // PEANUTS: a->
             dm_host_work--;   // PEANUTS
+            if (--a->cq_waiters == 0 && !atomic_load(&a->open)) pthread_cond_broadcast(&a->cq_cv);
             pthread_mutex_unlock(&a->cq_mu);   // PEANUTS: a->
         }
         // PEANUTS: render lock around the catch-up render too (see above), so it cannot cross a render-thread render

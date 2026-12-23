@@ -57,7 +57,7 @@ typedef struct { uint32_t mips, num_work_groups, work_group_offset[2], render_si
 #define F3_RING 16u                       // evaluations in flight at most
 #define F3_LUT_OFF (F3_RING * F3_FRAME)   // the Lanczos table's upload, after the ring
 
-typedef struct { VkImage img; VkDeviceMemory mem; VkImageView view, lv[16]; uint32_t levels; } f3_tex;
+typedef struct { VkImage img; vka_imem m; VkImageView view, lv[16]; uint32_t levels; } f3_tex;
 typedef struct {
     f3_tex acc[2], luma[2], luma_hist[2], up[2];
     f3_tex farthest, shading, locks, spd, farthest_mip1, dmv, ddepth, prev_depth, dreact, info, spd_atomic, lut, def_react, out;
@@ -79,7 +79,7 @@ static void tex_free(f3_tex *t) {
     for (uint32_t i = 0; i < t->levels && t->levels > 1; i++) if (t->lv[i]) vk.vkDestroyImageView(V.dev, t->lv[i], NULL);
     if (t->view) vk.vkDestroyImageView(V.dev, t->view, NULL);
     if (t->img) vk.vkDestroyImage(V.dev, t->img, NULL);
-    if (t->mem) vk.vkFreeMemory(V.dev, t->mem, NULL);
+    if (t->m.dm) vka_imem_free(&t->m);
     memset(t, 0, sizeof *t);
 }
 static void res_free(void *p) {
@@ -100,8 +100,8 @@ static int tex_make(f3_tex *t, VkFormat fmt, uint32_t w, uint32_t h, uint32_t le
                             .arrayLayers = 1, .samples = VK_SAMPLE_COUNT_1_BIT, .tiling = VK_IMAGE_TILING_OPTIMAL, .usage = usage};
     if (vk.vkCreateImage(V.dev, &ci, NULL, &t->img)) return 0;
     VkMemoryRequirements mr; vk.vkGetImageMemoryRequirements(V.dev, t->img, &mr);
-    VkMemoryAllocateInfo ai = {VK_STRUCTURE_TYPE_MEMORY_ALLOCATE_INFO, .allocationSize = mr.size, .memoryTypeIndex = vka_mem_type(mr.memoryTypeBits, VK_MEMORY_PROPERTY_DEVICE_LOCAL_BIT, 0)};
-    if (ai.memoryTypeIndex == UINT32_MAX || vk.vkAllocateMemory(V.dev, &ai, NULL, &t->mem) || vk.vkBindImageMemory(V.dev, t->img, t->mem, 0)) return 0;
+    uint32_t mt = vka_mem_type(mr.memoryTypeBits, VK_MEMORY_PROPERTY_DEVICE_LOCAL_BIT, 0);
+    if (mt == UINT32_MAX || vka_imem_bind(t->img, mt, &mr, &t->m)) return 0;
     t->levels = levels;
     if (!(t->view = mkview(t->img, fmt, 0, levels))) return 0;
     if (levels > 1) for (uint32_t i = 0; i < levels && i < 16; i++) if (!(t->lv[i] = mkview(t->img, fmt, i, 1))) return 0;
@@ -161,7 +161,7 @@ static int f3_ready(void) {
     VkPhysicalDeviceProperties2 pp = {VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_PROPERTIES_2, .pNext = &sg};
     if (vk.vkGetPhysicalDeviceProperties2) vk.vkGetPhysicalDeviceProperties2(V.pd, &pp);
     int quads = (sg.supportedOperations & VK_SUBGROUP_FEATURE_QUAD_BIT) && (sg.supportedStages & VK_SHADER_STAGE_COMPUTE_BIT) &&
-                VKA_ENV("DM_VK_FSR3_WAVE", V.driver_id == VK_DRIVER_ID_MESA_TURNIP);
+                VKA_ENV("DM_VK_FSR3_WAVE", V.driver_id == VK_DRIVER_ID_MESA_TURNIP || V.driver_id == VK_DRIVER_ID_QUALCOMM_PROPRIETARY);
     if (quads) {
         g_code[P_LUMA].code = FSR3_UPSCALER_LUMA_PYRAMID_COMP_SPV; g_code[P_LUMA].size = sizeof FSR3_UPSCALER_LUMA_PYRAMID_COMP_SPV;
         g_code[P_SCP].code = FSR3_UPSCALER_SHADING_CHANGE_PYRAMID_COMP_SPV; g_code[P_SCP].size = sizeof FSR3_UPSCALER_SHADING_CHANGE_PYRAMID_COMP_SPV;
@@ -299,7 +299,7 @@ int vka_dlss_fsr3(VkCommandBuffer cb, vka_img *src, VkFormat sfmt, vka_img *dst,
     if (!R || R->rw != rw || R->rh != rh || R->uw != uw || R->uh != uh || (!direct && (!R->out.img || R->out_fmt != out_fmt))) {
         f3_res *n = res_make(rw, rh, uw, uh, out_fmt, !direct);
         if (!n) return 0;
-        if (R) vka_after(vka_fence_last(), res_free, R);
+        if (R) vka_after(vka_recorded_fence(), res_free, R);
         F.res = R = n; F.first = 1; F.parity = 0;
     }
     if (!direct) vout = R->out.view;

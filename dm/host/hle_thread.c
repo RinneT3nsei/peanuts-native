@@ -51,7 +51,7 @@ typedef struct thr {
     uint32_t handle; uint64_t id;
     uint64_t entry, arg, stack_top; int prio, core; uint64_t mask;
     uint64_t born_ns, exit_ns; uint32_t born_tick, exit_tick;   // Time of creation / exit and the game tick at that time (for the state dump: did the job worker exit before the stall)
-    int started, entered, exited, cancel;   // entered: its pthread has been dispatched and goes on to guest code
+    int started, entered, exited, cancel, aborted;   // entered: its pthread has been dispatched and goes on to guest code; aborted: closed before StartThread
     pthread_t pt; pthread_cond_t cv;
     // Current wait: kind 0=none 1=lock 2=condition 3=address 4=synchronization object
     int wkind, woke; uint64_t waddr, wkey; uint32_t wtag; int64_t wres;
@@ -749,7 +749,8 @@ static void *thread_main(void *p) {
     guest_thread_init(); guest_thread_set_id(t->id);
     t->clk = -1;   // PEANUTS: core lock, no core lock held yet
     guest_gate_stack(1);   // the guest runs on its own stack from dm_thread_enter on: this pthread's stack below this frame is where its SVCs run
-    pthread_mutex_lock(&G); while (!t->started) pthread_cond_wait(&t->cv, &G); t->entered = 1; pthread_mutex_unlock(&G);
+    pthread_mutex_lock(&G); while (!t->started && !t->aborted) pthread_cond_wait(&t->cv, &G); int ab = t->aborted; if (!ab) t->entered = 1; pthread_mutex_unlock(&G);
+    if (ab) thread_exit(t);
     { char nb[48], hn[64]; snprintf(hn, sizeof hn, "%#x %s", t->handle, thr_name(t, nb, sizeof nb)); plat_thread_set_name(hn); }   // the guest's name (set before StartThread) for sample / Instruments
     core_lock_take(t);   // PEANUTS: core lock
     dm_thread_enter(t->entry, t->arg, t->stack_top);   // Does not return: the guest must exit through ExitThread
@@ -800,6 +801,8 @@ static void on_pause_sig(int sig, siginfo_t *si, void *uc_) {
     if (!t || !atomic_load(&t->pause_req) || atomic_load(&t->svc_regs)) return;
     ucontext_t *uc = uc_;
     if (!module_of((void *)PLAT_UC_PC(uc)) && !guest_code_extra(PLAT_UC_PC(uc))) return;   // in host code: do not stop; the requester resends   // PEANUTS: a companion's helper code is guest code too (guest_code_extra)
+    int had_clk = t->clk >= 0;
+    if (had_clk) core_lock_give(t);
     pthread_mutex_lock(&G);
     if (t->pause_req) {
         for (int i = 0; i < 29; i++) t->ctx_x[i] = PLAT_UC_X(uc, i);
@@ -815,6 +818,7 @@ static void on_pause_sig(int sig, siginfo_t *si, void *uc_) {
         t->paused = 0; t->ctx_ok = 0;
     }
     pthread_mutex_unlock(&G);
+    if (had_clk) core_lock_take(t);
 }
 // PEANUTS: core lock preemption (core_lock_take): in guest code, the holder gives its core up and queues again behind the higher-priority waiter
 static void on_preempt_sig(int sig, siginfo_t *si, void *uc_) {
@@ -842,11 +846,12 @@ void thr_svc_enter(uint64_t *regs, uint64_t pc) {
 }
 void thr_svc_leave(void) {
     thr_t *t = pthread_getspecific(g_keythr); if (!t) return;
-    core_lock_take(t);   // PEANUTS: core lock
     // PEANUTS begin: stamp wake return time and advance svc_gen once thr_svc_leave finishes (#299)
     int in = 1; if (atomic_compare_exchange_strong(&t->svc_state, &in, 0)) {   // no pause requested: G is not needed (every other thread's SVC takes it)
         if (t->wake_ts_pending) { t->wake_ts_pending = 0; atomic_store(&t->hand_epoch_ns, now_ns()); }
-        atomic_fetch_add(&t->svc_gen, 1); atomic_store(&t->svc_regs, NULL); return;
+        atomic_fetch_add(&t->svc_gen, 1); atomic_store(&t->svc_regs, NULL);
+        core_lock_take(t);   // PEANUTS: core lock (taken only after any pause wait so a paused thread never holds g_core_lk)
+        return;
     }
     pthread_mutex_lock(&G);
     while (t->pause_req) { t->paused = 1; pthread_cond_broadcast(&t->pcv); pthread_cond_wait(&t->pcv, &G); }
@@ -854,6 +859,7 @@ void thr_svc_leave(void) {
     if (t->wake_ts_pending) { t->wake_ts_pending = 0; atomic_store(&t->hand_epoch_ns, now_ns()); }
     atomic_fetch_add(&t->svc_gen, 1); atomic_store(&t->svc_regs, NULL);
     pthread_mutex_unlock(&G);
+    core_lock_take(t);   // PEANUTS: core lock
     // PEANUTS end
 }
 static void pause_install(void) {
@@ -1733,15 +1739,16 @@ static int svc_thread_impl(int num, uint64_t *regs) {
     case 0x0D: { pthread_mutex_lock(&G); thr_t *t = h_get((uint32_t)regs[0], O_THREAD);   // SetThreadPriority; under DM_QOS_MAP the class follows (now on the calling thread, else at the target's next SVC)
         if (t) { t->prio = (int)regs[1]; if (g_qos_map) { if (t == cur()) qos_apply(t); else atomic_store(&t->qos_pending, 1); } }
         regs[0] = t ? 0 : R_BAD_HANDLE; pthread_mutex_unlock(&G); return 1; }
-    case 0x0E: { thr_t *t = h_get((uint32_t)regs[2], O_THREAD);
-                 regs[0] = t ? 0 : R_BAD_HANDLE; regs[1] = t ? (uint64_t)(uint32_t)t->core : 0; regs[2] = t ? t->mask : 0; return 1; }
+    case 0x0E: { pthread_mutex_lock(&G); thr_t *t = h_get((uint32_t)regs[2], O_THREAD);
+                 regs[0] = t ? 0 : R_BAD_HANDLE; regs[1] = t ? (uint64_t)(uint32_t)t->core : 0; regs[2] = t ? t->mask : 0; pthread_mutex_unlock(&G); return 1; }
     case 0x0F: {  // SetThreadCoreMask(w0, w1 ideal core, x2 mask): -2 = use the process default (ideal core 0, mask of just that core), -1 = don't care, -3 = leave the ideal core unchanged (as in the Horizon kernel); the host only keeps the bookkeeping
+        pthread_mutex_lock(&G);
         thr_t *t = h_get((uint32_t)regs[0], O_THREAD);
         if (t) { int c = (int)regs[1]; if (c >= 0) t->core = c; if (c == -2) { t->core = 0; t->mask = 1; } else if (regs[2]) t->mask = regs[2];
             // The ideal core is not in the new mask (-2/-3 keep the ideal core but pin the thread to other cores): as in Horizon, move the ideal core to the lowest core in the mask.
             // Otherwise GetCurrentProcessorNumber reports core 0 even for threads pinned to cores 1 / 2, and a job system with per-core queues (SMBW's BaseProcExecutor) takes core 0's work while nobody drains the queues of cores 1 / 2
             if (t->mask && (t->core < 0 || !(t->mask >> t->core & 1))) t->core = __builtin_ctzll(t->mask); }
-        regs[0] = t ? 0 : R_BAD_HANDLE; return 1;
+        regs[0] = t ? 0 : R_BAD_HANDLE; pthread_mutex_unlock(&G); return 1;
     }
     case 0x10: { thr_t *t = cur(); int c = t->core;   // The current core number is always 0..2 (never negative); a thread with no ideal core reports the lowest core its mask allows, not core 0 outside it
                  regs[0] = (uint64_t)(uint32_t)(c >= 0 ? c : t->mask ? __builtin_ctzll(t->mask) : 0); return 1; }
@@ -1782,7 +1789,7 @@ static int svc_thread_impl(int num, uint64_t *regs) {
         pthread_mutex_unlock(&G);
         regs[0] = (uint64_t)r; return 1;
     }
-    case 0x25: { thr_t *t = h_get((uint32_t)regs[1], O_THREAD); regs[0] = t ? 0 : R_BAD_HANDLE; regs[1] = t ? t->id : 0; return 1; }
+    case 0x25: { pthread_mutex_lock(&G); thr_t *t = h_get((uint32_t)regs[1], O_THREAD); regs[0] = t ? 0 : R_BAD_HANDLE; regs[1] = t ? t->id : 0; pthread_mutex_unlock(&G); return 1; }
 
     case 0x1A: {  // ArbitrateLock(w0 owner handle, x1 address, w2 this thread's tag)
         thr_t *t = cur(); uint64_t addr = regs[1];
@@ -1934,6 +1941,7 @@ static int svc_thread_impl(int num, uint64_t *regs) {
             g_h[i].type = O_FREE; g_h[i].obj = NULL;
             t->closed = 1;
             if (t->exited) thr_free(t);
+            else if (!t->started) { t->aborted = 1; pthread_cond_signal(&t->cv); }
         }
         pthread_mutex_unlock(&G);
         regs[0] = 0; return 1;
@@ -1981,6 +1989,17 @@ int hle_signal_event_handle(uint32_t write_end) {
     if (e) { e->signaled = 1; wake_sync_waiters(e); }
     pthread_mutex_unlock(&G);
     return e != NULL;
+}
+void hle_close_event_handle(uint32_t h) {
+    if (!h) return;
+    pthread_mutex_lock(&G);
+    unsigned i = h - 0x1000;
+    if (i > 0 && i < MAX_H && (g_h[i].type == O_EVENT_R || g_h[i].type == O_EVENT_W)) {
+        if (g_h[i].type == O_EVENT_W) se_unbind(h);
+        event_t *e = g_h[i].obj; if (--e->refs == 0) free(e);
+        g_h[i].type = O_FREE; g_h[i].obj = NULL;
+    }
+    pthread_mutex_unlock(&G);
 }
 uint64_t hle_system_event_binding(void *ev) {
     uint64_t id = 0;

@@ -106,7 +106,7 @@ class Values(unittest.TestCase):
         """Each start of a value BY_VALUE knows is how Settings starts that row's value line (after an upstream change of that text the row would only
         keep the table's icon; this says so); a row with "on" and "off" has a switch"""
         rules = by_value()
-        self.assertGreaterEqual(len(rules), 6)
+        self.assertGreaterEqual(len(rules), 3)
         built = set(built_rows())
         src = ''.join((MAIN.parent / f).read_text(encoding='utf-8') for f in ('MainActivity.java', 'ScreenMode.java'))
         src += (UI / 'LibrarySettings.java').read_text(encoding='utf-8')

@@ -22,7 +22,6 @@
 #include <time.h>
 #include "nximport.h"
 #include "nx_internal.h"
-#include "../../peanuts_nup.h"
 #include "nsp_fixture.h"
 
 // ---- the host around hle_fs.c
@@ -358,33 +357,6 @@ static void test_refused(const FxKeys *k, const FxGame *g, const char *dir, cons
     snprintf(spec, sizeof spec, "nsp:%s|%s", g->base, other.upd); CHECK(refused(spec, TID, NULL, "holds the update of title", why, sizeof why), "another game's update beside the base: \"%s\"", why);
 }
 
-// ---- 6: the companion runtime's provider
-typedef struct { int n, dirs; } ListCount;
-static void list_cb(void *u, const char *name, int is_dir) { ListCount *c = u; (void)name; c->n++; c->dirs += is_dir; }
-static void test_provider(const FxGame *g) {
-    char spec[1300], why[300] = ""; uint64_t size = 0; uint8_t buf[5000]; ListCount lc = { 0, 0 };
-    const FxFile *f = file_of(g->uf, g->nuf, "data/stage/world-1/b030.bin"); if (!f) f = &g->uf[20];
-    printf("6 the companion runtime's RomFS provider\n");
-    snprintf(spec, sizeof spec, "nsp:%s|%s", g->base, g->upd);
-    CHECK(pn_nup_is_spec(spec) && pn_nup_is_spec("x.nup:base") && !pn_nup_is_spec("/a/folder"), "a dump spec is one of the provider's");
-    CHECK(!pn_nup_open_for(spec, g->tid + 0x10000, g->ubuild, why, sizeof why) && !pn_nup_open_for(spec, g->tid, g->bbuild, why, sizeof why), "dumps of another title, or of another version, are not the companion's either (%s)", why);
-    pn_nup *n = pn_nup_open_for(spec, g->tid, g->ubuild, why, sizeof why);
-    CHECK(n != NULL, "it opens the dumps of the running game (%s)", n ? pn_nup_describe(n) : why);
-    if (!n) return;
-    // Host mount + companion provider share the same open romfs_img when spec, keys, title_id and build match
-    extern int pn_nsp_shared_count(void);
-    int before = pn_nsp_shared_count();
-    pn_nup *n2 = pn_nup_open_for(spec, g->tid, g->ubuild, why, sizeof why);
-    CHECK(n2 != NULL && pn_nsp_shared_count() == before, "a second open of the same spec shares one live image (live shared: %d)", pn_nsp_shared_count());
-    if (n2) pn_nup_close(n2);
-    int h = pn_nup_romfs_open(n, f->path, &size); size_t want = f->size > 1000 ? 1000 : (size_t)f->size, at = f->size > 1000 ? (size_t)f->size / 3 : 0;
-    CHECK(h >= 0 && size == f->size, "a file opens with its size");
-    CHECK(pn_nup_romfs_read(n, h, at, buf, want) == (int64_t)want && !memcmp(buf, f->data + at, want), "and reads the fixture's bytes");
-    pn_nup_romfs_close(n, h);
-    CHECK(pn_nup_romfs_list(n, "data", list_cb, &lc) && lc.n > 3 && lc.dirs >= 2, "a directory lists (%d entries, %d directories)", lc.n, lc.dirs);
-    pn_nup_close(n);
-}
-
 static int rm_cb(const char *p, const struct stat *st, int flag, struct FTW *f) { (void)st; (void)flag; (void)f; return remove(p); }
 // PEANUTS: a base with no RomFS section (Batman: Arkham Knight's 7 MB base: ExeFS and a logo) and an update whose patch carries the whole RomFS: the importer
 // gives the patch no base and every file comes from the update; an update whose patch maps ranges of the base cannot be read over such a base
@@ -433,7 +405,6 @@ int main(void) {
     test_overlay(&plain, dir, nup);
     test_aoc(&k, dir);
     test_refused(&k, &plain, dir, keys, wrong);
-    test_provider(&comp);
     test_stub_base(&k, &plain, dir);
 
     nftw(dir, rm_cb, 16, FTW_DEPTH | FTW_PHYS);

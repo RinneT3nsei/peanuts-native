@@ -507,7 +507,8 @@ void nxhost_ctrl_button(int what) {
 
 // ---- Motion: ASensorManager on a looper thread of its own ----
 static pthread_mutex_t g_mo_mu = PTHREAD_MUTEX_INITIALIZER;   // start / stop
-static pthread_t g_mo_th; static _Atomic int g_mo_run; static ALooper *_Atomic g_mo_looper; static int g_mo_on;
+static pthread_mutex_t g_mo_lp_mu = PTHREAD_MUTEX_INITIALIZER;   // protects g_mo_looper lifetime across ALooper_wake
+static pthread_t g_mo_th; static _Atomic int g_mo_run; static ALooper *g_mo_looper; static int g_mo_on;
 static _Atomic int g_rotation = 1;   // a phone held in landscape, its top to the left, until the launcher says
 void nxhost_motion_sens(float f) { dm_motion_sens(f); }
 void nxhost_motion_rotation(int r) { atomic_store(&g_rotation, r & 3); }
@@ -532,7 +533,9 @@ static void *motion_thread(void *arg) {
     // PEANUTS: ALLOW_NON_CALLBACKS, not 0: the sensor queue below is added to this looper without a callback, which a looper prepared with 0 refuses ("Looper: Invalid attempt
     // to set NULL callback but not allowed for this looper" in logcat). The queue then never woke the poll: the thread read the sensors when its 200 ms timeout ran out, so
     // motion reached the game in bursts five times a second, up to 200 ms late (aiming by gyroscope trailed the hand and moved in steps)
-    ALooper *lp = ALooper_prepare(ALOOPER_PREPARE_ALLOW_NON_CALLBACKS); atomic_store(&g_mo_looper, lp);
+    ALooper *lp = ALooper_prepare(ALOOPER_PREPARE_ALLOW_NON_CALLBACKS);
+    if (lp) ALooper_acquire(lp);
+    pthread_mutex_lock(&g_mo_lp_mu); g_mo_looper = lp; pthread_mutex_unlock(&g_mo_lp_mu);
     ASensorManager *m = ASensorManager_getInstanceForPackage("dev.nxnative.host");
     const ASensor *acc = m ? ASensorManager_getDefaultSensor(m, ASENSOR_TYPE_ACCELEROMETER) : NULL, *gyr = m ? ASensorManager_getDefaultSensor(m, ASENSOR_TYPE_GYROSCOPE) : NULL;
     ASensorEventQueue *q = m ? ASensorManager_createEventQueue(m, lp, 1, NULL, NULL) : NULL;
@@ -583,7 +586,8 @@ static void *motion_thread(void *arg) {
         }
     }
     if (q) { if (acc) ASensorEventQueue_disableSensor(q, acc); if (gyro) ASensorEventQueue_disableSensor(q, gyr); ASensorManager_destroyEventQueue(m, q); }
-    atomic_store(&g_mo_looper, NULL);
+    pthread_mutex_lock(&g_mo_lp_mu); ALooper *drop = g_mo_looper; g_mo_looper = NULL; pthread_mutex_unlock(&g_mo_lp_mu);
+    if (drop) ALooper_release(drop);
     return NULL;
 }
 bool nxhost_motion_start(void) {
@@ -600,7 +604,8 @@ void nxhost_motion_stop(void) {
     pthread_mutex_lock(&g_mo_mu);
     if (g_mo_on) {
         atomic_store(&g_mo_run, 0);
-        ALooper *lp = atomic_load(&g_mo_looper); if (lp) ALooper_wake(lp);
+        pthread_mutex_lock(&g_mo_lp_mu); ALooper *lp = g_mo_looper; if (lp) ALooper_acquire(lp); pthread_mutex_unlock(&g_mo_lp_mu);
+        if (lp) { ALooper_wake(lp); ALooper_release(lp); }
         pthread_join(g_mo_th, NULL); g_mo_on = 0;
         pthread_mutex_lock(&g_mu); if (g_shake_btn) { g_shake_btn = 0; touch_once(); publish_touch_pad(); } pthread_mutex_unlock(&g_mu);
     }
@@ -686,7 +691,6 @@ static void cpu_line(const char *what) {
     else LOG("[lifecycle] %s: threads' CPU since the process started %.2f s (%d threads)%s%s", what, (double)total / hz, threads, tlen ? "; busiest: " : "", tl);   // the first line: no earlier reading
     memcpy(g_cpu, cur, (size_t)n * sizeof cur[0]); g_ncpu = n; g_cpu_at = now;
 }
-__attribute__((weak)) void peanuts_lifecycle(int suspended);   // PEANUTS: dm/peanuts/peanuts.c; absent in a build without it
 void vka_pso_pause(int on);   // PEANUTS: resume can precede the first guest frame
 static void suspend_apply(const char *why) {
     int want = g_bg || g_pause;
@@ -694,11 +698,9 @@ static void suspend_apply(const char *why) {
     g_susp = want;
     if (want) {
         dm_focus_set(2); dm_focus_set(3); audio_apply(); guest_clock_freeze_for(1, 1); dm_gfx_suspend(1); dm_guest_suspend(1); crash_watch_hold(1);
-        if (peanuts_lifecycle) peanuts_lifecycle(1);   // PEANUTS: the companion runtime learns of the pause after the game is told to stop (its mailbox epoch, its tick)
         cpu_line(why);
     } else {
         cpu_line(why);
-        if (peanuts_lifecycle) peanuts_lifecycle(0);   // PEANUTS: and of the resume before the game runs again, the order Eden Duo's Pause and Run keep
         crash_watch_hold(0); dm_guest_suspend(0); dm_gfx_suspend(0); guest_clock_freeze_for(1, 0); audio_apply(); dm_focus_set(2);
         vka_pso_pause(0);   // PEANUTS: let shader preparation finish so the guest can start
         if (g_resumed) dm_focus_set(1);

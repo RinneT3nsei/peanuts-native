@@ -28,21 +28,14 @@ set(GFX ${ROOT}/dm/gfx)
 set(TP ${ROOT}/dm/third_party)
 set(GEN ${CMAKE_CURRENT_BINARY_DIR}/gen)
 
-# Mach-O assembly → ELF assembly (macho_asm_to_elf.py), so the Apple sources stay as they are
-set(ASM_IN ${HOST}/entry.S ${GFX}/nvn/nvn_entry.S ${GFX}/nvn/nvn_thunks.S)
-set(ASM_OUT)
-foreach(s ${ASM_IN})
-  get_filename_component(n ${s} NAME_WE)
-  set(o ${GEN}/asm/${n}.S)
-  add_custom_command(OUTPUT ${o}
-    COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/macho_asm_to_elf.py ${s} ${o}
-    DEPENDS ${s} ${CMAKE_CURRENT_SOURCE_DIR}/macho_asm_to_elf.py)
-  list(APPEND ASM_OUT ${o})
-endforeach()
+# Galaxy S24 Ultra (Snapdragon 8 Gen 3, Cortex-X4 + Cortex-A720 + Cortex-A520, ARMv9.2-A) target flags for C/C++
+set(S24U_FLAGS -march=armv8.6-a+lse+dotprod+i8mm+fp16+crypto+crc -mtune=cortex-x4 -mno-outline-atomics)
 
-# The host: every C file of dm/host but the Apple-only ones (the same wildcard as the Makefile, so a new hle_*.c needs no change here)
+# Native ELF arm64 assembly sources
+set(ASM_OUT ${HOST}/entry.S ${GFX}/nvn/nvn_entry.S ${GFX}/nvn/nvn_thunks.S)
+
+# The host: every C file of dm/host
 file(GLOB HOST_C CONFIGURE_DEPENDS ${HOST}/*.c)
-list(REMOVE_ITEM HOST_C ${HOST}/hle_movie_avc.c)   # VideoToolbox: dm/host/plat/movie_avc_android.c stands in
 list(APPEND HOST_C ${HOST}/plat/plat_android.c ${HOST}/plat/movie_avc_android.c ${HOST}/plat/front_android.c)
 # Local wireless (nn::ldn) over IP: pokopia-native's portable co-op module, wired by dm/host/hle_coop.c and inert unless DM_COOP is set. The module is a pinned
 # third-party source the tree vendors separately (dm/third_party/pokopia-coop by default; -DNX_COOP_VENDOR_DIR=<dir> builds against a copy elsewhere). Where it is absent
@@ -73,9 +66,8 @@ endif()
 # Audio (AAudio, in hle_audio.c), AAC and H.264 (AMediaCodec), input, motion, rumble and the JNI bindings: dm/host/android
 file(GLOB HOST_ANDROID_C CONFIGURE_DEPENDS ${HOST}/android/*.c)
 list(APPEND HOST_C ${HOST_ANDROID_C})
-list(APPEND HOST_C ${ROOT}/dm/peanuts/peanuts.c)   # PEANUTS: the companion's reader (PEANUTS.md)
-list(APPEND HOST_C ${ROOT}/dm/peanuts/peanuts_nup.c)   # PEANUTS: the companion runtime's RomFS provider over a .nup (peanuts_nup.h)
-list(APPEND HOST_C ${ROOT}/dm/peanuts/peanuts_services.c)   # PEANUTS: the host's side of the companion runtime's battery, frame totals and add-on content (rt/shim/shim_services.cpp)
+list(APPEND HOST_C ${ROOT}/dm/peanuts/peanuts.c)   # PEANUTS: per-frame tick (frametime, graph, audiosync)
+list(APPEND HOST_C ${ROOT}/dm/peanuts/peanuts_services.c)   # PEANUTS: opMode and online state/players JNI
 list(APPEND HOST_C ${ROOT}/dm/peanuts/peanuts_graph.c)   # PEANUTS: the overlay graph's bars painted by the host on every game frame (Bridge.graphRect)
 list(APPEND HOST_C ${ROOT}/dm/peanuts/peanuts_frametime.c)   # PEANUTS: the time between the game's presented frames, for the launcher's frame-time graph (Bridge.frameTimes)
 list(APPEND HOST_C ${ROOT}/dm/peanuts/peanuts_audiosync.c)   # PEANUTS: the audio renderer's output follows the game's pace (peanuts_audiosync.h)
@@ -96,7 +88,6 @@ file(GLOB PN_MBEDTLS_C CONFIGURE_DEPENDS ${ROOT}/dm/peanuts/third_party/mbedtls/
 set_source_files_properties(${PN_MBEDTLS_C} PROPERTIES COMPILE_OPTIONS "-O2;-w")   # PEANUTS: third-party code, as the others here
 set_source_files_properties(${PN_NET_C} ${PN_MBEDTLS_C} PROPERTIES INCLUDE_DIRECTORIES "${ROOT}/dm/peanuts/third_party/mbedtls/include;${ROOT}/dm/peanuts/net" COMPILE_DEFINITIONS "MBEDTLS_USER_CONFIG_FILE=\"pn_mbedtls_config.h\"")   # PEANUTS: one configuration for the library and its users
 list(APPEND HOST_C ${PN_NET_C} ${PN_MBEDTLS_C})   # PEANUTS: see above
-add_subdirectory(${ROOT}/dm/peanuts/rt ${CMAKE_CURRENT_BINARY_DIR}/peanuts_rt)   # PEANUTS: the companion runtime (C++), linked into every host below
 # Mod libraries: each folder dm/mods/<name> is libpn_mod_<name>.so of its own (its .c files; its tests/ stay out), beside the host in the APK. The host links
 # none of them: it opens one only for an observation gate that the loaded modules name and nothing serves (dm/host/hle_mod.c, dm_mod.h), from the names given
 # here (DM_MOD_LIBS). A library reaches the host only through dm_mod.h's table, so it links against libc and libm alone
@@ -109,7 +100,7 @@ foreach(d ${NX_MOD_DIRS})
     add_library(pn_mod_${m} SHARED ${MOD_C})
     target_include_directories(pn_mod_${m} PRIVATE ${HOST})   # dm_mod.h and dm_input.h only
     target_compile_definitions(pn_mod_${m} PRIVATE _GNU_SOURCE)
-    target_compile_options(pn_mod_${m} PRIVATE -O1 -g -Wall -Wno-unused-function -fvisibility=hidden)
+    target_compile_options(pn_mod_${m} PRIVATE -O2 -fno-strict-aliasing -fno-omit-frame-pointer ${S24U_FLAGS} -g -Wall -Wno-unused-function -fvisibility=hidden)
     target_link_options(pn_mod_${m} PRIVATE -Wl,--no-undefined)
     target_link_libraries(pn_mod_${m} PRIVATE m)
     list(APPEND NX_MOD_LIBS libpn_mod_${m}.so)
@@ -131,11 +122,11 @@ endif()
 file(GLOB_RECURSE VPX_C CONFIGURE_DEPENDS ${TP}/libvpx/*.c)
 add_library(vpx STATIC ${VPX_C})
 target_include_directories(vpx PRIVATE ${TP}/libvpx ${TP}/libvpx/config)
-target_compile_options(vpx PRIVATE -O2 -w)
+target_compile_options(vpx PRIVATE -O2 ${S24U_FLAGS} -w)
 
 # zstd's decompressor (one file, dm/third_party/zstd): the Vulkan replay's shader library stores its SPIR-V modules as zstd frames (vka_shlib.c)
 add_library(zstddec STATIC ${TP}/zstd/zstddeclib.c)
-target_compile_options(zstddec PRIVATE -O2 -w -fvisibility=hidden)
+target_compile_options(zstddec PRIVATE -O2 ${S24U_FLAGS} -w -fvisibility=hidden)
 
 # dav1d (AV1 movies, dm/third_party/dav1d): C sources and per-bit-depth wrappers
 file(GLOB DAV1D_C CONFIGURE_DEPENDS ${TP}/dav1d/src/*.c ${TP}/dav1d/config/tmpl/*.c)
@@ -147,7 +138,7 @@ file(GLOB DAV1D_S CONFIGURE_DEPENDS ${TP}/dav1d/src/arm/64/*.S)
 list(FILTER DAV1D_S EXCLUDE REGEX "(_tmpl|/util)\\.S$")
 add_library(dav1d STATIC ${DAV1D_C} ${DAV1D_S})
 target_include_directories(dav1d PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/dav1d_config ${TP}/dav1d ${TP}/dav1d/include ${TP}/dav1d/config)
-target_compile_options(dav1d PRIVATE -O2 -w -fvisibility=hidden)
+target_compile_options(dav1d PRIVATE -O2 $<$<COMPILE_LANGUAGE:C>:${S24U_FLAGS}> -w -fvisibility=hidden)
 target_compile_definitions(dav1d PRIVATE _GNU_SOURCE)
 
 # One host: target <tgt> with the profile of <game> compiled in. The game profile header, as dm/host/Makefile makes it (game.py header), goes into gen/<game>
@@ -163,17 +154,12 @@ function(nxhost_add tgt game)
   add_custom_target(${tgt}_seed COMMAND ${Python3_EXECUTABLE} ${ROOT}/dm/games/game.py seed ${game} ${SEED_H} BYPRODUCTS ${SEED_H} COMMENT "prewarm seed ${game}")
   add_library(${tgt} SHARED ${HOST_C} ${GFX_C} ${ASM_OUT} ${GAME_H} ${SEED_H})
   add_dependencies(${tgt} ${tgt}_seed)
-  target_link_libraries(${tgt} PRIVATE peanuts_rt)   # PEANUTS: the companion runtime
-  set_target_properties(${tgt} PROPERTIES LINKER_LANGUAGE CXX)   # PEANUTS: link with the C++ driver so libc++ comes in (the host is C)
   target_include_directories(${tgt} PRIVATE ${GEN}/${game} ${GFX}/nvn/include ${TP}/vulkan-headers/include ${TP}/libvpx ${TP}/libvpx/config ${TP}/dav1d/include ${TP}/stb_vorbis ${HOST} ${NX_COOP_VENDOR_DIR})
   # DM_NUP_ZSTD: compressed files of a NUP container are decompressed with zstddec (dm/host/nup_image.h)
   target_compile_definitions(${tgt} PRIVATE _GNU_SOURCE DM_NUP_ZSTD DM_NSP_DIRECT PN_AMIIBO NX_COOP_VENDOR=${NX_COOP_VENDOR} $<$<BOOL:${NX_LSFG}>:NX_LSFG>)   # PEANUTS: DM_NSP_DIRECT (the reader of dumps is linked: NSP_C above), PN_AMIIBO (loader.c's hook into peanuts_amiibo.c)
-  # As the Mac host (-O1 -g -Wall -Wno-unused-function). Hidden visibility: the assembly reaches C symbols with adrp, which a shared library allows only for symbols it binds itself
-  # -Wno-format: the host prints uint64_t with %ll* (unsigned long long on Darwin, unsigned long on Linux: the same 64 bits)
-  target_compile_options(${tgt} PRIVATE -O1 -g -Wall -Wno-unused-function -Wno-format -fvisibility=hidden)
-  # The replay's draw path runs per draw (thousands a frame): -O2 there (the rest stays at the Mac host's -O1, a later option wins)
-  file(GLOB VKA_C ${GFX}/vk_android/*.c)
-  set_source_files_properties(${VKA_C} PROPERTIES COMPILE_OPTIONS -O2)
+  # S24 Ultra (Snapdragon 8 Gen 3): -O2 across host, NVN, LSFG, and Vulkan replay; preserve frame pointers, strict-aliasing safety, and __builtin_return_address(0)
+  target_compile_options(${tgt} PRIVATE $<$<COMPILE_LANGUAGE:C>:-O2 -fno-strict-aliasing -fno-omit-frame-pointer ${S24U_FLAGS}> -g -Wall -Wno-unused-function -Wno-format -fvisibility=hidden)
+  set_source_files_properties(${HOST_C} ${GFX}/nvn/hle_nvn.c PROPERTIES COMPILE_OPTIONS "-fno-optimize-sibling-calls")
   target_link_options(${tgt} PRIVATE -Wl,-Bsymbolic -Wl,--no-undefined -Wl,--error-limit=0 -Wl,--version-script=${CMAKE_CURRENT_SOURCE_DIR}/libnxhost.map)
   set_target_properties(${tgt} PROPERTIES LINK_DEPENDS ${CMAKE_CURRENT_SOURCE_DIR}/libnxhost.map)
   target_link_libraries(${tgt} PRIVATE vpx dav1d zstddec aaudio mediandk android log m dl z)   # libvulkan.so is opened at run time (vka_dev.c)
@@ -196,13 +182,10 @@ function(nxhost_add_generic tgt)
     DEPENDS ${PROFILE_DIR}/gen_runtime_profile.py ${ROOT}/dm/games/game.py
     COMMENT "generic host schema stamp")
   add_library(${tgt} SHARED ${HOST_C} ${GFX_C} ${ASM_OUT} ${PROFILE_DIR}/profile_rt.c ${SCHEMA_H})
-  target_link_libraries(${tgt} PRIVATE peanuts_rt)
-  set_target_properties(${tgt} PROPERTIES LINKER_LANGUAGE CXX)
   target_include_directories(${tgt} PRIVATE ${GEN_INC} ${GEN} ${PROFILE_DIR} ${GFX}/nvn/include ${TP}/vulkan-headers/include ${TP}/libvpx ${TP}/libvpx/config ${TP}/dav1d/include ${TP}/stb_vorbis ${HOST} ${NX_COOP_VENDOR_DIR})   # (the co-op module, as the per-title hosts)
   target_compile_definitions(${tgt} PRIVATE _GNU_SOURCE DM_NUP_ZSTD DM_NSP_DIRECT PN_AMIIBO NX_COOP_VENDOR=${NX_COOP_VENDOR} $<$<BOOL:${NX_LSFG}>:NX_LSFG>)   # PEANUTS: DM_NSP_DIRECT (the reader of dumps is linked: NSP_C above), PN_AMIIBO (loader.c's hook into peanuts_amiibo.c)
-  target_compile_options(${tgt} PRIVATE -O1 -g -Wall -Wno-unused-function -Wno-format -fvisibility=hidden)
-  file(GLOB VKA_C ${GFX}/vk_android/*.c)
-  set_source_files_properties(${VKA_C} PROPERTIES COMPILE_OPTIONS -O2)
+  target_compile_options(${tgt} PRIVATE $<$<COMPILE_LANGUAGE:C>:-O2 -fno-strict-aliasing -fno-omit-frame-pointer ${S24U_FLAGS}> -g -Wall -Wno-unused-function -Wno-format -fvisibility=hidden)
+  set_source_files_properties(${HOST_C} ${GFX}/nvn/hle_nvn.c PROPERTIES COMPILE_OPTIONS "-fno-optimize-sibling-calls")
   target_link_options(${tgt} PRIVATE -Wl,-Bsymbolic -Wl,--no-undefined -Wl,--error-limit=0 -Wl,--version-script=${CMAKE_CURRENT_SOURCE_DIR}/libnxhost.map)
   set_target_properties(${tgt} PROPERTIES LINK_DEPENDS ${CMAKE_CURRENT_SOURCE_DIR}/libnxhost.map)
   target_link_libraries(${tgt} PRIVATE vpx dav1d zstddec aaudio mediandk android log m dl z)
@@ -228,14 +211,14 @@ enable_language(CXX)
 set(ADT ${TP}/libadrenotools)
 add_library(nx_linkernsbypass STATIC ${ADT}/lib/linkernsbypass/android_linker_ns.cpp ${ADT}/lib/linkernsbypass/elf_soname_patcher.cpp)
 target_include_directories(nx_linkernsbypass PUBLIC ${ADT}/lib/linkernsbypass)
-target_compile_options(nx_linkernsbypass PRIVATE -O2 -w -fPIC)
+target_compile_options(nx_linkernsbypass PRIVATE -O2 ${S24U_FLAGS} -w -fPIC)
 add_library(nxadreno SHARED ${ADT}/src/driver.cpp)
 target_include_directories(nxadreno PRIVATE ${ADT}/include ${ADT})
-target_compile_options(nxadreno PRIVATE -O2 -w)
+target_compile_options(nxadreno PRIVATE -O2 ${S24U_FLAGS} -w)
 target_link_libraries(nxadreno PRIVATE nx_linkernsbypass android log dl)
 add_library(hook_impl SHARED ${ADT}/src/hook/hook_impl.cpp ${CMAKE_CURRENT_SOURCE_DIR}/adreno_binder_compat.c)
 target_include_directories(hook_impl PRIVATE ${ADT}/include)
-target_compile_options(hook_impl PRIVATE -O2 -w)
+target_compile_options(hook_impl PRIVATE -O2 ${S24U_FLAGS} -w)
 # Each driver namespace preloads hook_impl, not main_hook. Its Binder annotation
 # must be in that namespace's global lookup group to satisfy a driver's imports.
 target_link_options(hook_impl PRIVATE -Wl,-z,global)
@@ -243,7 +226,7 @@ set_target_properties(hook_impl PROPERTIES CXX_VISIBILITY_PRESET hidden)
 target_link_libraries(hook_impl PRIVATE nx_linkernsbypass android log dl)
 add_library(main_hook SHARED ${ADT}/src/hook/main_hook.c)
 target_include_directories(main_hook PRIVATE ${ADT}/include)
-target_compile_options(main_hook PRIVATE -O2 -w)
+target_compile_options(main_hook PRIVATE -O2 ${S24U_FLAGS} -w)
 target_link_options(main_hook PRIVATE -Wl,-z,global)
 target_link_libraries(main_hook PRIVATE hook_impl)
 

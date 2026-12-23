@@ -353,7 +353,7 @@ int vka_classic_rp(void) {   // decided once, after the device is made (V.imagel
         if (on) VLOG("classic render passes (DM_VK_CLASSIC_RP)"); else if (want) VRED("classic render passes (DM_VK_CLASSIC_RP) need imagelessFramebuffer, which this device lacks: dynamic rendering"); }
     return on > 0;
 }
-typedef struct { VkFormat cf[8]; uint32_t n; VkFormat ds; uint32_t d, s, samples, clear, store_dc; } rpkey;   // clear: bit i colour i, bit 8 depth, bit 9 stencil; PEANUTS(upstream-candidate): store_dc: colour i DONT_CARE
+typedef struct { VkFormat cf[8]; uint32_t n; VkFormat ds; uint32_t d, s, samples, clear, load_dc, store_dc; } rpkey;   // clear/load_dc: bit i colour i, bit 8 depth, bit 9 stencil; store_dc: colour i DONT_CARE
 // Every shape's render pass is kept for the run (the pipelines made against it hold no reference, but each pass begun with it does until its fence): the list grows, so a
 // shape past any cap never makes a new VkRenderPass per pass (the 256-entry array this was did, and leaked one at each)
 typedef struct { rpkey k; VkRenderPass rp; } rpent;
@@ -365,14 +365,18 @@ static VkRenderPass rp_obtain(const rpkey *k) {
     VkSampleCountFlagBits sc = (VkSampleCountFlagBits)(k->samples ? k->samples : 1);
     for (uint32_t i = 0; i < k->n; i++) {
         if (k->cf[i] == VK_FORMAT_UNDEFINED) { cr[i] = (VkAttachmentReference){VK_ATTACHMENT_UNUSED, VK_IMAGE_LAYOUT_GENERAL}; continue; }
-        at[na] = (VkAttachmentDescription){0, k->cf[i], sc, k->clear >> i & 1 ? VK_ATTACHMENT_LOAD_OP_CLEAR : VK_ATTACHMENT_LOAD_OP_LOAD,
+        at[na] = (VkAttachmentDescription){0, k->cf[i], sc,
+                                           k->clear >> i & 1 ? VK_ATTACHMENT_LOAD_OP_CLEAR : k->load_dc >> i & 1 ? VK_ATTACHMENT_LOAD_OP_DONT_CARE : VK_ATTACHMENT_LOAD_OP_LOAD,
                                            k->store_dc >> i & 1 ? VK_ATTACHMENT_STORE_OP_DONT_CARE : VK_ATTACHMENT_STORE_OP_STORE,   // PEANUTS(upstream-candidate)
                                            VK_ATTACHMENT_LOAD_OP_DONT_CARE, VK_ATTACHMENT_STORE_OP_DONT_CARE, VK_IMAGE_LAYOUT_GENERAL, VK_IMAGE_LAYOUT_GENERAL};
         cr[i] = (VkAttachmentReference){na++, VK_IMAGE_LAYOUT_GENERAL};
     }
     if (k->ds) {
-        at[na] = (VkAttachmentDescription){0, k->ds, sc, k->d && (k->clear >> 8 & 1) ? VK_ATTACHMENT_LOAD_OP_CLEAR : VK_ATTACHMENT_LOAD_OP_LOAD, VK_ATTACHMENT_STORE_OP_STORE,
-                                           k->s && (k->clear >> 9 & 1) ? VK_ATTACHMENT_LOAD_OP_CLEAR : VK_ATTACHMENT_LOAD_OP_LOAD, VK_ATTACHMENT_STORE_OP_STORE, VK_IMAGE_LAYOUT_GENERAL, VK_IMAGE_LAYOUT_GENERAL};
+        at[na] = (VkAttachmentDescription){0, k->ds, sc,
+                                           k->d && (k->clear >> 8 & 1) ? VK_ATTACHMENT_LOAD_OP_CLEAR : k->d && (k->load_dc >> 8 & 1) ? VK_ATTACHMENT_LOAD_OP_DONT_CARE : VK_ATTACHMENT_LOAD_OP_LOAD,
+                                           VK_ATTACHMENT_STORE_OP_STORE,
+                                           k->s && (k->clear >> 9 & 1) ? VK_ATTACHMENT_LOAD_OP_CLEAR : k->s && (k->load_dc >> 9 & 1) ? VK_ATTACHMENT_LOAD_OP_DONT_CARE : VK_ATTACHMENT_LOAD_OP_LOAD,
+                                           VK_ATTACHMENT_STORE_OP_STORE, VK_IMAGE_LAYOUT_GENERAL, VK_IMAGE_LAYOUT_GENERAL};
         dr = (VkAttachmentReference){na++, VK_IMAGE_LAYOUT_GENERAL};
     }
     VkSubpassDescription sd = {0, VK_PIPELINE_BIND_POINT_GRAPHICS, 0, NULL, k->n, cr, NULL, k->ds ? &dr : NULL, 0, NULL};
@@ -381,7 +385,8 @@ static VkRenderPass rp_obtain(const rpkey *k) {
     if (e) { VRED_ONCE("vkCreateRenderPass %d", e); r = VK_NULL_HANDLE; }
     else {
         if (g_nrpc == g_rpcap) { int nc = g_rpcap ? 2 * g_rpcap : 64; rpent *n = realloc(g_rpc, (size_t)nc * sizeof *n); if (n) { g_rpc = n; g_rpcap = nc; } }
-        if (g_nrpc < g_rpcap) { g_rpc[g_nrpc].k = *k; g_rpc[g_nrpc++].rp = r; } else VRED_ONCE("render pass list: out of memory");
+        if (g_nrpc < g_rpcap) { g_rpc[g_nrpc].k = *k; g_rpc[g_nrpc++].rp = r; }
+        else { VRED_ONCE("render pass list: out of memory"); vk.vkDestroyRenderPass(V.dev, r, NULL); r = VK_NULL_HANDLE; }
         if ((g_nrpc & (g_nrpc - 1)) == 0 && g_nrpc >= 256) VLOG("classic render passes: %d shapes", g_nrpc);
     }
     pthread_mutex_unlock(&g_rpmu);
@@ -397,21 +402,42 @@ typedef struct { VkRenderPass rp; uint32_t w, h, layers, na; fbatt a[9]; } fbkey
 // Imageless framebuffers by shape, kept for the run (they name no image, so an image's end does not end them). An open-addressed table that doubles at half full: with
 // classic passes on, every pipeline is made against a VkRenderPass, so a pass that fell back to dynamic rendering for want of a framebuffer would draw with pipelines
 // it is not compatible with
-typedef struct { fbkey k; VkFramebuffer fb; uint64_t h; int used; } fbent;
-static fbent *g_fbc; static uint32_t g_fbcap, g_fbn;
+enum { FB_MAX = 4096 };
+typedef struct { fbkey k; VkFramebuffer fb; uint64_t h, last; int used; } fbent;
+static fbent *g_fbc; static uint32_t g_fbcap, g_fbn; static uint64_t g_fbseq;
+static void fb_destroy(void *a) { vk.vkDestroyFramebuffer(V.dev, (VkFramebuffer)a, NULL); }
 static uint64_t fb_hash(const fbkey *k) { uint64_t h = 1469598103934665603ull; const uint8_t *p = (const uint8_t *)k; for (size_t i = 0; i < sizeof *k; i++) { h ^= p[i]; h *= 1099511628211ull; } return h; }
 static int fb_grow(void) {
     uint32_t nc = g_fbcap ? 2 * g_fbcap : 1024; fbent *n = calloc(nc, sizeof *n);
     if (!n) return 0;
-    for (uint32_t i = 0; i < g_fbcap; i++) if (g_fbc[i].used) { uint32_t j = (uint32_t)g_fbc[i].h & (nc - 1); while (n[j].used) j = (j + 1) & (nc - 1); n[j] = g_fbc[i]; }
+    for (uint32_t i = 0; i < g_fbcap; i++) if (g_fbc[i].used == 1) { uint32_t j = (uint32_t)g_fbc[i].h & (nc - 1); while (n[j].used) j = (j + 1) & (nc - 1); n[j] = g_fbc[i]; }
     free(g_fbc); g_fbc = n; g_fbcap = nc;
     if (nc > 1024) VLOG("classic render passes: framebuffer table %u entries", nc);
     return 1;
 }
+static void fb_evict(void) {   // evict the oldest half of imageless framebuffers when DRS resolution churn hits FB_MAX
+    uint64_t cut = g_fbseq > FB_MAX / 2 ? g_fbseq - FB_MAX / 2 : 0;
+    uint32_t dropped = 0;
+    for (uint32_t i = 0; i < g_fbcap; i++) if (g_fbc[i].used == 1 && g_fbc[i].last <= cut) {
+        vka_after(vka_recorded_fence(), fb_destroy, (void *)g_fbc[i].fb);
+        g_fbc[i].fb = VK_NULL_HANDLE; g_fbc[i].used = 2; g_fbn--; dropped++;
+    }
+    if (!dropped) {
+        uint32_t vic = UINT32_MAX; uint64_t oldest = UINT64_MAX;
+        for (uint32_t i = 0; i < g_fbcap; i++) if (g_fbc[i].used == 1 && g_fbc[i].last < oldest) { oldest = g_fbc[i].last; vic = i; }
+        if (vic != UINT32_MAX) { vka_after(vka_recorded_fence(), fb_destroy, (void *)g_fbc[vic].fb); g_fbc[vic].fb = VK_NULL_HANDLE; g_fbc[vic].used = 2; g_fbn--; }
+    }
+}
 static VkFramebuffer fb_obtain(const fbkey *k) {   // (the recording thread only)
-    if (2 * (g_fbn + 1) > g_fbcap && !fb_grow()) { VRED_ONCE("framebuffer table: out of memory"); return VK_NULL_HANDLE; }
-    uint64_t h = fb_hash(k); uint32_t i = (uint32_t)h & (g_fbcap - 1);
-    for (; g_fbc[i].used; i = (i + 1) & (g_fbcap - 1)) if (g_fbc[i].h == h && !memcmp(&g_fbc[i].k, k, sizeof *k)) return g_fbc[i].fb;
+    if (g_fbn >= FB_MAX) fb_evict();
+    if ((!g_fbcap || 2 * (g_fbn + 1) > g_fbcap) && g_fbcap < FB_MAX * 2 && !fb_grow()) { VRED_ONCE("framebuffer table: out of memory"); return VK_NULL_HANDLE; }
+    uint64_t h = fb_hash(k); uint32_t i = (uint32_t)h & (g_fbcap - 1), tomb = UINT32_MAX;
+    for (uint32_t step = 0; step < g_fbcap && g_fbc[i].used; step++, i = (i + 1) & (g_fbcap - 1)) {
+        if (g_fbc[i].used == 1 && g_fbc[i].h == h && !memcmp(&g_fbc[i].k, k, sizeof *k)) { g_fbc[i].last = ++g_fbseq; return g_fbc[i].fb; }
+        if (g_fbc[i].used == 2 && tomb == UINT32_MAX) tomb = i;
+    }
+    if (g_fbc[i].used == 1) i = tomb;
+    if (i == UINT32_MAX) { fb_evict(); return fb_obtain(k); }
     VkFramebufferAttachmentImageInfo ai[9];
     for (uint32_t a = 0; a < k->na; a++) ai[a] = (VkFramebufferAttachmentImageInfo){VK_STRUCTURE_TYPE_FRAMEBUFFER_ATTACHMENT_IMAGE_INFO, NULL, k->a[a].fl, k->a[a].u, k->a[a].w, k->a[a].h, k->a[a].nl, k->a[a].nvf, k->a[a].vf};
     VkFramebufferAttachmentsCreateInfo fa = {VK_STRUCTURE_TYPE_FRAMEBUFFER_ATTACHMENTS_CREATE_INFO, NULL, k->na, ai};
@@ -419,7 +445,7 @@ static VkFramebuffer fb_obtain(const fbkey *k) {   // (the recording thread only
                                   .width = k->w, .height = k->h, .layers = k->layers};
     VkFramebuffer fb = VK_NULL_HANDLE; VkResult e = vk.vkCreateFramebuffer(V.dev, &ci, NULL, &fb);
     if (e) { VRED_ONCE("vkCreateFramebuffer %d", e); return VK_NULL_HANDLE; }
-    g_fbc[i].k = *k; g_fbc[i].h = h; g_fbc[i].fb = fb; g_fbc[i].used = 1; g_fbn++;
+    g_fbc[i].k = *k; g_fbc[i].h = h; g_fbc[i].fb = fb; g_fbc[i].last = ++g_fbseq; g_fbc[i].used = 1; g_fbn++;
     return fb;
 }
 static fbatt fb_att(const vka_img *im, uint32_t lv, uint32_t nl, VkFormat view) {
@@ -469,7 +495,17 @@ void vka_rp_note_ts(void) { if (R.on && R.df) g_zs.nts++; if (g_zlog_pass && zlo
 // Game barriers (OP_BARRIER) that came with a pass open: taken inside it (DM_VK_BAR_KEEP), ended it at once, ended it later at a draw that needed it (bar_hazard)
 static uint64_t g_bar_in, g_bar_kept, g_bar_late;
 int vka_rp_on(void) { return R.on; }
+// Pending attachment discards from nvnCommandBufferDiscardColor / DiscardDepthStencil: skip GMEM tile loads on Adreno 750
+static struct { uint16_t mask; p_set_rt rt; int has_rt; } g_disc;
+void vka_rp_discard_clear(void) { g_disc.mask = 0; g_disc.has_rt = 0; }
+void vka_rp_discard(const p_set_rt *rt, int has_rt, int index) {
+    if (!has_rt || !rt) return;
+    if (!g_disc.mask || !rt_same(rt, has_rt, &g_disc.rt, g_disc.has_rt)) { g_disc.rt = *rt; g_disc.has_rt = 1; g_disc.mask = 0; }
+    if (index >= 0 && index < 8) g_disc.mask |= (uint16_t)(1u << index);
+    else if (index < 0) g_disc.mask |= (uint16_t)(1u << 8);
+}
 void vka_rp_end(void) {
+    vka_rp_discard_clear();
     vka_rcg_close();   // PEANUTS: DM_VK_RC_GPU: a conditional rendering begun in the pass ends in it, before the pending clears (which no render condition covers)
     if (PC.n) pc_flush();
     if (!R.on) return;
@@ -810,6 +846,17 @@ static int rp_begin(const p_set_rt *rt, int has_rt, const p_scissor *sc, int has
         else vka_clear_outside(c);
     }
     if (sp) sp = &sa;
+    // Apply pending nvnCommandBufferDiscardColor / DiscardDepthStencil hints to skip GMEM tile loads on Adreno 750
+    if (g_disc.mask && rt_same(rt, has_rt, &g_disc.rt, g_disc.has_rt)) {
+        for (int i = 0; i < n; i++)
+            if ((g_disc.mask >> i & 1) && ca[i].imageView && ca[i].loadOp == VK_ATTACHMENT_LOAD_OP_LOAD && !(late_c >> i & 1))
+                ca[i].loadOp = VK_ATTACHMENT_LOAD_OP_DONT_CARE;
+        if (g_disc.mask >> 8 & 1) {
+            if (dp && da.loadOp == VK_ATTACHMENT_LOAD_OP_LOAD) da.loadOp = VK_ATTACHMENT_LOAD_OP_DONT_CARE;
+            if (sp && sa.loadOp == VK_ATTACHMENT_LOAD_OP_LOAD) sa.loadOp = VK_ATTACHMENT_LOAD_OP_DONT_CARE;
+        }
+    }
+    g_disc.mask = 0;
     // PEANUTS(upstream-candidate) begin: loaded color attachment written only by shader imageStore uses DONT_CARE store
     { uint8_t img_mask = rw_img ? draw_img_alias_colors(sh, d, R.catt, n) : 0;
       if (img_mask) rmask = draw_rast_colors(sh, d);
@@ -846,12 +893,14 @@ static int rp_begin(const p_set_rt *rt, int has_rt, const p_scissor *sc, int has
         for (int i = 0; i < n; i++) {
             if (!ca[i].imageView) { k.cf[i] = VK_FORMAT_UNDEFINED; continue; }
             k.cf[i] = R.cf[i]; if (ca[i].loadOp == VK_ATTACHMENT_LOAD_OP_CLEAR) k.clear |= 1u << i;
+            if (ca[i].loadOp == VK_ATTACHMENT_LOAD_OP_DONT_CARE) k.load_dc |= 1u << i;
             if (ca[i].storeOp == VK_ATTACHMENT_STORE_OP_DONT_CARE) k.store_dc |= 1u << i;   // PEANUTS(upstream-candidate)
             fk.a[na] = fb_att(s_im[i], s_lv[i], s_nl[i], R.cf[i]); views[na] = ca[i].imageView; cv[na++] = ca[i].clearValue;
         }
         if (dp || sp) {
             k.ds = R.df ? R.df : R.sf; k.d = dp != NULL; k.s = sp != NULL;
             if (dp && dp->loadOp == VK_ATTACHMENT_LOAD_OP_CLEAR) k.clear |= 1u << 8; if (sp && sp->loadOp == VK_ATTACHMENT_LOAD_OP_CLEAR) k.clear |= 1u << 9;
+            if (dp && dp->loadOp == VK_ATTACHMENT_LOAD_OP_DONT_CARE) k.load_dc |= 1u << 8; if (sp && sp->loadOp == VK_ATTACHMENT_LOAD_OP_DONT_CARE) k.load_dc |= 1u << 9;
             fk.a[na] = fb_att(s_im[8], s_lv[8], s_nl[8], k.ds); views[na] = da.imageView;
             cv[na].depthStencil.depth = da.clearValue.depthStencil.depth; cv[na++].depthStencil.stencil = sa.clearValue.depthStencil.stencil;
         }
@@ -872,7 +921,7 @@ static int rp_begin(const p_set_rt *rt, int has_rt, const p_scissor *sc, int has
     }
     if (!R.classic) vk.vkCmdBeginRendering(g_cb, &ri);
     R.on = 1; vka_n_rp++; if (g_dyn_filter == 2) vka_dyn_invalidate();   // DM_VK_DYN_FILTER=2: the dynamic state set again at each pass (bisect)
-    else if (VKA_ENV("DM_VK_DS_PASS", 1)) ds_forget();   // PEANUTS(upstream-candidate): the depth / stencil state set again in each pass (ds_forget)
+    else if (VKA_ENV("DM_VK_DS_PASS", V.qcom_old)) ds_forget();   // S24U: needed only on Qualcomm < 512.800; Turnip preserves dynamic state across passes
     g_zdir = 0;
     if (dp) { g_zs.npb++; if (dp->loadOp == VK_ATTACHMENT_LOAD_OP_CLEAR) g_zs.nlc++; for (int k = 0; k < nlate; k++) if (late[k]->asp & VK_IMAGE_ASPECT_DEPTH_BIT) g_zs.ncl++; }
     // PEANUTS: a depth or stencil clear at the pass's begin is a write of the pass (vka_dfeed_split)
@@ -1839,7 +1888,7 @@ static VkBufferView tbuf_view(const vka_shader *sh, int tid, const vka_res *r, i
             if (!vk.vkCreateBufferView(V.dev, &ci, NULL, &v)) {
                 if (!g_tbuf_gcopy) vka_barrier(g_cb);
                 VkBufferCopy c = {o, sp.off, n}; vk.vkCmdCopyBuffer(g_cb, b, sp.buf, 1, &c); g_tbuf_gcopy = 1;
-                vka_after(vka_fence_last() + 1, tbv_destroy, (void *)(uintptr_t)v); return v; }
+                vka_after(vka_recorded_fence(), tbv_destroy, (void *)(uintptr_t)v); return v; }
         }
         path = VKTB_CPU;   // no scratch memory or no view: the CPU's copy, as before
     }
@@ -1851,7 +1900,7 @@ static VkBufferView tbuf_view(const vka_shader *sh, int tid, const vka_res *r, i
         // binding was hundreds of MB of fresh scratch a frame (69,000 minor page faults), the replay's recording 72 ms a frame and the game at 13-14 fps after a spell; with
         // DM_VK_TBUF_COPY=0 7.8 ms and 30 fps. The bytes are the CPU's at the first binding of the submission instead of at each binding: the GPU, which runs the
         // submission after it is recorded, would have seen one state of them for all its draws on the console too
-        uint64_t fence = vka_fence_last() + 1;
+        uint64_t fence = vka_recorded_fence();
         // PEANUTS begin: linear probing over g_tbc[TBC_CAP], stamped by g_tbc_sub so resets are O(1) and stale entries after a GPU write are updated in place
         uint32_t ch = (uint32_t)(((addr ^ (n << 20) ^ ((uint64_t)f << 44)) * 0x9e3779b97f4a7c15ull) >> 54) & TBC_MASK;
         tbc_ent *slot = NULL; int replace = 0;
@@ -1891,7 +1940,7 @@ static VkBufferView tbuf_view(const vka_shader *sh, int tid, const vka_res *r, i
     // view: every texel buffer bound after that read as empty until the next generation (Hogwarts Legacy's forward lighting and GPU scene data, a burst of wrong surfaces).
     // A binding this function gives no view now takes vka_tbuf_view's (bind_sets), which views the texture in place in its own format where it can: not the class the
     // module declares, and nothing for an offset the device cannot view, so the table is still kept from filling
-    if (gen != g_tbv_gen || g_tbv_n >= TBV_MAX) { g_tbv_restarts += gen == g_tbv_gen; for (unsigned i = 0; i < TBV_CAP; i++) if (g_tbv[i].v) vka_after(vka_fence_last() + 1, tbv_destroy, (void *)(uintptr_t)g_tbv[i].v);   // PEANUTS: TBV_CAP/TBV_MAX
+    if (gen != g_tbv_gen || g_tbv_n >= TBV_MAX) { g_tbv_restarts += gen == g_tbv_gen; for (unsigned i = 0; i < TBV_CAP; i++) if (g_tbv[i].v) vka_after(vka_recorded_fence(), tbv_destroy, (void *)(uintptr_t)g_tbv[i].v);   // PEANUTS: TBV_CAP/TBV_MAX
         memset(g_tbv, 0, sizeof g_tbv); g_tbv_gen = gen; g_tbv_n = 0; }
     uint32_t h = (uint32_t)((((uintptr_t)b ^ (o * 0x9e3779b97f4a7c15ull) ^ (bytes << 7) ^ ((uint64_t)f << 40)) * 0x9e3779b97f4a7c15ull) >> 53) & TBV_MASK;   // PEANUTS: TBV_MASK
     for (uint32_t n = 0; n < TBV_CAP; n++, h = (h + 1) & TBV_MASK) {
@@ -3958,7 +4007,11 @@ static VkPipeline nf_pipe(int which, int sq, int kernel) {   // made at first us
 }
 static int nf_mid(uint32_t w, uint32_t h) {   // the intermediate image for RCAS (RGBA16F, storage and sampled, kept in GENERAL); the old one goes once the GPU is past it
     if (g_nf.mid && g_nf.mw == w && g_nf.mh == h) return 1;
-    if (g_nf.mid) { VkImage *a = malloc(3 * sizeof *a); if (a) { a[0] = g_nf.mid; a[1] = (VkImage)(uintptr_t)g_nf.mv; a[2] = (VkImage)(uintptr_t)g_nf.mem; vka_after(vka_fence_last(), nf_mid_free, a); } }
+    if (g_nf.mid) {
+        VkImage *a = malloc(3 * sizeof *a);
+        if (a) { a[0] = g_nf.mid; a[1] = (VkImage)(uintptr_t)g_nf.mv; a[2] = (VkImage)(uintptr_t)g_nf.mem; vka_after(vka_recorded_fence(), nf_mid_free, a); }
+        else { vka_queue_idle(); if (g_nf.mv) vk.vkDestroyImageView(V.dev, g_nf.mv, NULL); vk.vkDestroyImage(V.dev, g_nf.mid, NULL); if (g_nf.mem) vk.vkFreeMemory(V.dev, g_nf.mem, NULL); }
+    }
     g_nf.mid = VK_NULL_HANDLE; g_nf.mv = VK_NULL_HANDLE; g_nf.mem = VK_NULL_HANDLE; g_nf.mw = g_nf.mh = 0;
     VkImageCreateInfo ci = {VK_STRUCTURE_TYPE_IMAGE_CREATE_INFO, .imageType = VK_IMAGE_TYPE_2D, .format = VK_FORMAT_R16G16B16A16_SFLOAT, .extent = {w, h, 1}, .mipLevels = 1, .arrayLayers = 1,
         .samples = VK_SAMPLE_COUNT_1_BIT, .tiling = VK_IMAGE_TILING_OPTIMAL, .usage = VK_IMAGE_USAGE_STORAGE_BIT | VK_IMAGE_USAGE_SAMPLED_BIT};
@@ -3971,7 +4024,14 @@ static int nf_mid(uint32_t w, uint32_t h) {   // the intermediate image for RCAS
     VkImageViewCreateInfo vi = {VK_STRUCTURE_TYPE_IMAGE_VIEW_CREATE_INFO, .image = g_nf.mid, .viewType = VK_IMAGE_VIEW_TYPE_2D, .format = VK_FORMAT_R16G16B16A16_SFLOAT,
                                 .subresourceRange = {VK_IMAGE_ASPECT_COLOR_BIT, 0, 1, 0, 1}};
     if (!r) r = vk.vkCreateImageView(V.dev, &vi, NULL, &g_nf.mv);
-    if (r) { VRED_ONCE("NDSR FSR: intermediate image %ux%u: %d; sharpening off", w, h, r); return 0; }
+    if (r) {
+        VRED_ONCE("NDSR FSR: intermediate image %ux%u: %d; sharpening off", w, h, r);
+        if (g_nf.mv) vk.vkDestroyImageView(V.dev, g_nf.mv, NULL);
+        if (g_nf.mid) vk.vkDestroyImage(V.dev, g_nf.mid, NULL);
+        if (g_nf.mem) vk.vkFreeMemory(V.dev, g_nf.mem, NULL);
+        g_nf.mid = VK_NULL_HANDLE; g_nf.mv = VK_NULL_HANDLE; g_nf.mem = VK_NULL_HANDLE;
+        return 0;
+    }
     vka_img_barrier(g_cb, g_nf.mid, VK_IMAGE_ASPECT_COLOR_BIT, VK_IMAGE_LAYOUT_UNDEFINED, VK_IMAGE_LAYOUT_GENERAL);
     g_nf.mw = w; g_nf.mh = h; return 1;
 }

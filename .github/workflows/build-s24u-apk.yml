@@ -1,0 +1,139 @@
+name: Build S24 Ultra APK
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: build-s24u-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  build-s24u:
+    name: Build & verify Peanuts Native (S24 Ultra)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    env:
+      NDK_VERSION: '28.2.13676358'
+      STAGE_WORK: '/home/runner/.cache/s24u-stage'
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+          cache: gradle
+
+      - name: Set up Python 3.14
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.14'
+          cache: pip
+          cache-dependency-path: .github/requirements/lint.txt
+
+      - name: Set up .NET 10 SDK (for NativeAOT dmsh_xlate)
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+
+      - name: Install system build tools and Python packages
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends zsh ninja-build cmake curl zlib1g-dev unzip
+          python -m pip install -r .github/requirements/lint.txt fonttools
+
+      - name: Install Android SDK components (API 36, NDK 28.2, CMake 3.22.1)
+        run: |
+          SDK="${ANDROID_HOME:-$ANDROID_SDK_ROOT}"
+          echo "ANDROID_HOME=$SDK" >> "$GITHUB_ENV"
+          echo "ANDROID_NDK_HOME=$SDK/ndk/$NDK_VERSION" >> "$GITHUB_ENV"
+          yes | "$SDK/cmdline-tools/latest/bin/sdkmanager" --licenses >/dev/null || true
+          "$SDK/cmdline-tools/latest/bin/sdkmanager" \
+            "platforms;android-36" \
+            "build-tools;35.0.0" \
+            "ndk;$NDK_VERSION" \
+            "cmake;3.22.1"
+
+      - name: Cache native on-device packer stage
+        id: stage-cache
+        uses: actions/cache@v4
+        with:
+          path: /home/runner/.cache/s24u-stage/stage
+          key: s24u-stage-${{ runner.os }}-${{ env.NDK_VERSION }}-${{ hashFiles('android/ondevice/**', 'dm/peanuts/pack_worker/**', 'dm/gfx/tools/dmsh_xlate_android/**', 'dm/third_party/zstd-zbic/**', 'dm/gfx/tools/vk_android_spv_native/**', 'dm/tools/rwspin_native/**', 'dm/third_party/ooz/**', 'peanuts/scripts/ondevice-stage.sh') }}
+
+      - name: Build native on-device packer stage
+        if: steps.stage-cache.outputs.cache-hit != 'true'
+        run: |
+          mkdir -p "$STAGE_WORK"
+          zsh peanuts/scripts/ondevice-stage.sh "$STAGE_WORK"
+
+      - name: Build S24 Ultra APK (arm64-v8a, minSdk 34, Release CMake, debug-signed)
+        run: |
+          cd android/app
+          chmod +x gradlew
+          ./gradlew assembleRelease \
+            -PnxApp=peanuts \
+            -PnxGenericHost=true \
+            -PnxMinSdk=34 \
+            -PnxPackEngine=native \
+            -PnxPackStage="$STAGE_WORK/stage" \
+            --no-daemon
+
+      - name: Verify APK native libraries (arm64-v8a, no libc++_shared in libnxhost.so)
+        run: |
+          APK=$(ls android/app/build/outputs/apk/release/*.apk | head -n 1)
+          echo "Built APK: $APK"
+          ls -lh "$APK"
+          TMPDIR=$(mktemp -d)
+          unzip -q "$APK" "lib/arm64-v8a/*" -d "$TMPDIR"
+          ls -lh "$TMPDIR/lib/arm64-v8a/"
+          READELF="$ANDROID_NDK_HOME/toolchains/llvm/prebuilt/linux-x86_64/bin/llvm-readelf"
+          "$READELF" -d "$TMPDIR/lib/arm64-v8a/libnxhost.so" | tee "$TMPDIR/needed.txt"
+          if grep -q "libc++_shared.so" "$TMPDIR/needed.txt"; then
+            echo "ERROR: libnxhost.so unexpectedly links libc++_shared.so"
+            exit 1
+          fi
+          rm -rf "$TMPDIR"
+
+      - name: Run Vulkan auto-defaults & driver tests
+        run: |
+          python dm/tools/tests/test_auto_defaults.py
+          cc -O2 -Wall -Werror dm/host/tests/t_android_auto.c -o "$RUNNER_TEMP/t_android_auto"
+          "$RUNNER_TEMP/t_android_auto"
+          python peanuts/tests/test_driver_page.py
+          python peanuts/tests/test_settings_sections.py
+          python peanuts/tests/test_push_desc_qcom_old.py
+
+      - name: Run importer & RomFS C test suite (ctest)
+        run: |
+          cmake -S dm/peanuts/import -B "$RUNNER_TEMP/nximport" -DCMAKE_BUILD_TYPE=Release
+          cmake --build "$RUNNER_TEMP/nximport" -j 4
+          ctest --test-dir "$RUNNER_TEMP/nximport" --output-on-failure
+
+      - name: Validate game profiles and runtime profile layout
+        run: |
+          sh peanuts/scripts/check-profiles.sh
+          sh peanuts/scripts/check-runtime-profile.sh
+
+      - name: Upload S24 Ultra APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: peanuts-native-s24u-apk
+          path: android/app/build/outputs/apk/release/*.apk
+          if-no-files-found: error
+          retention-days: 30

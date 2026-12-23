@@ -29,9 +29,8 @@ void *adrenotools_open_libvulkan(int dlopenFlags, int featureFlags, const char *
         return nullptr;
     }
 
-    // Always use memfd on Q+ since it's guaranteed to work
-    if (android_get_device_api_level() >= 29)
-        tmpLibDir = nullptr;
+    // Always use memfd (Galaxy S24 Ultra runs Android 14+ / API 34+)
+    tmpLibDir = nullptr;
 
     // Verify that params for specific features are only passed if they are enabled
     if (!(featureFlags & ADRENOTOOLS_DRIVER_FILE_REDIRECT) && fileRedirectDir)

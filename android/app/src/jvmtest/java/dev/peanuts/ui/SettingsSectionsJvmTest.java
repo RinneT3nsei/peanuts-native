@@ -50,9 +50,7 @@ public final class SettingsSectionsJvmTest {
         eq("graphics/Driver", SettingsSections.place("GPU driver", "System"));
         eq("graphics/Picture", SettingsSections.place("Upscaler", "Performance and picture"));
         eq("graphics/Speed", SettingsSections.place("Overlay", "Display"));
-        eq("screens/Second screen", SettingsSections.place("Swap screens", "Library"));
-        eq("screens/Second screen", SettingsSections.place("Match main screen brightness", "Library"));   // #1666
-        eq("sun", SettingsSections.place("Match main screen brightness", "Library").icon);
+        eq("screens/TV", SettingsSections.place("TV and monitors", "Library"));
         eq("screens/Display", SettingsSections.place("Keep the screen on while preparing", "System"));
         // PEANUTS: the Xbox button label swap row is removed (owner 2026-11-26)
         eq("users/Users", SettingsSections.place("Users", "System"));
@@ -107,20 +105,12 @@ public final class SettingsSectionsJvmTest {
         eq("null", SettingsSections.find(null));
 
         // icons that show what a row is set to: its value line's first word(s), or its switch
-        SettingsSections.Place screens = SettingsSections.place("Bottom screen", null);
-        eq("companion", SettingsSections.icon(screens, "Bottom screen", "On: a second screen shows the game you are on", null));
-        eq("screens-android", SettingsSections.icon(screens, "Bottom screen", "Off: a second screen shows Android's own launcher", null));
-        eq("swap-on", SettingsSections.icon(screens, "Swap screens", "On: games start on the other screen", null));
-        eq("swap-off", SettingsSections.icon(screens, "Swap screens", "Off: games start on this screen", null));
-        eq("swap-off", SettingsSections.icon(SettingsSections.place("Swap screens", null), "Swap screens", "Onward", null));   // a word, not a prefix: the table's icon
-        eq("screens-cover", SettingsSections.icon(screens, "Games without a companion", "The game's cover stays on the second screen", null));
-        eq("screens-android", SettingsSections.icon(screens, "Games without a companion", "Needs Bottom screen on.", null));
-        eq("screen-rotate", SettingsSections.icon(screens, "Screen rotation", "Automatic: the game follows the phone's rotation", null));
-        eq("screen-landscape", SettingsSections.icon(screens, "Screen rotation", "Landscape: the game window stays horizontal", null));
-        eq("screen-landscape", SettingsSections.icon(screens, "Screen rotation", "Landscape (fixed): the game window keeps one landscape side", null));
-        eq("screen-landscape-reverse", SettingsSections.icon(screens, "Screen rotation", "Reverse landscape (fixed): the game window keeps the other", null));
-        eq("awake", SettingsSections.icon(screens, "Keep the screen on while preparing", "While Home shows a game being prepared", true));
-        eq("sleep", SettingsSections.icon(screens, "Keep the screen on while preparing", "While Home shows a game being prepared", false));
+        eq("screen-rotate", SettingsSections.icon(SettingsSections.place("Screen rotation", null), "Screen rotation", "Automatic: the game follows the phone's rotation", null));
+        eq("screen-landscape", SettingsSections.icon(SettingsSections.place("Screen rotation", null), "Screen rotation", "Landscape: the game window stays horizontal", null));
+        eq("screen-landscape", SettingsSections.icon(SettingsSections.place("Screen rotation", null), "Screen rotation", "Landscape (fixed): the game window keeps one landscape side", null));
+        eq("screen-landscape-reverse", SettingsSections.icon(SettingsSections.place("Screen rotation", null), "Screen rotation", "Reverse landscape (fixed): the game window keeps the other", null));
+        eq("awake", SettingsSections.icon(SettingsSections.place("Keep the screen on while preparing", null), "Keep the screen on while preparing", "While Home shows a game being prepared", true));
+        eq("sleep", SettingsSections.icon(SettingsSections.place("Keep the screen on while preparing", null), "Keep the screen on while preparing", "While Home shows a game being prepared", false));
         SettingsSections.Place mode = SettingsSections.place("Console mode", null);
         eq("docked", SettingsSections.icon(mode, "Console mode", "Docked", null));
         eq("console", SettingsSections.icon(mode, "Console mode", "Handheld", null));
@@ -129,18 +119,10 @@ public final class SettingsSectionsJvmTest {
         eq("docked", SettingsSections.icon(mode, "Console mode", "Each game's own (most: Docked)", null));   // PEANUTS: no word of its own: the table's
         eq("upscale", SettingsSections.icon(SettingsSections.place("Upscaler", null), "Upscaler", "FSR", null));   // PEANUTS: a row that does not follow its value
         eq("null", String.valueOf(SettingsSections.icon(SettingsSections.place("Not in the table", null), "Not in the table", "On", null)));
-        yes(SettingsSections.followsValue("Swap screens") && !SettingsSections.followsValue("Upscaler"), "followsValue");
+        yes(SettingsSections.followsValue("Screen rotation") && !SettingsSections.followsValue("Upscaler"), "followsValue");
         yes(!SettingsSections.summary(SettingsSections.section("screens"), DeviceScreens.Kind.PHONE).contains("Both"), "one screen: Screens' tile says nothing of two");
-        // PEANUTS: Screens' groups: the second screen's rows, then where the companion goes, the TV, the display
-        eq("[Second screen, Companion, TV, Display, More]", SettingsSections.groupOrder(SettingsSections.section("screens")));
-        eq("screens/Companion", SettingsSections.place("Companion beside the game", null));
-        eq("screens/Companion", SettingsSections.place("Companion on a TV", null));
-        eq("screens/Companion", SettingsSections.place("Dual-screen companions", null));
+        eq("[TV, Display, More]", SettingsSections.groupOrder(SettingsSections.section("screens")));
         eq("screens/TV", SettingsSections.place("TV and monitors", null));
-        eq("beside", SettingsSections.icon(SettingsSections.place("Companion beside the game", null), "Companion beside the game", "On", true));
-        eq("screen-landscape", SettingsSections.icon(SettingsSections.place("Companion beside the game", null), "Companion beside the game", "Off", false));
-        eq("tv-companion", SettingsSections.icon(SettingsSections.place("Companion on a TV", null), "Companion on a TV", "On", true));
-        eq("tv", SettingsSections.icon(SettingsSections.place("Companion on a TV", null), "Companion on a TV", "Off", false));
 
         // a phone's cards (SettingsPage's overview): the values a section is set to, short ones only; else its few words
         java.util.Map<String, String> now = new java.util.HashMap<>();

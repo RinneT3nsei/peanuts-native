@@ -179,7 +179,7 @@ HLE_FORCE("_ZN2nn5codec47GetHardwareOpusMultiStreamDecoderProcessingTimeEPKNS0_3
 // (main+0xad2828), so that holds the host state. Without these the SDK opened hwopus itself and aborted with 0xe15 (sdk+0x323180, under GetHardwareOpusDecoderManagerWorkBufferSize)
 #define OPUS_MAX_PACKET 0x1800                 // header + packet: a 20 ms frame of at most 6 streams' bytes is far below it
 #define OPUS_MAX_PCM (960 * 2 * 2 * 3)         // a frame of up to 60 ms, stereo, 16-bit
-typedef struct opus_req { struct opus_req *next; size_t n; int samples; uint8_t data[]; } opus_req;   // a waiting packet, then (decoded) its PCM
+typedef struct opus_req { struct opus_req *next; size_t n, cap; int samples; uint8_t data[]; } opus_req;   // a waiting packet, then (decoded) its PCM
 typedef struct opus_mgr opus_mgr;
 typedef struct opus_dec { const void *gd; struct opus_dec *next_all; opus_mgr *m; void *soft; void *work; int ch; opus_req *wait, *wait_tail, *done, *done_tail; int nwait, ndone; } opus_dec;
 struct opus_mgr { pthread_mutex_t lock; void *event; int io_total, io_used, ndec, cap; opus_dec **dec; };
@@ -216,8 +216,11 @@ HLE_FORCE("_ZN2nn5codec36InitializeHardwareOpusDecoderManagerEPNS0_30HardwareOpu
 }
 HLE_FORCE("_ZN2nn5codec34FinalizeHardwareOpusDecoderManagerEPNS0_30HardwareOpusDecoderManagerTypeE", "hwopus service; host manager state", void, h_codec_HwOpusMgrFini, void *gm) {
     opus_mgr *m = *(opus_mgr **)gm; if (!m) return;
+    *(opus_mgr **)gm = NULL;
+    pthread_mutex_lock(&m->lock);
     for (int i = 0; i < m->ndec; i++) if (m->dec[i]) m->dec[i]->m = NULL;
-    *(opus_mgr **)gm = NULL; pthread_mutex_destroy(&m->lock); free(m->dec); free(m);
+    pthread_mutex_unlock(&m->lock);
+    pthread_mutex_destroy(&m->lock); free(m->dec); free(m);
 }
 HLE_FORCE("_ZN2nn5codec46GetHardwareOpusDecoderManagerFreeIoBufferCountEPKNS0_30HardwareOpusDecoderManagerTypeE", "hwopus service; host manager state", int, h_codec_HwOpusMgrFreeIo, const void *gm) {
     opus_mgr *m = opus_mgr_of(gm); pthread_mutex_lock(&m->lock); int n = m->io_total - m->io_used; pthread_mutex_unlock(&m->lock); return n;
@@ -274,8 +277,11 @@ HLE_FORCE_BIG("_ZN2nn5codec36EnqueueOpusDataToHardwareOpusDecoderEPNS0_23Hardwar
     if (consumed) *consumed = 0;
     if (!m) return 0x3a6f;   // the manager was finalized
     if (in_size < 8 || in_size > OPUS_MAX_PACKET) { LOG("[RED] codec: Opus packet of %zu bytes enqueued", in_size); return 0x3a6f; }
-    opus_req *r = malloc(sizeof *r + (in_size > OPUS_MAX_PCM ? in_size : OPUS_MAX_PCM)); if (!r) die("Opus request malloc");
-    r->next = NULL; r->n = in_size; r->samples = 0; memcpy(r->data, in, in_size);
+    size_t pcm_cap = (size_t)960 * (size_t)(d->ch > 0 ? d->ch : 2) * 2 * 3;
+    if (pcm_cap < OPUS_MAX_PCM) pcm_cap = OPUS_MAX_PCM;
+    size_t req_cap = in_size > pcm_cap ? in_size : pcm_cap;
+    opus_req *r = malloc(sizeof *r + req_cap); if (!r) die("Opus request malloc");
+    r->next = NULL; r->n = in_size; r->cap = req_cap; r->samples = 0; memcpy(r->data, in, in_size);
     pthread_mutex_lock(&m->lock);
     if (m->io_used >= m->io_total) { pthread_mutex_unlock(&m->lock); free(r); return 0x3a6f; }   // no free I/O buffer: the game checks the count first (main+0xad2ec4)
     m->io_used++; d->nwait++;
@@ -296,12 +302,16 @@ HLE_FORCE_BIG("_ZN2nn5codec34ExecuteHardwareOpusDecoderDecodingEPNS0_30HardwareO
         while (d->wait) {
             opus_req *r = d->wait; d->wait = r->next; if (!d->wait) d->wait_tail = NULL; d->nwait--;
             uint8_t pkt[OPUS_MAX_PACKET]; size_t n = r->n, used = 0; int samples = 0; memcpy(pkt, r->data, n);
-            int res = dec(d->soft, &used, &samples, (int16_t *)r->data, OPUS_MAX_PCM, pkt, n);
+            int res = dec(d->soft, &used, &samples, (int16_t *)r->data, r->cap, pkt, n);
             if (res || samples <= 0) {   // a frame the decoder refuses still completes, as silence of a 20 ms frame, so the game's stream stays in step
                 static int nred; if (nred++ < 4) LOG("[RED] codec: software Opus decode of a %zu-byte packet failed (%#x), silence instead", n, res);
-                samples = 960; memset(r->data, 0, (size_t)samples * d->ch * 2);
+                size_t ch = (size_t)(d->ch > 0 ? d->ch : 2);
+                samples = 960;
+                size_t silence_bytes = (size_t)samples * ch * 2;
+                if (silence_bytes > r->cap) { samples = (int)(r->cap / (ch * 2)); silence_bytes = (size_t)samples * ch * 2; }
+                memset(r->data, 0, silence_bytes);
             }
-            r->samples = samples; r->n = (size_t)samples * d->ch * 2; r->next = NULL;
+            r->samples = samples; r->n = (size_t)samples * (size_t)(d->ch > 0 ? d->ch : 2) * 2; r->next = NULL;
             if (d->done_tail) d->done_tail->next = r; else d->done = r;
             d->done_tail = r; d->ndone++; any = 1;
         }
