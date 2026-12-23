@@ -69,9 +69,9 @@ jobs:
             "ndk;$NDK_VERSION" \
             "cmake;3.22.1"
 
-      - name: Cache native on-device packer stage
+      - name: Restore native on-device packer stage cache
         id: stage-cache
-        uses: actions/cache@v4
+        uses: actions/cache/restore@v4
         with:
           path: /home/runner/.cache/s24u-stage/stage
           key: s24u-stage-${{ runner.os }}-${{ env.NDK_VERSION }}-${{ hashFiles('android/ondevice/**', 'dm/peanuts/pack_worker/**', 'dm/gfx/tools/dmsh_xlate_android/**', 'dm/third_party/zstd-zbic/**', 'dm/gfx/tools/vk_android_spv_native/**', 'dm/tools/rwspin_native/**', 'dm/third_party/ooz/**', 'peanuts/scripts/ondevice-stage.sh') }}
@@ -81,6 +81,13 @@ jobs:
         run: |
           mkdir -p "$STAGE_WORK"
           zsh peanuts/scripts/ondevice-stage.sh "$STAGE_WORK"
+
+      - name: Save native on-device packer stage cache
+        if: steps.stage-cache.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: /home/runner/.cache/s24u-stage/stage
+          key: ${{ steps.stage-cache.outputs.cache-primary-key }}
 
       - name: Build S24 Ultra APK (arm64-v8a, minSdk 34, Release CMake, debug-signed)
         run: |
