@@ -35,10 +35,8 @@ public final class SettingsHelpJvmTest {
         eq("SGSR 1", SettingsHelp.of("Upscaler").deflt);
         eq("60 fps", SettingsHelp.of("Frame rate cap").deflt);
         eq("System", SettingsHelp.of("GPU driver").deflt);
-        eq("On", SettingsHelp.of("Bottom screen").deflt);
-        eq("Off", SettingsHelp.of("Swap screens").deflt);
-        eq("Off", SettingsHelp.of("Match main screen brightness").deflt);   // #1666: the second screen keeps its own brightness unless asked
-        eq("Stats", SettingsHelp.of("Games without a companion").deflt);   // PeanutsPrefs.bottomScreenInGames: on, with the stats page, by default
+        eq("System", SettingsHelp.of("TV and monitors").deflt);
+        eq("Landscape", SettingsHelp.of("Screen rotation").deflt);
         eq("null", SettingsHelp.of("Rescan").deflt);
         eq("null", SettingsHelp.of("Share log").deflt);
         eq("null", SettingsHelp.of("A row nobody wrote"));

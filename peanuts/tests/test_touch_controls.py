@@ -131,17 +131,6 @@ class Wiring(unittest.TestCase):
         self.assertLess(down, t.index('if (rule.down(now) && wouldShow()) {'))
         self.assertLess(t.index('apply();   // the host takes the controls again before this touch goes on to it below', down), t.index('send(act, id, e.getX(i), e.getY(i), e.getEventTime(), e.getTouchMajor(i));', down))
 
-    def test_companion_pad_never_writes_over_the_touch_controls(self):
-        # the companion's virtual pad has its own HID source; dm_input_set is the on-screen controls' whole state, and the companion writing it let go of a button
-        # held on them (0.2.1: MK8D, A held, the game let go after a few seconds while the controls drew it held). dm/host/tests/t_hid.c t_touch_hold_companion checks the merge
-        import re
-        rt = (ROOT / 'dm/peanuts/peanuts.c').read_text(encoding='utf-8')
-        code = re.sub(r'//[^\n]*', '', rt)
-        self.assertNotIn('dm_input_set(', code)
-        self.assertEqual(code.count('dm_companion_pad_set(g_vpad_btn'), 2)
-        hid = (ROOT / 'dm/host/hle_hid.c').read_text(encoding='utf-8')
-        self.assertIn('b = atomic_load(&g_btn) | atomic_exchange(&g_latch, 0) | atomic_load(&g_cp_btn) | atomic_exchange(&g_cp_latch, 0);', hid)
-
     def test_editor_backdrop(self):
         t = VIEW.read_text(encoding='utf-8')
         game = (VIEW.parent / 'GameActivity.java').read_text(encoding='utf-8')
