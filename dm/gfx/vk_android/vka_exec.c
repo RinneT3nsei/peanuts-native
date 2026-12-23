@@ -590,6 +590,7 @@ static void sh_save(unsigned slot) {   // the slot's last use is done: its segme
     atomic_store(&g_sh_use[slot][j], use); g_slot_nq[slot] = 0;
 }
 static int g_sub_cont;
+static _Atomic uint64_t g_cur_fence;   // (below)
 void vka_rp_sub_cont(int on) { g_sub_cont = on != 0; }
 void vka_rp_sub_begin(uint64_t reserved) {   // PEANUTS: known before texture prepare, not only when replaying the first handle
     atomic_store_explicit(&g_cur_fence, reserved, memory_order_relaxed);
@@ -695,7 +696,6 @@ static void parts_peek(unsigned k) {
         g_part_seen++;
     }
 }
-static _Atomic uint64_t g_cur_fence;   // (below)
 static void chunk(void) {
     unsigned k = (g_slot_i - 1) % NSLOT;
     parts_peek(k);
