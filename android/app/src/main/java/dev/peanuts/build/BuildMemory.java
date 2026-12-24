@@ -31,10 +31,10 @@ public final class BuildMemory {
 
     /** The counts for a phone with totalMb / availMb (0 or less: not known: the CPU's counts stay) and kills earlier kills of the job's process; cpuWorkers is CpuCores' count */
     public static Plan plan(long totalMb, long availMb, int kills, int cpuWorkers) {
-        int w = Math.max(1, cpuWorkers), x = 4;
+        int w = Math.max(1, cpuWorkers), x = 6;
         if (totalMb > 0) {
-            if (totalMb >= 14000) { }
-            else if (totalMb >= 10000) x = 3;
+            if (totalMb >= 14000) { x = 6; }
+            else if (totalMb >= 10000) { w = Math.min(Math.max(w, 4), 6); x = (availMb >= 4000 || availMb <= 0) ? 6 : 5; }
             else if (totalMb >= 6500) { w = Math.min(w, 2); x = 2; }
             else { w = 1; x = 1; }
         }

@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- GalaxyNX Ultra: circular Titanium OLED mark for header badge and Theme preview (pn_icon_titanium) -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android" xmlns:aapt="http://schemas.android.com/aapt" android:width="108dp" android:height="108dp" android:viewportWidth="108" android:viewportHeight="108">
+    <path android:pathData="M2,54 a52,52 0 1,0 104,0 a52,52 0 1,0 -104,0 Z">
+        <aapt:attr name="android:fillColor">
+            <gradient android:type="radial" android:centerX="38" android:centerY="28" android:gradientRadius="78">
+                <item android:offset="0" android:color="#FF252246" />
+                <item android:offset="0.55" android:color="#FF0E101A" />
+                <item android:offset="1" android:color="#FF050508" />
+            </gradient>
+        </aapt:attr>
+    </path>
+    <path android:pathData="M2,54 a52,52 0 1,0 104,0 a52,52 0 1,0 -104,0 Z" android:strokeWidth="2.2" android:fillColor="#00000000">
+        <aapt:attr name="android:strokeColor">
+            <gradient android:type="linear" android:startX="8" android:startY="8" android:endX="100" android:endY="100">
+                <item android:offset="0" android:color="#FFB3A4FF" />
+                <item android:offset="0.55" android:color="#FF7C69FF" />
+                <item android:offset="1" android:color="#FF34D399" />
+            </gradient>
+        </aapt:attr>
+    </path>
+    <path android:pathData="M54,19 L84,36.5 L84,71.5 L54,89 L24,71.5 L24,36.5 Z" android:fillColor="#12A494FF" android:strokeColor="#55A494FF" android:strokeWidth="1.4" />
+    <path android:pathData="M34,67 L34,41 L40,41 L51,57.5 L51,41 L56.5,41 L56.5,67 L50.5,67 L39.5,50.5 L39.5,67 Z">
+        <aapt:attr name="android:fillColor">
+            <gradient android:type="linear" android:startX="34" android:startY="41" android:endX="56" android:endY="67">
+                <item android:offset="0" android:color="#FFF4F6FC" />
+                <item android:offset="1" android:color="#FFC2B7FF" />
+            </gradient>
+        </aapt:attr>
+    </path>
+    <path android:pathData="M60,41 L66.5,41 L71.5,49.5 L76.5,41 L82.5,41 L75,53.5 L83,67 L76.5,67 L71.5,58 L66.5,67 L60,67 L68,53.5 Z">
+        <aapt:attr name="android:fillColor">
+            <gradient android:type="linear" android:startX="60" android:startY="41" android:endX="83" android:endY="67">
+                <item android:offset="0" android:color="#FFA494FF" />
+                <item android:offset="1" android:color="#FF34D399" />
+            </gradient>
+        </aapt:attr>
+    </path>
+</vector>

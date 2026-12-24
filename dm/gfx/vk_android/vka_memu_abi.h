@@ -49,8 +49,8 @@
 #define VKA_MEMU_CTL_ASKED 1      // the most the counter would have reached (the room asked for)
 
 // Set 0 bindings of the converted modules and of the generated vertex shaders: past every stage range the library uses (compute takes range 0, task 1, mesh 0)
-#define VKA_MEMU_ARENA_BINDING 382
-#define VKA_MEMU_REC_BINDING 383
+#define VKA_MEMU_ARENA_BINDING 766
+#define VKA_MEMU_REC_BINDING 767
 // The converted modules' push constant: the draw's record index in the records buffer (bytes 0-3)
 #define VKA_MEMU_PUSH_BYTES 16
 

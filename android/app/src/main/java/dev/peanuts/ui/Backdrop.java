@@ -105,6 +105,7 @@ public final class Backdrop {
         c.scale(d, d);
         c.translate(-ox, -oy);
         switch (k) {
+            case Themes.TITANIUM: titanium(c, ctx, ox, oy, fw, fh, vw, vh); break;
             case Themes.AURORA: aurora(c, fw, fh, t); break;
             case Themes.CONTOURS: contours(c, fw, fh); break;
             case Themes.HORIZON: horizon(c, fw, fh, hz, t); break;
@@ -142,7 +143,7 @@ public final class Backdrop {
     public static boolean moves(View v) {
         Context c = v.getContext();
         String k = Themes.current(c);
-        if (Themes.GAMEART.equals(k)) return GameArt.fading();
+        if (Themes.GAMEART.equals(k) || Themes.TITANIUM.equals(k)) return GameArt.fading();
         if (!(Themes.CLASSIC.equals(k) || Themes.AURORA.equals(k) || Themes.HORIZON.equals(k) || Themes.MONO.equals(k) || Themes.FROST.equals(k) || Themes.IRIDESCENT.equals(k) || Themes.GLASS.equals(k) || Themes.WINTER.equals(k))) return false;
         return !reduced(c);
     }
@@ -167,6 +168,34 @@ public final class Backdrop {
 
     private static final Paint FILL = new Paint(Paint.ANTI_ALIAS_FLAG), LINE = new Paint(Paint.ANTI_ALIAS_FLAG), BITMAP = new Paint(Paint.FILTER_BITMAP_FLAG);
     static { LINE.setStyle(Paint.Style.STROKE); LINE.setStrokeCap(Paint.Cap.ROUND); }
+
+    // ---- Titanium OLED Glass: deep AMOLED black, live blurred cover backdrop + subtle Titanium Violet radial aura ----
+
+    private static void titanium(Canvas c, Context ctx, float ox, float oy, float fw, float fh, float vw, float vh) {
+        FILL.setShader(null);
+        FILL.setColor(0xFF050508);
+        c.drawRect(ox, oy, ox + vw, oy + vh, FILL);
+        boolean hasArt = GameArt.paintLayer(c, ctx, ox, oy, vw, vh);
+        float maxSide = Math.max(fw, fh);
+        FILL.setShader(made("titanium-aura-top", fw, fh, 0, () -> new RadialGradient(
+                fw * 0.18f, fh * 0.12f, maxSide * 0.65f,
+                new int[] {0x448E7CFF, 0x1A4F46E5, 0x00050508},
+                new float[] {0f, 0.45f, 1f}, Shader.TileMode.CLAMP)));
+        c.drawRect(ox, oy, ox + vw, oy + vh, FILL);
+        FILL.setShader(made("titanium-aura-bot", fw, fh, 0, () -> new RadialGradient(
+                fw * 0.85f, fh * 0.88f, maxSide * 0.58f,
+                new int[] {0x2E34D399, 0x1438BDF8, 0x00050508},
+                new float[] {0f, 0.45f, 1f}, Shader.TileMode.CLAMP)));
+        c.drawRect(ox, oy, ox + vw, oy + vh, FILL);
+        if (hasArt) {
+            FILL.setShader(made("titanium-vignette", fw, fh, 0, () -> new LinearGradient(
+                    0, 0, 0, fh,
+                    new int[] {0x88050508, 0x55050508, 0xCC050508},
+                    new float[] {0f, 0.45f, 1f}, Shader.TileMode.CLAMP)));
+            c.drawRect(ox, oy, ox + vw, oy + vh, FILL);
+        }
+        FILL.setShader(null);
+    }
 
     // ---- Aurora: bands of light that move across the field, and still stars ----
 

@@ -1310,7 +1310,7 @@ static int floor_auto(int top, uint64_t f) {
     static unsigned gpu_tight;
     if (host_bin && cur == 0 && has_gpu && p90 > per + over && gp90 > per - gpu_hi) gpu_tight++;
     else gpu_tight = 0;
-    int gpu_busy_enough = !has_gpu || gp90 >= per * 0.40;
+    int gpu_busy_enough = !has_gpu || gp90 >= per * 0.75;
     int host_raise = p90 > per + over && (
         ((!has_pres || pres_avg > per + over) && gpu_busy_enough) ||
         gpu_tight >= 60

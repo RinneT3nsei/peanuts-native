@@ -1103,7 +1103,12 @@ int vka_tex_gw_tbuf_pending(uint64_t addr, uint64_t n) {
     int r = 0;
     // (none kept: nothing to look for. Most games never store through a texel buffer, and this is asked for every read-only texel buffer of every draw. The stores
     // are recorded by the thread that asks, so a count read as 0 here is 0)
-    if (!atomic_load_explicit(&g_gw_tb, memory_order_relaxed)) return 0;
+    int tb = atomic_load_explicit(&g_gw_tb, memory_order_relaxed);
+    if (!tb) return 0;
+    // S24U fast path: vka_tex_prepare() drops every done entry (w->fence <= g_gw_done) and decrements g_gw_tb accordingly,
+    // so every entry still counted in g_gw_tb is live (fence == 0 || fence > g_gw_done) and overlaps [0, UINT64_MAX).
+    // Avoids locking g_tmu + scanning gwix twice on every single draw in make_images() and stage_writes().
+    if (addr == 0 && n == UINT64_MAX) return 1;
     if (!gwf_may_hit(&g_gwtbf, addr, n)) return 0;   // PEANUTS: lock-free chunk filter
     pthread_mutex_lock(&g_tmu);
     // The newest completed fence as this submission's prepare read it (g_gw_done), not as it is now: the fence watcher raises it at any moment, and an answer that
@@ -5099,10 +5104,22 @@ int vka_tex_id_buffer(int id, uint64_t *addr, uint32_t *elems, int *format) {
     return r;
 }
 int vka_tex_id_storage_pending(int id) {
+    // S24U fast path (recording thread only): once an image has STORAGE_BIT, !m.z, and !rsc, it needs no upgrade while registration/image/map epochs hold.
+    static struct { int id; uint32_t ver, gen; vksm_stamp stamp; } s_ok[1024];
+    int memo = id > 0 && id < (1 << 20) && g_tver && VKA_ENV("DM_VK_TEX_MEMO", 1);
+    uint32_t ver = 0, gen = 0;
+    if (memo) {
+        ver = atomic_load_explicit(&g_tver[id], memory_order_acquire);
+        gen = atomic_load_explicit(&g_tgen, memory_order_acquire);
+        typeof(s_ok[0]) *c = &s_ok[((unsigned)id * 2654435761u) >> 22];
+        if (c->id == id && c->ver == ver && c->gen == gen && vksm_stamp_valid(g_tmap_gen, c->stamp)) return 0;
+    }
     pthread_mutex_lock(&g_tmu);
     const treg_ent *te = treg_lookup(id);
     smap_ent *e = id > 0 && te->t.serial ? map_get(te->t.serial) : NULL;
     int r = e && e->im && ((!(e->im->usage & VK_IMAGE_USAGE_STORAGE_BIT) && storage_able(e->im, VK_FORMAT_UNDEFINED) && !(e->im->holds - (int)e->im->rb_holds)) || e->im->m.z || e->im->rsc);   // (a zero-shared image gets memory of its own: outside the pass too)   // PEANUTS: rsc (a scaled image is made 1x for the binding: outside the pass too); - rb_holds: a texture readback's hold does not put the upgrade off (img_storage_upgrade), so the pass is ended for it as for an image nobody holds
+    if (memo && !r && e && e->im && (e->im->usage & VK_IMAGE_USAGE_STORAGE_BIT) && !e->im->m.z && !e->im->rsc)
+        s_ok[((unsigned)id * 2654435761u) >> 22] = (typeof(s_ok[0])){id, ver, gen, vksm_stamp_of(g_tmap_gen, te->t.serial)};
     pthread_mutex_unlock(&g_tmu);
     return r;
 }

@@ -44,7 +44,7 @@ final class GameArt {
         if (titleId == null || titleId.isEmpty()) return;
         focused = titleId.toUpperCase(java.util.Locale.ROOT);
         Context c = Themes.app;
-        if (c != null && Themes.GAMEART.equals(Themes.current(c))) want(c, focused);
+        if (c != null && (Themes.GAMEART.equals(Themes.current(c)) || Themes.TITANIUM.equals(Themes.current(c)))) want(c, focused);
     }
 
     /** Game options › Pictures: a game's cover or banner changed; its picture is made again if it shows */
@@ -58,6 +58,30 @@ final class GameArt {
 
     /** Backdrop.moves: whether a fade runs */
     static boolean fading() { return was != null && SystemClock.uptimeMillis() - fadeAt < FADE_MS; }
+
+    /** Paints only the blurred game cover layer (if available) without clearing the canvas; returns true when art was painted */
+    static boolean paintLayer(Canvas c, Context ctx, float ox, float oy, float vw, float vh) {
+        Art a = now;
+        if (a == null && loading == null) want(ctx.getApplicationContext(), focused);
+        RectF field = new RectF(ox, oy, ox + vw, oy + vh);
+        long t = SystemClock.uptimeMillis() - fadeAt;
+        Art w = was;
+        boolean drew = false;
+        if (w != null && t < FADE_MS && w.picture != null) {
+            BITMAP.setAlpha(210);
+            Shade.cover(c, w.picture, field, BITMAP);
+            drew = true;
+        }
+        if (a != null && a.picture != null) {
+            int alpha = w == null || t >= FADE_MS ? 210 : (int) (210 * t / FADE_MS);
+            BITMAP.setAlpha(alpha);
+            Shade.cover(c, a.picture, field, BITMAP);
+            drew = true;
+        }
+        BITMAP.setAlpha(255);
+        if (t >= FADE_MS) was = null;
+        return drew;
+    }
 
     /** The view's part of the field (dp): the ground, then the whole picture over it (the one fading out under it while a fade runs), so both screens show the same */
     static void paint(Canvas c, Context ctx, float ox, float oy, float vw, float vh) {

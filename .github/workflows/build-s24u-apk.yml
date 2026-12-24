@@ -20,7 +20,7 @@ defaults:
 
 jobs:
   build-s24u:
-    name: Build & verify Peanuts Native (S24 Ultra)
+    name: Build & verify GalaxyNX Ultra (S24 Ultra)
     runs-on: ubuntu-24.04
     timeout-minutes: 90
     env:
@@ -89,12 +89,14 @@ jobs:
           path: /home/runner/.cache/s24u-stage/stage
           key: ${{ steps.stage-cache.outputs.cache-primary-key }}
 
-      - name: Build S24 Ultra APK (arm64-v8a, minSdk 34, Release CMake, debug-signed)
+      - name: Build GalaxyNX Ultra S24 Ultra APK (arm64-v8a, minSdk 34, Release CMake, debug-signed)
         run: |
           cd android/app
           chmod +x gradlew
           ./gradlew assembleRelease \
             -PnxApp=peanuts \
+            -PnxAppId=galaxynx \
+            -PnxLabel="GalaxyNX Ultra" \
             -PnxGenericHost=true \
             -PnxMinSdk=34 \
             -PnxPackEngine=native \
@@ -117,14 +119,19 @@ jobs:
           fi
           rm -rf "$TMPDIR"
 
-      - name: Run Vulkan auto-defaults & driver tests
+      - name: Run Vulkan ABI, auto-defaults, floor_auto, prewarm & theme tests
         run: |
+          python dm/tools/tests/test_vk_android_abi.py
           python dm/tools/tests/test_auto_defaults.py
+          python dm/tools/tests/test_vk_floor_auto.py
           cc -O2 -Wall -Werror dm/host/tests/t_android_auto.c -o "$RUNNER_TEMP/t_android_auto"
           "$RUNNER_TEMP/t_android_auto"
+          cc -O2 -Wall -Werror -DGAMES_DIR='"dm/games"' dm/host/tests/t_android_pwlist.c -o "$RUNNER_TEMP/t_android_pwlist"
+          "$RUNNER_TEMP/t_android_pwlist"
           python peanuts/tests/test_driver_page.py
           python peanuts/tests/test_settings_sections.py
           python peanuts/tests/test_push_desc_qcom_old.py
+          python peanuts/tests/test_themes.py
 
       - name: Run importer & RomFS C test suite (ctest)
         run: |
@@ -137,10 +144,10 @@ jobs:
           sh peanuts/scripts/check-profiles.sh
           sh peanuts/scripts/check-runtime-profile.sh
 
-      - name: Upload S24 Ultra APK artifact
+      - name: Upload GalaxyNX Ultra S24 Ultra APK artifact
         uses: actions/upload-artifact@v4
         with:
-          name: peanuts-native-s24u-apk
+          name: galaxynx-ultra-s24u-apk
           path: android/app/build/outputs/apk/release/*.apk
           if-no-files-found: error
           retention-days: 30

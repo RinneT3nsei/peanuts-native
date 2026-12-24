@@ -13,7 +13,7 @@
 // (vk_android_delta.py abi_digest), so an older library of the same ABI plays while its delta update runs (android/SHADERS.md#delta-updates)
 // DMSH_VK_ABI_REV: raise it with any change of what the replay expects of a library or its modules that neither header shows (a convention in vk_android_spv.py or
 // vka_*.c), so such a change moves DMSH_VK_ABI and an older library is no longer played
-#define DMSH_VK_ABI_REV 1
+#define DMSH_VK_ABI_REV 2
 #define DMSH_VK_LIB_FILE "dmsh_vk.lib"
 #define DMSH_VK_LIB_MAGIC 0x4B56534D     // "MSVK"
 #define DMSH_VK_LIB_VERSION 1
@@ -37,7 +37,7 @@
 #define DMSH_VK_SET_POOL 1
 #define DMSH_VK_SETS 2
 // Set 0: stage s's resources have bindings s * DMSH_VK_STAGE_BINDINGS + n, n in the translator's order. Stages are numbered as NVN does: compute pipelines use stage 0's range
-#define DMSH_VK_STAGE_BINDINGS 64
+#define DMSH_VK_STAGE_BINDINGS 128
 #define DMSH_VK_STAGE_VS 0
 #define DMSH_VK_STAGE_TCS 1              // NVN tess control (hull)
 #define DMSH_VK_STAGE_TES 2              // NVN tess evaluation (domain)

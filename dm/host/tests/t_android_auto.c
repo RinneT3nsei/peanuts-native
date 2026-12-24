@@ -60,18 +60,17 @@ int main(void) {
     CHECK((v = val(r, n, "DM_VK_PREWARM")) && !strcmp(v, "0"), "old Qualcomm: no prewarm");
     CHECK((v = val(r, n, "DM_VK_VIN_DYN")) && !strcmp(v, "0"), "old Qualcomm: vertex input dynamic state off");
     CHECK((v = val(r, n, "DM_VK_DYN_FILTER")) && !strcmp(v, "0"), "old Qualcomm: dynamic state filter off");   // PEANUTS(upstream-candidate)
-    CHECK((v = val(r, n, "DM_VK_DS_PASS")) && !strcmp(v, "1"), "old Qualcomm: dynamic state re-emitted per pass");   // S24U
     CHECK((v = val(r, n, "DM_VK_DEPTH_ONLY_BLEND")) && !strcmp(v, "1"), "old Qualcomm: draws that write no colour blend their targets");   // PEANUTS
     CHECK((v = val(r, n, "DM_VK_DESC_LOCK")) && !strcmp(v, "1"), "old Qualcomm: descriptor writes one thread at a time, whatever the profile");   // PEANUTS: DM_VK_DESC_LOCK
     n = vka_auto_rules(&(vka_auto_in){.driver_id = VKA_DRV_QCOM, .qcom_old = 1, .memu = 1}, r, 16);
     CHECK(!val(r, n, "DM_VK_VIN_DYN"), "old Qualcomm without the extension: nothing to turn off");
     // PEANUTS begin: push descriptors off for layouts only with the profile's push_desc_qcom_old off (#888); a profile without it keeps them on, as before the switch
     CHECK(!val(r, n, "DM_VK_PUSH_DESC"), "old Qualcomm, profile without push_desc_qcom_old: push descriptors stay on");
-    CHECK(n == 11 && (v = val(r, n, "DM_VK_DEPTH_ONLY_BLEND")) && !strcmp(v, "1") && val(r, n, "DM_VK_DESC_LOCK") && val(r, n, "DM_VK_DS_PASS") && val(r, n, "DM_VK_FSR3_WAVE"), "old Qualcomm, empty profile: 11 rules, got %d", n);
+    CHECK(n == 10 && (v = val(r, n, "DM_VK_DEPTH_ONLY_BLEND")) && !strcmp(v, "1") && val(r, n, "DM_VK_DESC_LOCK") && val(r, n, "DM_VK_FSR3_WAVE"), "old Qualcomm, empty profile: 10 rules, got %d", n);
     int n0 = n;
     n = vka_auto_rules(&(vka_auto_in){.driver_id = VKA_DRV_QCOM, .qcom_old = 1, .memu = 1, .prof_push_desc_off = 1}, r, 16);
     CHECK((v = val(r, n, "DM_VK_PUSH_DESC")) && !strcmp(v, "0") && n == n0 + 1, "old Qualcomm, push_desc_qcom_old off: push descriptors off for layouts (%d rules, %d without)", n, n0);
-    CHECK(n == 12 && val(r, n, "DM_VK_DEPTH_ONLY_BLEND") && val(r, n, "DM_VK_DESC_LOCK"), "old Qualcomm, push_desc_qcom_old off: 12 rules, got %d", n);
+    CHECK(n == 11 && val(r, n, "DM_VK_DEPTH_ONLY_BLEND") && val(r, n, "DM_VK_DESC_LOCK"), "old Qualcomm, push_desc_qcom_old off: 11 rules, got %d", n);
     vka_auto_line(b0, sizeof b0, &r[n - 1], VKA_DRV_QCOM, "");
     CHECK(!strcmp(b0, "[auto] DM_VK_PUSH_DESC=0 because driver_id=8 (?), driver version before 512.800, the profile's push_desc_qcom_old off"), "push_desc line: %s", b0);
     // PEANUTS end

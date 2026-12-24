@@ -286,16 +286,16 @@ public final class PeanutsPrefs {
     public static boolean hapticsOff(Context c) { return of(c).getBoolean("haptics_off", false); }
     public static void hapticsOff(Context c, boolean off) { of(c).edit().putBoolean("haptics_off", off).apply(); }
     /** Settings > Library > Motion: false (default) = the launcher's animations follow the system's animator scale, true = fades and the progress fill only */
-    /** Settings › App › Look › Theme (dev.peanuts.ui.Themes): the theme's key, "classic" when none was chosen */
-    public static String theme(Context c) { return of(c).getString("theme", "classic"); }
+    /** Settings › App › Look › Theme (dev.peanuts.ui.Themes): the theme's key, "titanium" (Titanium OLED Glass) by default */
+    public static String theme(Context c) { return of(c).getString("theme", "titanium"); }
     public static void theme(Context c, String key) { of(c).edit().putString("theme", key).commit(); }
     /** Game options › Pictures (dev.peanuts.ui.GamePictures): the game a picture is being picked for, so a pick survives Android making the app anew */
     public static String pictureFor(Context c) { return of(c).getString("picture_for", null); }
     public static void pictureFor(Context c, String titleId) { of(c).edit().putString("picture_for", titleId).apply(); }
 
     public static boolean motionReduced(Context c) { return of(c).getBoolean("motion_reduced", false); }
-    /** Settings › App › Look › Theme › Glass (dev.peanuts.ui.ThemeParts): the panels of every theme with a background as clear glass. Off by default */
-    public static boolean glassPanels(Context c) { return of(c).getBoolean("glass_panels", false); }
+    /** Settings › App › Look › Theme › Glass (dev.peanuts.ui.ThemeParts): the panels of every theme with a background as clear glass. On by default for Titanium OLED Glass */
+    public static boolean glassPanels(Context c) { return of(c).getBoolean("glass_panels", true); }
     /** Whether the player set Glass themselves (choosing Lens turns it on until then) */
     public static boolean glassPanelsSet(Context c) { return of(c).contains("glass_panels"); }
     public static void glassPanels(Context c, boolean on) { of(c).edit().putBoolean("glass_panels", on).commit(); }

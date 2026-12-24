@@ -73,10 +73,10 @@ int main(int argc, char **argv) {
         feed_frames(91, 180, 17.5, 13.8, 16.5, &fl);
         assert(fl == 0);
     } else if (!strcmp(sc, "genuine_fps_miss_boosts")) {
-        // 3. At 0%, genuine frame-rate miss (pres=19.0 > 17.2) boosts immediately to 100%.
+        // 3. At 0%, genuine GPU-involved frame-rate miss (pres=19.0 > 17.2, gpu=13.5 >= 0.75 * per) boosts immediately to 100%.
         feed_frames(1, 90, 10.0, 10.0, 16.5, &fl);
         assert(fl == 0);
-        feed_frames(91, 130, 19.0, 10.0, 19.0, &fl);
+        feed_frames(91, 130, 19.0, 13.5, 19.0, &fl);
         assert(fl == 100);
     } else if (!strcmp(sc, "governor_settle_spike_no_false_boost")) {
         // 4. At 0%, brief governor-settling GPU spike (gpu=16.0) while FPS stays locked (pres=16.5): stay at 0%.
@@ -129,17 +129,17 @@ int main(int argc, char **argv) {
         feed_frames(120, 120, 17.5, 13.5, 21.8, &fl);
         assert(fl == 0);
     } else if (!strcmp(sc, "fps120_scaled_over")) {
-        // 11. At 0% (120 fps, per=8.33 ms): default over=0.25 ms (8.58 ms), pres=8.70 boosts to 100%; OVER=0.5 stays 0%.
+        // 11. At 0% (120 fps, per=8.33 ms): default over=0.25 ms (8.58 ms), pres=8.70 with gpu=6.5 >= 0.75 * per boosts to 100%; OVER=0.5 stays 0%.
         g_lim = 120;
         atomic_store(&vka_period_min_ns, 8333333);
         feed_frames(1, 90, 6.0, 5.0, 8.33, &fl);
         assert(fl == 0);
-        feed_frames(91, 130, 9.0, 6.0, 8.70, &fl);
+        feed_frames(91, 130, 9.0, 6.5, 8.70, &fl);
         assert(fl == 100);
         setenv("DM_VK_GPU_FLOOR_OVER", "0.5", 1);
         feed_frames(131, 450, 6.0, 5.0, 8.33, &fl);
         assert(fl == 0);
-        feed_frames(451, 490, 9.0, 6.0, 8.70, &fl);
+        feed_frames(451, 490, 9.0, 6.5, 8.70, &fl);
         assert(fl == 0);
     } else if (!strcmp(sc, "big_loading_hitch_no_false_boost")) {
         // 12. At 0% (60 fps), 1 big loading hitch (150 ms) with normal frames before/after -> outlier dropped/clamped, stays 0%.
@@ -151,10 +151,10 @@ int main(int argc, char **argv) {
         feed_frames(121, 130, 17.5, 13.5, 16.5, &fl);
         assert(fl == 0);
     } else if (!strcmp(sc, "cpu_stall_or_cutscene_low_gpu_no_boost")) {
-        // 13. At 0% (60 fps), CPU stall / 30 fps cutscene (pres=33.0, gpu=2.5 < 0.40 * per) -> stays 0%.
+        // 13. At 0% (60 fps), CPU-bound stall (pres=20.0, gpu=10.5 < 0.75 * per) -> stays 0% (avoids latching KGSL max clock during CPU stalls).
         feed_frames(1, 90, 10.0, 10.0, 16.5, &fl);
         assert(fl == 0);
-        feed_frames(91, 130, 22.0, 2.5, 33.0, &fl);
+        feed_frames(91, 130, 22.0, 10.5, 20.0, &fl);
         assert(fl == 0);
     } else if (!strcmp(sc, "sustained_gpu_saturation_proactive_boost")) {
         // 14. At 0% (60 fps), gpu=16.0 > per - 1.0: brief 40 frames stays 0%, sustained >= 60 frames proactively boosts to 100%.
@@ -170,7 +170,7 @@ int main(int argc, char **argv) {
         assert(fl == 0);
         feed_frames(91, 1350, 10.0, 10.0, 16.5, &fl);
         assert(fl == 0);
-        feed_frames(1351, 1390, 19.0, 12.0, 19.0, &fl);
+        feed_frames(1351, 1390, 19.0, 13.5, 19.0, &fl);
         assert(fl == 100);
         feed_frames(1391, 1500, 6.0, 2.5, 16.5, &fl);
         assert(fl == 100);

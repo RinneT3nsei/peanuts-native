@@ -56,6 +56,12 @@ final class ThemeRing {
             p.setShader(null);
             p.setAlpha(alpha);
             switch (key) {
+                case Themes.TITANIUM:   // GalaxyNX Ultra: Titanium Violet to emerald glass glow around the cover
+                    p.setShader(new SweepGradient(cx, cy, new int[] {0x4DA494FF, 0x4D6554E0, 0x4D34D399, 0x4DA494FF}, null));
+                    stroke(c, cx, cy, r + 3 * d, 5.5f);
+                    p.setShader(new SweepGradient(cx, cy, new int[] {0xFFB3A4FF, 0xFF7C69FF, 0xFF34D399, 0xFFB3A4FF}, null));
+                    stroke(c, cx, cy, r, 3.2f);
+                    break;
                 case Themes.AURORA:
                     p.setShader(new SweepGradient(cx, cy, new int[] {0xFF74E0AE, 0xFF19B5C2, 0xFFB9A4FF, 0xFF74E0AE}, null));
                     stroke(c, cx, cy, r, 3.5f);
