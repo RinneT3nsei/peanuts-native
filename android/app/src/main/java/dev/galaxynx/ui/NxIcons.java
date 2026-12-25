@@ -28,6 +28,10 @@ public final class NxIcons {
         return new GlyphDrawable(g, color, NxTheme.dp(c, sizeDp));
     }
 
+    public static Drawable drawable(Context c, Glyph g, int color) {
+        return of(c, g, color, 22);
+    }
+
     public static ImageView view(Context c, Glyph g, int color, int sizeDp) {
         ImageView iv = new ImageView(c);
         iv.setImageDrawable(of(c, g, color, sizeDp));
