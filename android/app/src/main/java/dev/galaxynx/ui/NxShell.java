@@ -35,6 +35,7 @@ public final class NxShell extends FrameLayout {
     private final FrameLayout contentHost;
     private final FrameLayout navHost;
     private final FrameLayout modalHost;
+    private final FrameLayout setupHost;
 
     private final NxLibraryScreen libraryScreen;
     private final NxBuildsScreen buildsScreen;
@@ -45,6 +46,8 @@ public final class NxShell extends FrameLayout {
     private boolean landscape;
     private int insetLeft, insetTop, insetRight, insetBottom;
     private NxGameHub activeHub;
+    private NxSetupOverlay activeSetup;
+    private boolean setupManual;
     private int currentAccent = NxTheme.ACCENT;
 
     private final LinearLayout[] navItems = new LinearLayout[4];
@@ -68,6 +71,10 @@ public final class NxShell extends FrameLayout {
         modalHost.setVisibility(GONE);
         addView(modalHost, new LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
 
+        setupHost = new FrameLayout(c);
+        setupHost.setVisibility(GONE);
+        addView(setupHost, new LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
+
         libraryScreen = new NxLibraryScreen(c, host, this::openGameHub, this::onHeroAccentChanged, () -> selectTab(TAB_DRIVERS));
         buildsScreen = new NxBuildsScreen(c, host, this::updateBuildBadge);
         driversScreen = new NxDriversScreen(c, host);
@@ -76,6 +83,7 @@ public final class NxShell extends FrameLayout {
         landscape = isLandscapeConfig(c.getResources().getConfiguration());
         rebuildNav();
         mountTab(TAB_LIBRARY, false);
+        syncSetupOverlay();
 
         setOnApplyWindowInsetsListener((v, insets) -> {
             android.graphics.Insets bars = insets.getInsets(WindowInsets.Type.systemBars() | WindowInsets.Type.displayCutout());
@@ -101,9 +109,48 @@ public final class NxShell extends FrameLayout {
         libraryScreen.onLayoutModeChanged(landscape);
         applyInsetsToChildren();
         if (activeHub != null) activeHub.applyInsets(insetLeft, insetTop, insetRight, insetBottom);
+        if (activeSetup != null) activeSetup.applyInsets(insetLeft, insetTop, insetRight, insetBottom);
+    }
+
+    public void openSetupWizard() {
+        setupManual = true;
+        mountSetup(true);
+    }
+
+    private void syncSetupOverlay() {
+        boolean need = host.isSetupNeeded();
+        if (need && activeSetup == null) {
+            setupManual = false;
+            mountSetup(false);
+        } else if (activeSetup != null) {
+            if (!setupManual && !need) {
+                closeSetup();
+            } else {
+                activeSetup.refresh();
+            }
+        }
+    }
+
+    private void mountSetup(boolean manual) {
+        activeSetup = new NxSetupOverlay(getContext(), host, manual, this::closeSetup);
+        setupHost.removeAllViews();
+        setupHost.addView(activeSetup, new LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
+        setupHost.setVisibility(VISIBLE);
+        activeSetup.applyInsets(insetLeft, insetTop, insetRight, insetBottom);
+        NxGlass.fadeIn(activeSetup, 0);
+    }
+
+    private void closeSetup() {
+        setupManual = false;
+        activeSetup = null;
+        setupHost.removeAllViews();
+        setupHost.setVisibility(GONE);
+        libraryScreen.refresh();
+        if (activeTab == TAB_SYSTEM) systemScreen.refresh();
     }
 
     public void refreshAll() {
+        syncSetupOverlay();
         libraryScreen.refresh();
         if (activeTab == TAB_BUILDS) buildsScreen.refresh();
         else if (activeTab == TAB_DRIVERS) driversScreen.refresh();
@@ -134,6 +181,10 @@ public final class NxShell extends FrameLayout {
     public int currentTab() { return activeTab; }
 
     public boolean handleBack() {
+        if (activeSetup != null) {
+            if (setupManual) { closeSetup(); return true; }
+            return true;
+        }
         if (activeHub != null) {
             closeGameHub();
             return true;
@@ -319,5 +370,6 @@ public final class NxShell extends FrameLayout {
         buildsScreen.applyInsets(insetLeft + navW, insetTop, insetRight, insetBottom + navH);
         driversScreen.applyInsets(insetLeft + navW, insetTop, insetRight, insetBottom + navH);
         systemScreen.applyInsets(insetLeft + navW, insetTop, insetRight, insetBottom + navH);
+        if (activeSetup != null) activeSetup.applyInsets(insetLeft, insetTop, insetRight, insetBottom);
     }
 }

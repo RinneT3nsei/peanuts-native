@@ -17,8 +17,10 @@ import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Comparator;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Locale;
+import java.util.Set;
 import java.util.function.Consumer;
 
 import dev.galaxynx.ui.NxHostActions;
@@ -27,6 +29,7 @@ import dev.galaxynx.ui.NxTheme;
 import dev.peanuts.PeanutsPrefs;
 import dev.peanuts.build.BuildPipeline;
 import dev.peanuts.build.BuildQueue;
+import dev.peanuts.ui.NxPeanutsLibrary;
 
 /**
  * Package-private bridge inside {@code dev.nxnative.android} connecting the brand-new Console Hero UI
@@ -35,6 +38,8 @@ import dev.peanuts.build.BuildQueue;
 final class NxMainBridge implements NxHostActions {
     private static final Handler UI = new Handler(Looper.getMainLooper());
     private final MainActivity a;
+    private final java.util.concurrent.atomic.AtomicBoolean loadingLib = new java.util.concurrent.atomic.AtomicBoolean(false);
+    private volatile Consumer<List<NxModels.GameItem>> pendingReload;
 
     NxMainBridge(MainActivity activity) {
         this.a = activity;
@@ -45,6 +50,50 @@ final class NxMainBridge implements NxHostActions {
             if (g.titleId.equalsIgnoreCase(item.titleId) && g.gameDir.equals(item.gameDir)) return g;
         }
         return new Game(item.titleId, item.name, item.gameDir, item.packDir, item.lastUsed);
+    }
+
+    // ---- Setup Wizard & Library Folders ----
+
+    @Override public boolean isSetupNeeded() {
+        return NxPeanutsLibrary.setupNeeded(a);
+    }
+
+    @Override public NxModels.SetupSnapshot loadSetupState() {
+        NxModels.SetupSnapshot st = new NxModels.SetupSnapshot();
+        st.hasAccess = Environment.isExternalStorageManager();
+        st.hasKeys = PeanutsPrefs.hasKeys(a);
+        st.keysRejected = NxPeanutsLibrary.keysRejected();
+        st.hasFonts = PeanutsPrefs.hasFonts(a);
+        st.firmwareBusy = NxPeanutsLibrary.isFirmwareBusy();
+        st.firmwareState = NxPeanutsLibrary.firmwareStateText();
+        st.gameDirs.addAll(NxPeanutsLibrary.gameDirs(a));
+        st.addonDirs.addAll(NxPeanutsLibrary.addonDirs(a));
+        return st;
+    }
+
+    @Override public void finishSetup() {
+        NxPeanutsLibrary.finishSetup(a);
+    }
+
+    @Override public void pickGamesFolder() {
+        NxPeanutsLibrary.pickGamesFolder(a);
+    }
+
+    @Override public void pickAddonsFolder() {
+        NxPeanutsLibrary.pickAddonsFolder(a);
+    }
+
+    @Override public void openLibraryFolders() {
+        NxPeanutsLibrary.openFoldersSheet(a);
+    }
+
+    @Override public void rescanLibrary() {
+        Toast.makeText(a, "Сканирование папок с играми…", Toast.LENGTH_SHORT).show();
+        a.refresh();
+    }
+
+    @Override public void reopenSetupWizard() {
+        a.reopenSetupWizard();
     }
 
     @Override public boolean hasAllFilesAccess() {
@@ -65,21 +114,45 @@ final class NxMainBridge implements NxHostActions {
     }
 
     @Override public void loadLibraryAsync(Consumer<List<NxModels.GameItem>> onLoaded) {
+        if (!loadingLib.compareAndSet(false, true)) {
+            pendingReload = onLoaded;
+            return;
+        }
         new Thread(() -> {
+            try {
+                runLibraryLoad(onLoaded);
+            } finally {
+                loadingLib.set(false);
+                Consumer<List<NxModels.GameItem>> next = pendingReload;
+                pendingReload = null;
+                if (next != null && !a.isFinishing() && !a.isDestroyed()) {
+                    loadLibraryAsync(next);
+                }
+            }
+        }, "galaxynx-lib-load").start();
+    }
+
+    private void runLibraryLoad(Consumer<List<NxModels.GameItem>> onLoaded) {
+            // 1. Scan all Peanuts Games + Updates/DLC folders (decrypts NSP/XCI/NSZ with prod.keys,
+            //    auto-registers already-built READY packs into Game.load, extracts missing icons).
+            List<NxPeanutsLibrary.ScannedTitle> scanned = NxPeanutsLibrary.scanSync(a);
+
             List<Game> raw = Game.load(a);
             raw.sort(Comparator.comparingLong((Game g) -> g.used).reversed().thenComparing(g -> g.name, String.CASE_INSENSITIVE_ORDER));
             BuildQueue q = BuildPipeline.queue(a);
             Job activeOndevice = Ondevice.activeJob(a);
 
-            List<NxModels.GameItem> out = new ArrayList<>(raw.size());
+            Set<String> seenIds = new HashSet<>();
+            List<NxModels.GameItem> out = new ArrayList<>(raw.size() + scanned.size());
             for (Game g0 : raw) {
                 Game g = Folders.repack(a, g0);
+                seenIds.add(g.titleId.toUpperCase(Locale.ROOT));
                 dev.peanuts.build.ShaderUpgrade.cleanStale(new File(g.packDir), BuildConfig.NX_DMSH_VK_CHAIN, System.currentTimeMillis());
                 Pack.restamp(new File(g.packDir), g.titleId);
                 NxModels.GameItem item = new NxModels.GameItem(g.titleId, g.name, g.gameDir, g.packDir, g.used);
 
                 // Cover art: custom/icons dir first, then GameMeta fallback
-                Bitmap cov = loadCoverSync(g);
+                Bitmap cov = loadCoverSync(g.titleId);
                 if (cov != null) {
                     item.cover = cov;
                     item.accent = NxTheme.accentFromCover(cov);
@@ -145,11 +218,69 @@ final class NxMainBridge implements NxHostActions {
                 out.add(item);
             }
 
+            // 2. Append unbuilt / building / unsupported games discovered in the user's NSP/XCI/NSZ folders
+            for (NxPeanutsLibrary.ScannedTitle st : scanned) {
+                if (seenIds.contains(st.titleId.toUpperCase(Locale.ROOT))) continue;
+                seenIds.add(st.titleId.toUpperCase(Locale.ROOT));
+
+                NxModels.GameItem item = new NxModels.GameItem(st.titleId, st.name, st.launchPath, st.packPath, 0L);
+                item.isScannedOnly = true;
+                item.version = st.versionText;
+                item.filesSummary = st.filesSummary;
+
+                Bitmap cov = loadCoverSync(st.titleId);
+                if (cov != null) {
+                    item.cover = cov;
+                    item.accent = NxTheme.accentFromCover(cov);
+                }
+
+                GpuDriver.Info drv = GpuDriver.selected(a, st.titleId);
+                item.driverLabel = drv == null ? "Adreno Stock" : drv.name;
+                int cap = Prefs.limited(st.titleId) ? Prefs.paceCap(a, st.titleId) : Prefs.fpsCap(a, st.titleId);
+                item.fpsLabel = cap <= 0 ? "60 FPS" : cap + " FPS";
+                item.resLabel = Prefs.windowName(Prefs.startWindow(a, st.titleId), true);
+
+                BuildQueue.Item qi = q.of(st.titleId);
+                if (qi != null && qi.running()) {
+                    item.status = NxModels.GameStatus.BUILDING;
+                    java.util.Map<String, Object> snap = BuildPipeline.snapshot();
+                    int pct = snap != null && snap.get("percent") instanceof Number ? ((Number) snap.get("percent")).intValue() : 0;
+                    item.buildPercent = pct;
+                    item.statusLabel = "Сборка · " + pct + "%";
+                    item.statusReason = snap != null && snap.get("detail") != null ? String.valueOf(snap.get("detail")) : "Импорт и компиляция шейдеров…";
+                } else if (qi != null && qi.waiting()) {
+                    item.status = NxModels.GameStatus.BUILDING;
+                    item.buildPercent = 0;
+                    item.statusLabel = "В очереди";
+                    item.statusReason = "Ожидает своей очереди сборки";
+                } else if (!st.supported) {
+                    item.status = NxModels.GameStatus.UNSUPPORTED;
+                    item.statusLabel = "Не поддерживается";
+                    item.statusReason = "Для этой игры пока нет профиля в сборке";
+                } else {
+                    item.status = NxModels.GameStatus.NEEDS_BUILD;
+                    item.statusLabel = "Нужна сборка";
+                    item.canBuild = true;
+                    item.statusReason = st.filesSummary.isEmpty()
+                            ? "Нажмите «Собрать» для импорта и компиляции шейдеров"
+                            : st.filesSummary;
+                }
+                out.add(item);
+            }
+
+            out.sort((x, y) -> {
+                int rx = statusRank(x.status), ry = statusRank(y.status);
+                if (rx != ry) return Integer.compare(rx, ry);
+                if (rx == 1 && x.lastUsed != y.lastUsed) return Long.compare(y.lastUsed, x.lastUsed);
+                return x.name.compareToIgnoreCase(y.name);
+            });
+
             UI.post(() -> {
                 if (!a.isFinishing() && !a.isDestroyed()) {
                     onLoaded.accept(out);
-                    // Async hydrate missing cover/version metadata from dumps
+                    // Async hydrate missing cover/version metadata from ready dumps
                     for (NxModels.GameItem it : out) {
+                        if (it.isScannedOnly || it.gameDir == null || it.gameDir.isEmpty()) continue;
                         GameMeta.loadControl(new File(it.gameDir), Edition.control(a, findGame(it)), m -> {
                             boolean changed = false;
                             if (m.version != null && !m.version.equals(it.version)) { it.version = m.version; changed = true; }
@@ -164,12 +295,22 @@ final class NxMainBridge implements NxHostActions {
                     }
                 }
             });
-        }, "galaxynx-lib-load").start();
     }
 
-    private Bitmap loadCoverSync(Game g) {
+    private static int statusRank(NxModels.GameStatus s) {
+        switch (s) {
+            case BUILDING:    return 0;
+            case READY:
+            case UPDATING:    return 1;
+            case NEEDS_BUILD: return 2;
+            case PROBLEM:     return 3;
+            default:          return 4;
+        }
+    }
+
+    private Bitmap loadCoverSync(String titleId) {
         try {
-            File icon = new File(PeanutsPrefs.iconsDir(a), g.titleId + ".png");
+            File icon = new File(PeanutsPrefs.iconsDir(a), titleId + ".png");
             if (icon.isFile()) {
                 Bitmap b = BitmapFactory.decodeFile(icon.getPath());
                 if (b != null) return b;
@@ -178,15 +319,48 @@ final class NxMainBridge implements NxHostActions {
         return null;
     }
 
-    @Override public void onAddGame() { a.addGame(); }
+    @Override public void onAddGame() {
+        String[] items = {
+                "Добавить папку с играми (NSP / XCI / NSZ / NUP)",
+                "Добавить папку обновлений и DLC",
+                "Управление папками библиотеки",
+                "Пересканировать игры сейчас",
+                "Добавить один готовый .nup / дамп вручную"
+        };
+        new dev.peanuts.ui.Sheet(a)
+                .setTitle("Добавить игры")
+                .setItems(items, (d, w) -> {
+                    d.dismiss();
+                    if (w == 0) NxPeanutsLibrary.pickGamesFolder(a);
+                    else if (w == 1) NxPeanutsLibrary.pickAddonsFolder(a);
+                    else if (w == 2) NxPeanutsLibrary.openFoldersSheet(a);
+                    else if (w == 3) rescanLibrary();
+                    else if (w == 4) a.addGame();
+                })
+                .setNegativeButton("Отмена", null)
+                .show();
+    }
+
     @Override public void onLaunchGame(NxModels.GameItem item) { a.launch(findGame(item)); }
 
+    @Override public void onOpenScannedFiles(NxModels.GameItem item) {
+        NxPeanutsLibrary.openScannedDetails(a, item.titleId, a::openBuildsTab);
+    }
+
     @Override public void onPrimaryAction(NxModels.GameItem item) {
-        Game g = findGame(item);
         if (item.status == NxModels.GameStatus.BUILDING) {
             a.openBuildsTab();
             return;
         }
+        if (item.isScannedOnly) {
+            if (item.canBuild) {
+                NxPeanutsLibrary.startBuild(a, item.titleId, false, a::openBuildsTab);
+            } else {
+                NxPeanutsLibrary.openScannedDetails(a, item.titleId, a::openBuildsTab);
+            }
+            return;
+        }
+        Game g = findGame(item);
         if (item.canRepick) { a.relink(g); return; }
         if (item.hasSaveProblem) {
             File gone = Folders.goneSave(a, g);
@@ -195,6 +369,10 @@ final class NxMainBridge implements NxHostActions {
             if (sf != null) { Folders.savesFolderDialog(a, g, sf); return; }
         }
         if (item.canBuild && item.status == NxModels.GameStatus.NEEDS_BUILD) {
+            if (NxPeanutsLibrary.hasScannedTitle(item.titleId) && !Ondevice.isDump(new File(g.gameDir))) {
+                NxPeanutsLibrary.startBuild(a, item.titleId, false, a::openBuildsTab);
+                return;
+            }
             if (!a.needAccess(new File(g.gameDir))) Ondevice.prepare(a, new File(g.gameDir), false);
             return;
         }
@@ -732,6 +910,17 @@ final class NxMainBridge implements NxHostActions {
         s.hasKeys = PeanutsPrefs.hasKeys(a);
         s.hasFonts = PeanutsPrefs.hasFonts(a);
         s.directNsp = PeanutsPrefs.directNsp(a);
+        List<String> gDirs = NxPeanutsLibrary.gameDirs(a);
+        List<String> aDirs = NxPeanutsLibrary.addonDirs(a);
+        s.gameDirsCount = gDirs.size();
+        s.addonDirsCount = aDirs.size();
+        if (!gDirs.isEmpty()) {
+            StringBuilder sb = new StringBuilder(gDirs.get(0));
+            if (gDirs.size() > 1) sb.append(" (+").append(gDirs.size() - 1).append(")");
+            if (!aDirs.isEmpty()) sb.append(" · DLC: ").append(aDirs.size());
+            s.gameDirsSummary = sb.toString();
+        }
+        s.firmwareStatus = NxPeanutsLibrary.firmwareStateText();
         s.testerRows = Prefs.testerRows(a);
         s.adbControlVisible = BuildConfig.NX_RELEASE;
         s.adbControlOn = Prefs.adbControl(a);

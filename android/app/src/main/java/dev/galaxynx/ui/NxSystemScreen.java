@@ -99,16 +99,27 @@ public final class NxSystemScreen extends FrameLayout {
         // Card 3: Ключи, Прошивка и Файлы
         body.addView(NxComponents.sectionHeader(c, "Ключи, Прошивка и Хранилище"));
         LinearLayout files = NxComponents.glassGroup(c);
+        files.addView(NxComponents.actionRow(c, NxIcons.Glyph.LIBRARY, "Папки с играми и DLC",
+                s.gameDirsSummary.isEmpty() ? "Не выбраны — укажите папку с NSP / XCI / NSZ" : s.gameDirsSummary,
+                s.gameDirsCount > 0 ? s.gameDirsCount + " пап." : "Выбрать", v -> host.openLibraryFolders()));
+        files.addView(NxComponents.divider(c));
+        files.addView(NxComponents.actionRow(c, NxIcons.Glyph.REFRESH, "Пересканировать библиотеку",
+                "Найти новые игры, обновления и DLC в выбранных папках", "Сканировать", v -> host.rescanLibrary()));
+        files.addView(NxComponents.divider(c));
         files.addView(NxComponents.actionRow(c, NxIcons.Glyph.SHIELD, "Ключи (prod.keys)",
-                s.hasKeys ? "Установлены и готовы к работе" : "Нужны для импорта NSP / XCI",
+                s.hasKeys ? "Установлены и готовы к работе" : "Нужны для импорта NSP / XCI / NSZ",
                 s.hasKeys ? "Готово" : "Выбрать", v -> host.pickProdKeys()));
         files.addView(NxComponents.divider(c));
+        String fwSub = !s.firmwareStatus.isEmpty() ? s.firmwareStatus
+                : s.hasFonts ? "Системные шрифты установлены" : "Извлечь шрифты из папки или .zip прошивки";
         files.addView(NxComponents.actionRow(c, NxIcons.Glyph.LIBRARY, "Шрифты и прошивка (Firmware)",
-                s.hasFonts ? "Системные шрифты установлены" : "Извлечь шрифты из папки прошивки",
-                s.hasFonts ? "Готово" : "Выбрать", v -> host.pickFirmwareFolder()));
+                fwSub, s.hasFonts ? "Готово" : "Выбрать", v -> host.pickFirmwareFolder()));
         files.addView(NxComponents.divider(c));
-        files.addView(NxComponents.actionRow(c, NxIcons.Glyph.SAVES, "Папки игр, паков и сейвов",
-                "Управление путями на памяти телефона", null, v -> host.openFolders()));
+        files.addView(NxComponents.actionRow(c, NxIcons.Glyph.SETTINGS, "Мастер первоначальной настройки",
+                "Пройти пошагово: доступ → ключи → прошивка → папка игр", "Открыть", v -> host.reopenSetupWizard()));
+        files.addView(NxComponents.divider(c));
+        files.addView(NxComponents.actionRow(c, NxIcons.Glyph.SAVES, "Папки сейвов и паков",
+                "Управление путями сохранений на памяти телефона", null, v -> host.openFolders()));
         files.addView(NxComponents.divider(c));
         files.addView(NxComponents.switchRow(c, NxIcons.Glyph.BOLT, "Прямая загрузка NSP / XCI",
                 "Запускать без копирования в .nup (экономит место)", s.directNsp,

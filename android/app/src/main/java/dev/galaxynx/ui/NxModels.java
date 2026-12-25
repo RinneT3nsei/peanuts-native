@@ -42,6 +42,8 @@ public final class NxModels {
         public boolean canResume;
         public boolean canRepick;
         public boolean hasSaveProblem;
+        public boolean isScannedOnly;
+        public String filesSummary = "";
         public Bitmap cover;
         public int accent = NxTheme.ACCENT;
 
@@ -206,9 +208,24 @@ public final class NxModels {
         public boolean hasKeys;
         public boolean hasFonts;
         public boolean directNsp;
+        public int gameDirsCount;
+        public int addonDirsCount;
+        public String gameDirsSummary = "";
+        public String firmwareStatus = "";
         public boolean testerRows;
         public boolean adbControlVisible;
         public boolean adbControlOn;
         public int supportedGamesCount;
+    }
+
+    public static final class SetupSnapshot {
+        public boolean hasAccess;
+        public boolean hasKeys;
+        public boolean keysRejected;
+        public boolean hasFonts;
+        public boolean firmwareBusy;
+        public String firmwareState = "";
+        public final List<String> gameDirs = new ArrayList<>();
+        public final List<String> addonDirs = new ArrayList<>();
     }
 }

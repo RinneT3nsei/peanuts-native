@@ -53,7 +53,7 @@ class GalaxyNxUiTest(unittest.TestCase):
     def test_console_hero_screens_present(self):
         required = [
             'NxTheme.java', 'NxGlass.java', 'NxIcons.java', 'NxComponents.java',
-            'NxModels.java', 'NxHostActions.java', 'NxShell.java',
+            'NxModels.java', 'NxHostActions.java', 'NxShell.java', 'NxSetupOverlay.java',
             'NxLibraryScreen.java', 'NxGameHub.java', 'NxBuildsScreen.java',
             'NxDriversScreen.java', 'NxSystemScreen.java', 'NxInGameMenu.java',
         ]
@@ -61,6 +61,22 @@ class GalaxyNxUiTest(unittest.TestCase):
             p = NX_UI / fname
             self.assertTrue(p.is_file(), f'missing {p}')
         self.assertTrue((LAUNCHER / 'NxMainBridge.java').is_file())
+        self.assertTrue((APP / 'main/java/dev/peanuts/ui/NxPeanutsLibrary.java').is_file())
+
+    def test_first_run_setup_and_peanuts_scanner_wired(self):
+        shell = (NX_UI / 'NxShell.java').read_text(encoding='utf-8')
+        self.assertIn('NxSetupOverlay', shell)
+        self.assertIn('host.isSetupNeeded()', shell)
+
+        bridge = (LAUNCHER / 'NxMainBridge.java').read_text(encoding='utf-8')
+        self.assertIn('NxPeanutsLibrary.scanSync', bridge)
+        self.assertIn('NxPeanutsLibrary.pickGamesFolder', bridge)
+        self.assertIn('NxPeanutsLibrary.startBuild', bridge)
+
+        facade = (APP / 'main/java/dev/peanuts/ui/NxPeanutsLibrary.java').read_text(encoding='utf-8')
+        self.assertIn('new LibraryScanner', facade)
+        self.assertIn('FolderKinds.GAMES', facade)
+        self.assertIn('BuildPipeline.start', facade)
 
     def test_main_activity_uses_nxshell_and_no_legacy_bananas(self):
         main = (LAUNCHER / 'MainActivity.java').read_text(encoding='utf-8')

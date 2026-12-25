@@ -360,7 +360,9 @@ public final class NxLibraryScreen extends FrameLayout {
 
         // Subtitle: version, publisher, active driver
         StringBuilder meta = new StringBuilder();
-        if (g.version != null && !g.version.isEmpty()) meta.append("v").append(g.version);
+        if (g.version != null && !g.version.isEmpty()) {
+            meta.append(g.version.startsWith("v") ? g.version : "v" + g.version);
+        }
         if (g.publisher != null && !g.publisher.isEmpty()) {
             if (meta.length() > 0) meta.append("  ·  ");
             meta.append(g.publisher);
@@ -402,17 +404,22 @@ public final class NxLibraryScreen extends FrameLayout {
         plp.rightMargin = NxTheme.dp(c, 10);
         actions.addView(primaryBtn, plp);
 
-        LinearLayout cfgBtn = NxComponents.glassButton(c, NxIcons.Glyph.SLIDERS, "Настройки", NxTheme.TEXT_PRIMARY, v -> openHub.accept(g, 0));
-        LinearLayout.LayoutParams glp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-        glp.rightMargin = NxTheme.dp(c, 10);
-        actions.addView(cfgBtn, glp);
-
-        if (!landscape) {
-            FrameLayout savesBtn = NxComponents.iconCircle(c, NxIcons.Glyph.SAVES, NxTheme.TEXT_PRIMARY, "Сохранения", v -> openHub.accept(g, 2));
-            actions.addView(savesBtn, new LinearLayout.LayoutParams(NxTheme.dp(c, 48), NxTheme.dp(c, 48)));
+        if (g.isScannedOnly) {
+            LinearLayout filesBtn = NxComponents.glassButton(c, NxIcons.Glyph.LIBRARY, "Файлы", NxTheme.TEXT_PRIMARY, v -> host.onOpenScannedFiles(g));
+            actions.addView(filesBtn, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT));
         } else {
-            LinearLayout savesBtn = NxComponents.glassButton(c, NxIcons.Glyph.SAVES, "Сейвы", NxTheme.TEXT_PRIMARY, v -> openHub.accept(g, 2));
-            actions.addView(savesBtn, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+            LinearLayout cfgBtn = NxComponents.glassButton(c, NxIcons.Glyph.SLIDERS, "Настройки", NxTheme.TEXT_PRIMARY, v -> openHub.accept(g, 0));
+            LinearLayout.LayoutParams glp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+            glp.rightMargin = NxTheme.dp(c, 10);
+            actions.addView(cfgBtn, glp);
+
+            if (!landscape) {
+                FrameLayout savesBtn = NxComponents.iconCircle(c, NxIcons.Glyph.SAVES, NxTheme.TEXT_PRIMARY, "Сохранения", v -> openHub.accept(g, 2));
+                actions.addView(savesBtn, new LinearLayout.LayoutParams(NxTheme.dp(c, 48), NxTheme.dp(c, 48)));
+            } else {
+                LinearLayout savesBtn = NxComponents.glassButton(c, NxIcons.Glyph.SAVES, "Сейвы", NxTheme.TEXT_PRIMARY, v -> openHub.accept(g, 2));
+                actions.addView(savesBtn, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+            }
         }
 
         LinearLayout.LayoutParams alp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
@@ -543,12 +550,15 @@ public final class NxLibraryScreen extends FrameLayout {
 
         NxGlass.interactive(wrap, item.accent);
         wrap.setOnClickListener(v -> {
-            if (active) openHub.accept(item, 0);
-            else selectGame(item);
+            if (active) {
+                if (item.isScannedOnly) host.onOpenScannedFiles(item);
+                else openHub.accept(item, 0);
+            } else selectGame(item);
         });
         wrap.setOnLongClickListener(v -> {
             selectGame(item);
-            openHub.accept(item, 0);
+            if (item.isScannedOnly) host.onOpenScannedFiles(item);
+            else openHub.accept(item, 0);
             return true;
         });
         return wrap;
@@ -634,7 +644,8 @@ public final class NxLibraryScreen extends FrameLayout {
         NxGlass.interactive(card, g.accent);
         card.setOnClickListener(v -> {
             selectGame(g);
-            openHub.accept(g, 0);
+            if (g.isScannedOnly) host.onOpenScannedFiles(g);
+            else openHub.accept(g, 0);
         });
         return card;
     }
@@ -666,7 +677,7 @@ public final class NxLibraryScreen extends FrameLayout {
         hlp.topMargin = NxTheme.dp(c, 16);
         card.addView(h, hlp);
 
-        TextView p = NxTheme.label(c, "Оптимизировано для Samsung Galaxy S24 Ultra (Snapdragon 8 Gen 3 · Adreno 750). Выберите папку с дампом или файл .nup / .nsp, чтобы начать.",
+        TextView p = NxTheme.label(c, "Оптимизировано для Samsung Galaxy S24 Ultra (Snapdragon 8 Gen 3 · Adreno 750). Выберите папку с играми (.nsp / .xci / .nsz / .nup) — все игры и обновления найдутся автоматически.",
                 13.5f, NxTheme.TEXT_SECONDARY, 400);
         p.setGravity(Gravity.CENTER);
         LinearLayout.LayoutParams plp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
@@ -676,7 +687,7 @@ public final class NxLibraryScreen extends FrameLayout {
         LinearLayout steps = new LinearLayout(c);
         steps.setOrientation(LinearLayout.HORIZONTAL);
         steps.setGravity(Gravity.CENTER);
-        String[] st = {"1 · Дамп", "2 · Шейдеры", "3 · Играть"};
+        String[] st = {"1 · Ключи", "2 · Прошивка", "3 · Папка игр"};
         for (int i = 0; i < st.length; i++) {
             TextView chip = NxComponents.statusPill(c, st[i], i == 2 ? NxTheme.STATUS_OK : NxTheme.ACCENT);
             LinearLayout.LayoutParams clp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
@@ -687,10 +698,15 @@ public final class NxLibraryScreen extends FrameLayout {
         stlp.topMargin = NxTheme.dp(c, 18);
         card.addView(steps, stlp);
 
-        LinearLayout cta = NxComponents.heroPlayButton(c, NxIcons.Glyph.ADD, "ДОБАВИТЬ ИГРУ", NxTheme.ACCENT, v -> host.onAddGame());
+        LinearLayout cta = NxComponents.heroPlayButton(c, NxIcons.Glyph.ADD, "ВЫБРАТЬ ПАПКУ С ИГРАМИ", NxTheme.ACCENT, v -> host.pickGamesFolder());
         LinearLayout.LayoutParams ctlp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
         ctlp.topMargin = NxTheme.dp(c, 22);
         card.addView(cta, ctlp);
+
+        TextView wizardBtn = NxComponents.outlineButton(c, "Запустить мастер настройки", NxTheme.TEXT_SECONDARY, v -> host.reopenSetupWizard());
+        LinearLayout.LayoutParams wlp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        wlp.topMargin = NxTheme.dp(c, 12);
+        card.addView(wizardBtn, wlp);
 
         center.addView(card, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
         sv.addView(center);

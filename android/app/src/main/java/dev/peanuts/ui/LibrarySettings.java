@@ -220,6 +220,7 @@ public final class LibrarySettings {
     }
 
     static void refreshRows() {
+        NxPeanutsLibrary.notifyHost();
         Activity a = rowsOf;
         if (a == null || keysRow == null) return;
         keysRow.value(keysValue(a));

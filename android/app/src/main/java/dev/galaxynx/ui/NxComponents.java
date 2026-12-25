@@ -108,6 +108,19 @@ public final class NxComponents {
         return btn;
     }
 
+    /** Clean frosted outline pill text button. */
+    public static TextView outlineButton(Context c, String label, int tint, View.OnClickListener onClick) {
+        TextView tv = NxTheme.label(c, label, 13f, tint, 700);
+        tv.setGravity(Gravity.CENTER);
+        tv.setSingleLine(true);
+        tv.setBackground(NxGlass.pillButton(c, NxTheme.GLASS_PILL, NxTheme.GLASS_STROKE, 999));
+        tv.setPadding(NxTheme.dp(c, 16), NxTheme.dp(c, 11), NxTheme.dp(c, 16), NxTheme.dp(c, 11));
+        tv.setMinimumHeight(NxTheme.dp(c, 44));
+        NxGlass.interactive(tv, tint == NxTheme.TEXT_SECONDARY ? NxTheme.ACCENT : tint);
+        tv.setOnClickListener(onClick);
+        return tv;
+    }
+
     /** Square/circular glass icon button. */
     public static FrameLayout iconCircle(Context c, NxIcons.Glyph icon, int tint, String desc, View.OnClickListener onClick) {
         FrameLayout f = new FrameLayout(c);

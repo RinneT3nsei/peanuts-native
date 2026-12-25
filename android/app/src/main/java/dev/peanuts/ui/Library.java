@@ -513,6 +513,7 @@ public final class Library {
 
     /** Settings › Library › Rescan, a folder change: the folders are read again */
     static void rescan(Activity a) {
+        NxPeanutsLibrary.notifyHost();
         if (current == null || current.a != a) return;
         CompanionPort.resetNames(); catalogFetched = false;
         current.scan();
@@ -520,6 +521,7 @@ public final class Library {
 
     /** Something the library shows changed (a folder set, keys added): drawn again, and scanned when that is new */
     static void changed(Activity a) {
+        NxPeanutsLibrary.notifyHost();
         if (current == null || current.a != a) return;
         current.render();
         if (!current.scanning) current.scan();

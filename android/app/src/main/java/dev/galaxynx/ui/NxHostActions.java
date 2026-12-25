@@ -8,6 +8,16 @@ import java.util.function.Consumer;
  * invokes every real launcher backend capability without cross-package visibility issues.
  */
 public interface NxHostActions {
+    // Setup Wizard & Library Folders
+    boolean isSetupNeeded();
+    NxModels.SetupSnapshot loadSetupState();
+    void finishSetup();
+    void pickGamesFolder();
+    void pickAddonsFolder();
+    void openLibraryFolders();
+    void rescanLibrary();
+    void reopenSetupWizard();
+
     // Library & Games
     boolean hasAllFilesAccess();
     void openAllFilesAccess();
@@ -17,6 +27,7 @@ public interface NxHostActions {
     void onAddGame();
     void onLaunchGame(NxModels.GameItem item);
     void onPrimaryAction(NxModels.GameItem item);
+    void onOpenScannedFiles(NxModels.GameItem item);
     void onQuickPrepareGame(NxModels.GameItem item, boolean again);
     void onRemoveGame(NxModels.GameItem item, Runnable after);
 

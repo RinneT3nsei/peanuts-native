@@ -79,6 +79,9 @@ public final class MainActivity extends Activity {
         setContentView(rootFrame);
         Ondevice.attachHeadless(this);
         PadFocus.watch(getWindow());
+        dev.peanuts.ui.NxPeanutsLibrary.setChangeListener(() -> runOnUiThread(() -> {
+            if (!isFinishing() && !isDestroyed() && shell != null) shell.refreshAll();
+        }));
 
         if (saved == null) {
             setIntent(gated(getIntent()));
@@ -131,6 +134,11 @@ public final class MainActivity extends Activity {
     void openBuildsTab() {
         if (advancedOpen) closeAdvanced();
         if (shell != null) shell.selectTab(dev.galaxynx.ui.NxShell.TAB_BUILDS);
+    }
+
+    void reopenSetupWizard() {
+        if (advancedOpen) closeAdvanced();
+        if (shell != null) shell.openSetupWizard();
     }
 
     void gameSettings(Game g) {
