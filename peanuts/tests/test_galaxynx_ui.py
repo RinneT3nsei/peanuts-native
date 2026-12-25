@@ -101,6 +101,11 @@ class GalaxyNxUiTest(unittest.TestCase):
         gm = (APP / 'main/java/dev/peanuts/ingame/GameMenu.java').read_text(encoding='utf-8')
         self.assertIn('HorizontalScrollView', gm)
 
+        glass = (NX_UI / 'NxGlass.java').read_text(encoding='utf-8')
+        self.assertNotIn('SpecularGlass', glass)
+        self.assertIn('NxSwitch', comp)
+        self.assertIn('navIconPills', shell)
+
     def test_main_activity_uses_nxshell_and_no_legacy_bananas(self):
         main = (LAUNCHER / 'MainActivity.java').read_text(encoding='utf-8')
         self.assertIn('dev.galaxynx.ui.NxShell', main)

@@ -48,7 +48,7 @@ public final class NxGameHub extends FrameLayout {
         this.onClose = onClose;
         this.onParentRefresh = onParentRefresh;
 
-        setBackgroundColor(0xEE05060A);
+        setBackgroundColor(NxTheme.BG_VOID);
         setClickable(true);
 
         sheet = new LinearLayout(c);

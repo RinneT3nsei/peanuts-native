@@ -115,12 +115,12 @@ public final class NxLibraryScreen extends FrameLayout {
 
         mainColumn.addView(topBar, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
 
-        // 2. Collapsible Search Box
+        // 2. Collapsible Search Box (matte M3 search bar, zero border clutter)
         searchBox = new LinearLayout(c);
         searchBox.setOrientation(LinearLayout.HORIZONTAL);
         searchBox.setGravity(Gravity.CENTER_VERTICAL);
-        searchBox.setBackground(NxGlass.card(c, NxTheme.GLASS_PILL, NxTheme.GLASS_STROKE, 14));
-        searchBox.setPadding(NxTheme.dp(c, 12), NxTheme.dp(c, 3), NxTheme.dp(c, 8), NxTheme.dp(c, 3));
+        searchBox.setBackground(NxGlass.card(c, NxTheme.BG_ELEVATED, 0, 16));
+        searchBox.setPadding(NxTheme.dp(c, 14), NxTheme.dp(c, 4), NxTheme.dp(c, 8), NxTheme.dp(c, 4));
         searchBox.setVisibility(GONE);
 
         searchInput = new EditText(c);
@@ -247,13 +247,13 @@ public final class NxLibraryScreen extends FrameLayout {
         if (readyCnt > 0) addFilterChip(c, "Готовые (" + readyCnt + ")", FILTER_READY);
         if (buildCnt > 0) addFilterChip(c, "Собрать (" + buildCnt + ")", FILTER_BUILD);
 
-        // Active GPU driver pill (tappable -> jumps to Drivers tab)
+        // Active GPU driver pill (clean flat tonal chip -> jumps to Drivers tab)
         String drv = host.activeDriverShort();
         if (drv != null && drv.length() > 18) drv = drv.substring(0, 17) + "…";
-        TextView gpuChip = NxTheme.mono(c, "GPU: " + drv + " ›", 11.5f, NxTheme.ACCENT, 700);
+        TextView gpuChip = NxTheme.mono(c, "GPU: " + drv + " ›", 12f, NxTheme.ACCENT, 600);
         gpuChip.setSingleLine(true);
-        gpuChip.setBackground(NxGlass.pillButton(c, 0x1A38BDF8, 0x4438BDF8, 999));
-        gpuChip.setPadding(NxTheme.dp(c, 12), NxTheme.dp(c, 7), NxTheme.dp(c, 12), NxTheme.dp(c, 7));
+        gpuChip.setBackground(NxGlass.pillButton(c, NxTheme.withAlpha(NxTheme.ACCENT, 24), 0, 999));
+        gpuChip.setPadding(NxTheme.dp(c, 13), NxTheme.dp(c, 8), NxTheme.dp(c, 13), NxTheme.dp(c, 8));
         NxGlass.interactive(gpuChip, NxTheme.ACCENT);
         gpuChip.setOnClickListener(v -> { if (openDrivers != null) openDrivers.run(); });
         LinearLayout.LayoutParams glp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
@@ -263,12 +263,12 @@ public final class NxLibraryScreen extends FrameLayout {
 
     private void addFilterChip(Context c, String label, int filterId) {
         boolean active = activeFilter == filterId;
-        TextView chip = NxTheme.label(c, label, 12f, active ? NxTheme.TEXT_ON_ACCENT : NxTheme.TEXT_PRIMARY, active ? 800 : 600);
+        TextView chip = NxTheme.label(c, label, 12.5f, active ? NxTheme.TEXT_ON_ACCENT : NxTheme.TEXT_SECONDARY, active ? 700 : 500);
         chip.setSingleLine(true);
         chip.setBackground(active
                 ? NxGlass.heroButton(c, NxTheme.ACCENT, 999)
-                : NxGlass.pillButton(c, NxTheme.GLASS_PILL, NxTheme.GLASS_STROKE, 999));
-        chip.setPadding(NxTheme.dp(c, 13), NxTheme.dp(c, 7), NxTheme.dp(c, 13), NxTheme.dp(c, 7));
+                : NxGlass.pillButton(c, NxTheme.BG_ELEVATED, 0, 999));
+        chip.setPadding(NxTheme.dp(c, 14), NxTheme.dp(c, 8), NxTheme.dp(c, 14), NxTheme.dp(c, 8));
         NxGlass.interactive(chip, NxTheme.ACCENT);
         chip.setOnClickListener(v -> {
             activeFilter = filterId;
@@ -371,10 +371,9 @@ public final class NxLibraryScreen extends FrameLayout {
         card.setOrientation(LinearLayout.VERTICAL);
         int stColor = statusColor(g.status);
         int stroke = g.status == NxModels.GameStatus.BUILDING
-                ? NxTheme.withAlpha(NxTheme.STATUS_WARN, 130)
-                : NxTheme.GLASS_STROKE;
-        card.setBackground(NxGlass.card(c, NxTheme.BG_ELEVATED, stroke, 18));
-        card.setPadding(NxTheme.dp(c, 12), NxTheme.dp(c, 12), NxTheme.dp(c, 12), NxTheme.dp(c, 12));
+                ? NxTheme.withAlpha(NxTheme.STATUS_WARN, 110) : 0;
+        card.setBackground(NxGlass.card(c, NxTheme.BG_ELEVATED, stroke, 22));
+        card.setPadding(NxTheme.dp(c, 14), NxTheme.dp(c, 14), NxTheme.dp(c, 14), NxTheme.dp(c, 14));
 
         // Top row: Cover (74dp) + Full Title & Meta (weight=1)
         LinearLayout top = new LinearLayout(c);
@@ -516,8 +515,8 @@ public final class NxLibraryScreen extends FrameLayout {
     private View buildGridTile(Context c, NxModels.GameItem g) {
         LinearLayout card = new LinearLayout(c);
         card.setOrientation(LinearLayout.VERTICAL);
-        card.setBackground(NxGlass.card(c, NxTheme.BG_ELEVATED, NxTheme.GLASS_STROKE, 16));
-        card.setPadding(NxTheme.dp(c, 9), NxTheme.dp(c, 9), NxTheme.dp(c, 9), NxTheme.dp(c, 10));
+        card.setBackground(NxGlass.card(c, NxTheme.BG_ELEVATED, 0, 18));
+        card.setPadding(NxTheme.dp(c, 10), NxTheme.dp(c, 10), NxTheme.dp(c, 10), NxTheme.dp(c, 12));
 
         FrameLayout cover = buildCoverBox(c, g, 0, 12);
         card.addView(cover, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, NxTheme.dp(c, 132)));
@@ -557,7 +556,7 @@ public final class NxLibraryScreen extends FrameLayout {
 
     private FrameLayout buildCoverBox(Context c, NxModels.GameItem g, int sizeDp, int radiusDp) {
         FrameLayout art = new FrameLayout(c);
-        art.setBackground(NxGlass.round(c, NxTheme.BG_SURFACE, NxTheme.withAlpha(g.accent, 80), radiusDp));
+        art.setBackground(NxGlass.round(c, NxTheme.BG_SURFACE, 0, radiusDp));
         art.setClipToOutline(true);
         art.setOutlineProvider(new android.view.ViewOutlineProvider() {
             @Override public void getOutline(View v, android.graphics.Outline o) {
@@ -588,7 +587,7 @@ public final class NxLibraryScreen extends FrameLayout {
         LinearLayout card = new LinearLayout(c);
         card.setOrientation(LinearLayout.VERTICAL);
         card.setGravity(Gravity.CENTER_HORIZONTAL);
-        card.setBackground(NxGlass.card(c, NxTheme.BG_ELEVATED, NxTheme.GLASS_STROKE, 22));
+        card.setBackground(NxGlass.card(c, NxTheme.BG_ELEVATED, 0, 24));
         card.setPadding(NxTheme.dp(c, 22), NxTheme.dp(c, 26), NxTheme.dp(c, 22), NxTheme.dp(c, 22));
 
         FrameLayout emblem = new FrameLayout(c);

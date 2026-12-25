@@ -45,7 +45,7 @@ public final class NxDriversScreen extends FrameLayout {
         // Hardware Banner Card
         LinearLayout banner = new LinearLayout(c);
         banner.setOrientation(LinearLayout.VERTICAL);
-        banner.setBackground(NxGlass.card(c, 0xFF0E1629, NxTheme.withAlpha(NxTheme.ACCENT, 110), 20));
+        banner.setBackground(NxGlass.card(c, NxTheme.BG_ELEVATED, 0, 24));
         banner.setPadding(NxTheme.dp(c, 16), NxTheme.dp(c, 16), NxTheme.dp(c, 16), NxTheme.dp(c, 16));
 
         LinearLayout head = new LinearLayout(c);
@@ -109,9 +109,9 @@ public final class NxDriversScreen extends FrameLayout {
         card.setOrientation(LinearLayout.HORIZONTAL);
         card.setGravity(Gravity.CENTER_VERTICAL);
         card.setBackground(NxGlass.card(c,
-                d.selected ? 0xFF101D32 : NxTheme.BG_ELEVATED,
-                d.selected ? NxTheme.withAlpha(NxTheme.ACCENT, 170) : NxTheme.GLASS_STROKE,
-                16));
+                d.selected ? 0xFF1A2438 : NxTheme.BG_ELEVATED,
+                d.selected ? NxTheme.withAlpha(NxTheme.ACCENT, 130) : 0,
+                20));
         card.setPadding(NxTheme.dp(c, 14), NxTheme.dp(c, 13), NxTheme.dp(c, 12), NxTheme.dp(c, 13));
 
         // Active radio check

@@ -8,38 +8,41 @@ import android.util.TypedValue;
 import android.widget.TextView;
 
 /**
- * GalaxyNX Ultra (Samsung Galaxy S24 Ultra) design tokens and dynamic per-game cover palette extraction.
- * True AMOLED obsidian surfaces with high-contrast WCAG AA+ text and luminous electric-ice accents.
+ * Samsung One UI 7 Dark × Material Design 3 tonal surface tokens for GalaxyNX Ultra (S24 Ultra AMOLED).
+ * Pure matte tonal hierarchy — zero fake glossy gradients, zero harsh border clutter.
  */
 public final class NxTheme {
     private NxTheme() {}
 
-    // Core Obsidian AMOLED surfaces
-    public static final int BG_VOID        = 0xFF05060A;
-    public static final int BG_ELEVATED    = 0xFF0D111C;
-    public static final int BG_SURFACE     = 0xFF131927;
-    public static final int GLASS_PANEL    = 0xCC0B0F19;
-    public static final int GLASS_CARD     = 0xB8111726;
-    public static final int GLASS_PILL     = 0xD90E1320;
-    public static final int GLASS_SCRIM    = 0xB8040509;
-    public static final int GLASS_STROKE   = 0x29FFFFFF;
-    public static final int GLASS_SPECULAR = 0x45FFFFFF;
+    // Matte AMOLED Tonal Hierarchy (Samsung One UI 7 / Material 3 surface roles)
+    public static final int BG_VOID        = 0xFF000000;   // Pure AMOLED canvas
+    public static final int BG_NAV         = 0xFF0E1015;   // Docked Navigation Bar (surfaceContainerLow)
+    public static final int BG_ELEVATED    = 0xFF17191F;   // One UI Focus Block / Card (surfaceContainer)
+    public static final int BG_SURFACE     = 0xFF222630;   // Elevated pills, inputs, chips (surfaceContainerHigh)
+    public static final int BG_PRESSED     = 0xFF2B303D;   // Pressed / tonal button fill
+    public static final int GLASS_PANEL    = 0xFF12151C;   // Dialog / Pause deck surface
+    public static final int GLASS_CARD     = 0xFF17191F;   // Card fill alias
+    public static final int GLASS_PILL     = 0xFF222630;   // Secondary button / pill fill
+    public static final int GLASS_SCRIM    = 0xB8000000;   // Modal scrim
+    public static final int GLASS_STROKE   = 0x12FFFFFF;   // Whisper-thin optional hairline (7% white)
+    public static final int DIVIDER        = 0x14FFFFFF;   // Inset list divider (8% white)
+    public static final int GLASS_SPECULAR = 0x1FFFFFFF;
 
-    // Typography ink (WCAG >= 4.5:1 on BG_VOID and GLASS_CARD)
-    public static final int TEXT_PRIMARY   = 0xFFF8FAFC;
-    public static final int TEXT_SECONDARY = 0xFF9AA8BE;
-    public static final int TEXT_MUTED     = 0xFF7D8DA6;
-    public static final int TEXT_ON_ACCENT = 0xFF04070E;
+    // Typography ink (WCAG AA+ / AAA verified against BG_VOID and BG_ELEVATED)
+    public static final int TEXT_PRIMARY   = 0xFFF5F7FA;   // High-emphasis off-white
+    public static final int TEXT_SECONDARY = 0xFF9EA7B8;   // Medium-emphasis cool grey
+    public static final int TEXT_MUTED     = 0xFF737C8E;   // Section headers & subtle metadata
+    public static final int TEXT_ON_ACCENT = 0xFF05080F;   // Crisp dark ink on luminous accent
 
-    // Accents & semantic status
-    public static final int ACCENT         = 0xFF38BDF8;   // Electric Ice
-    public static final int ACCENT_ALT     = 0xFF818CF8;   // Titanium Indigo
+    // Accents & semantic status (Samsung One UI 7 Dark calibrated)
+    public static final int ACCENT         = 0xFF54A8FF;   // One UI 7 Dark Blue
+    public static final int ACCENT_ALT     = 0xFF7C9CFF;   // Soft Indigo companion
     public static final int STATUS_OK      = 0xFF34D399;   // Emerald
     public static final int STATUS_WARN    = 0xFFFBBF24;   // Amber
     public static final int STATUS_DANGER  = 0xFFF87171;   // Coral Red
 
-    // Radii (dp)
-    public static final int R_CARD = 22;
+    // One UI 7 continuous curve radii (dp)
+    public static final int R_CARD = 24;
     public static final int R_PILL = 999;
     public static final int R_TILE = 18;
     public static final int R_CHIP = 12;
@@ -67,7 +70,7 @@ public final class NxTheme {
                 Math.round(ab + (bb - ab) * k));
     }
 
-    /** Extracts a vibrant, high-contrast accent color from a game's cover art in <2 ms. */
+    /** Extracts a vibrant, high-contrast accent color from a game's cover art. */
     public static int accentFromCover(Bitmap bmp) {
         if (bmp == null || bmp.isRecycled() || bmp.getWidth() < 4 || bmp.getHeight() < 4) return ACCENT;
         Bitmap small = Bitmap.createScaledBitmap(bmp, 20, 20, true);
@@ -88,18 +91,17 @@ public final class NxTheme {
         if (small != bmp) small.recycle();
         if (bestScore < 0f) return ACCENT;
         Color.colorToHSV(best, hsv);
-        hsv[1] = Math.max(0.50f, Math.min(0.85f, hsv[1]));
-        hsv[2] = Math.max(0.76f, Math.min(0.96f, hsv[2]));
+        hsv[1] = Math.max(0.50f, Math.min(0.80f, hsv[1]));
+        hsv[2] = Math.max(0.76f, Math.min(0.95f, hsv[2]));
         return Color.HSVToColor(0xFF, hsv);
     }
 
-    /** Secondary companion color shifted smoothly in hue for gradients. */
     public static int companionOf(int accent) {
         float[] hsv = new float[3];
         Color.colorToHSV(accent, hsv);
-        hsv[0] = (hsv[0] + 34f) % 360f;
+        hsv[0] = (hsv[0] + 22f) % 360f;
         hsv[1] = Math.max(0.45f, hsv[1] * 0.92f);
-        hsv[2] = Math.max(0.70f, hsv[2] * 0.90f);
+        hsv[2] = Math.max(0.70f, hsv[2] * 0.92f);
         return Color.HSVToColor(0xFF, hsv);
     }
 

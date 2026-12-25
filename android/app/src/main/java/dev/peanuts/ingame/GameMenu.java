@@ -113,8 +113,8 @@ public final class GameMenu extends FrameLayout {
             }
         };
         deck.setOrientation(LinearLayout.VERTICAL);
-        deck.setBackground(NxGlass.card(c, 0xF00A0E18, 0x44FFFFFF, 24));
-        deck.setElevation(NxTheme.dpf(c, 24));
+        deck.setBackground(NxGlass.card(c, 0xF514171F, 0x16FFFFFF, 24));
+        deck.setElevation(NxTheme.dpf(c, 20));
         int p = NxTheme.dp(c, 16);
         deck.setPadding(p, NxTheme.dp(c, 14), p, NxTheme.dp(c, 14));
         deck.setClickable(true);

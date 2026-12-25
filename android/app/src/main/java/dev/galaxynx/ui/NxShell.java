@@ -56,6 +56,7 @@ public final class NxShell extends FrameLayout {
     private int currentAccent = NxTheme.ACCENT;
 
     private final LinearLayout[] navItems = new LinearLayout[4];
+    private final FrameLayout[] navIconPills = new FrameLayout[4];
     private final ImageView[] navIcons = new ImageView[4];
     private final TextView[] navLabels = new TextView[4];
     private View navBadge;
@@ -71,9 +72,9 @@ public final class NxShell extends FrameLayout {
 
         contentHost = new FrameLayout(c);
         navHairline = new View(c);
-        navHairline.setBackgroundColor(0x1EFFFFFF);
+        navHairline.setBackgroundColor(NxTheme.DIVIDER);
         navContainer = new LinearLayout(c);
-        navContainer.setBackgroundColor(0xFF0A0E17);
+        navContainer.setBackgroundColor(NxTheme.BG_NAV);
 
         modalHost = new FrameLayout(c);
         modalHost.setVisibility(GONE);
@@ -302,46 +303,48 @@ public final class NxShell extends FrameLayout {
             LinearLayout item = new LinearLayout(c);
             item.setOrientation(LinearLayout.VERTICAL);
             item.setGravity(Gravity.CENTER);
-            int padH = NxTheme.dp(c, landscape ? 6 : 4);
+            int padH = NxTheme.dp(c, 4);
             int padV = NxTheme.dp(c, landscape ? 10 : 8);
             item.setPadding(padH, padV, padH, padV);
+            item.setBackground(NxGlass.pillButton(c, 0, 0, 14));
 
-            FrameLayout iconBox = new FrameLayout(c);
+            // Material 3 Active Pill sits cleanly behind the ICON ONLY (56x30dp capsule, zero border!)
+            FrameLayout pillBox = new FrameLayout(c);
             ImageView iv = NxIcons.view(c, TAB_ICONS[i], NxTheme.TEXT_SECONDARY, 20);
-            iconBox.addView(iv, new LayoutParams(NxTheme.dp(c, 20), NxTheme.dp(c, 20), Gravity.CENTER));
+            pillBox.addView(iv, new LayoutParams(NxTheme.dp(c, 20), NxTheme.dp(c, 20), Gravity.CENTER));
             if (i == TAB_BUILDS) {
                 View dot = new View(c);
                 dot.setBackground(NxGlass.round(c, NxTheme.STATUS_OK, 0, 999));
                 dot.setVisibility(buildsScreen.hasActiveJob() ? VISIBLE : GONE);
-                int dsz = NxTheme.dp(c, 8);
-                iconBox.addView(dot, new LayoutParams(dsz, dsz, Gravity.TOP | Gravity.END));
+                int dsz = NxTheme.dp(c, 7);
+                LayoutParams dlp = new LayoutParams(dsz, dsz, Gravity.TOP | Gravity.END);
+                dlp.topMargin = NxTheme.dp(c, 4);
+                dlp.rightMargin = NxTheme.dp(c, 12);
+                pillBox.addView(dot, dlp);
                 navBadge = dot;
             }
-            item.addView(iconBox, new LinearLayout.LayoutParams(NxTheme.dp(c, 28), NxTheme.dp(c, 24)));
+            item.addView(pillBox, new LinearLayout.LayoutParams(NxTheme.dp(c, 56), NxTheme.dp(c, 30)));
 
-            TextView tv = NxTheme.label(c, TAB_NAMES[i], landscape ? 10f : 11f, NxTheme.TEXT_SECONDARY, 700);
+            TextView tv = NxTheme.label(c, TAB_NAMES[i], landscape ? 10.5f : 11.5f, NxTheme.TEXT_SECONDARY, 500);
             tv.setSingleLine(true);
             tv.setEllipsize(TextUtils.TruncateAt.END);
             tv.setGravity(Gravity.CENTER);
             LinearLayout.LayoutParams tlp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-            tlp.topMargin = NxTheme.dp(c, 3);
+            tlp.topMargin = NxTheme.dp(c, 4);
             item.addView(tv, tlp);
 
-            NxGlass.interactive(item, NxTheme.ACCENT);
+            NxGlass.listRowInteractive(item);
             item.setOnClickListener(v -> selectTab(idx));
 
             navItems[i] = item;
+            navIconPills[i] = pillBox;
             navIcons[i] = iv;
             navLabels[i] = tv;
 
             LinearLayout.LayoutParams ilp = landscape
-                    ? new LinearLayout.LayoutParams(NxTheme.dp(c, 74), ViewGroup.LayoutParams.WRAP_CONTENT)
+                    ? new LinearLayout.LayoutParams(NxTheme.dp(c, 76), ViewGroup.LayoutParams.WRAP_CONTENT)
                     : new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f);
             if (landscape && i > 0) ilp.topMargin = NxTheme.dp(c, 6);
-            if (!landscape) {
-                ilp.leftMargin = NxTheme.dp(c, 3);
-                ilp.rightMargin = NxTheme.dp(c, 3);
-            }
             navContainer.addView(item, ilp);
         }
 
@@ -352,14 +355,15 @@ public final class NxShell extends FrameLayout {
     private void styleNavSelection() {
         Context c = getContext();
         for (int i = 0; i < 4; i++) {
-            if (navItems[i] == null) continue;
+            if (navIconPills[i] == null) continue;
             boolean sel = i == activeTab;
-            int col = sel ? currentAccent : NxTheme.TEXT_SECONDARY;
-            navItems[i].setBackground(sel
-                    ? NxGlass.round(c, NxTheme.withAlpha(currentAccent, 30), NxTheme.withAlpha(currentAccent, 90), 14)
+            int col = sel ? NxTheme.ACCENT : NxTheme.TEXT_SECONDARY;
+            navIconPills[i].setBackground(sel
+                    ? NxGlass.round(c, NxTheme.withAlpha(NxTheme.ACCENT, 34), 0, 999)
                     : null);
             navIcons[i].setImageDrawable(NxIcons.drawable(c, TAB_ICONS[i], col));
             navLabels[i].setTextColor(sel ? NxTheme.TEXT_PRIMARY : NxTheme.TEXT_SECONDARY);
+            navLabels[i].setTypeface(android.graphics.Typeface.create(android.graphics.Typeface.SANS_SERIF, sel ? 600 : 500, false));
         }
     }
 

@@ -183,7 +183,7 @@ public final class NxSetupOverlay extends FrameLayout {
 
         LinearLayout card = new LinearLayout(c);
         card.setOrientation(LinearLayout.VERTICAL);
-        card.setBackground(NxGlass.card(c, NxTheme.BG_ELEVATED, NxTheme.GLASS_STROKE, 22));
+        card.setBackground(NxGlass.card(c, NxTheme.BG_ELEVATED, 0, 24));
         card.setPadding(NxTheme.dp(c, 20), NxTheme.dp(c, 22), NxTheme.dp(c, 20), NxTheme.dp(c, 20));
 
         if (step == 0) buildAccessStep(c, card, st);

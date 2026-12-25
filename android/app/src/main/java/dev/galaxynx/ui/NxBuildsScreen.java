@@ -128,7 +128,7 @@ public final class NxBuildsScreen extends FrameLayout {
             LinearLayout idle = new LinearLayout(c);
             idle.setOrientation(LinearLayout.VERTICAL);
             idle.setGravity(Gravity.CENTER_HORIZONTAL);
-            idle.setBackground(NxGlass.card(c, NxTheme.BG_ELEVATED, NxTheme.GLASS_STROKE, 20));
+            idle.setBackground(NxGlass.card(c, NxTheme.BG_ELEVATED, 0, 24));
             idle.setPadding(NxTheme.dp(c, 20), NxTheme.dp(c, 24), NxTheme.dp(c, 20), NxTheme.dp(c, 22));
             LinearLayout.LayoutParams ilp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
             ilp.topMargin = NxTheme.dp(c, 14);
@@ -196,7 +196,7 @@ public final class NxBuildsScreen extends FrameLayout {
     private View buildActiveHeroCard(Context c, NxModels.BuildJob job) {
         LinearLayout card = new LinearLayout(c);
         card.setOrientation(LinearLayout.VERTICAL);
-        card.setBackground(NxGlass.card(c, NxTheme.BG_ELEVATED, NxTheme.GLASS_STROKE, 20));
+        card.setBackground(NxGlass.card(c, NxTheme.BG_ELEVATED, 0, 24));
         card.setPadding(NxTheme.dp(c, 16), NxTheme.dp(c, 16), NxTheme.dp(c, 16), NxTheme.dp(c, 16));
         LinearLayout.LayoutParams clp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
         clp.topMargin = NxTheme.dp(c, 14);
