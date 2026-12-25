@@ -94,7 +94,7 @@ static void wimg_free(void *p) { wimg *w = p; vk.vkDestroyImageView(V.dev, w->vi
 static void wimg_retire(wimg *w) {
     if (!w->img) return;
     wimg *o = malloc(sizeof *o);
-    if (o) { *o = *w; vka_after(vka_recorded_fence(), wimg_free, o); }
+    if (o) { *o = *w; vka_after(vka_fence_last() + 1, wimg_free, o); }
     else { vka_queue_idle(); if (w->view) vk.vkDestroyImageView(V.dev, w->view, NULL); vk.vkDestroyImage(V.dev, w->img, NULL); if (w->mem) vk.vkFreeMemory(V.dev, w->mem, NULL); }
     memset(w, 0, sizeof *w);
 }

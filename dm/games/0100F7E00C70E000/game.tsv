@@ -62,8 +62,7 @@ shader_note	Hogwarts Legacy shaders
 fps_limit_present	1
 # PEANUTS: Game owned (its own 30 fps, interval 2) until the player picks a limit. Since 0.1.8 fps_limit_present puts the game on the frame limit list, whose default is Game owned; this row is a safety net. In 0.1.7 the launcher passed the main screen's cap of 60 and FPSLocker interval 1 with no limit, an uncapped 24-37 fps that heated a Galaxy S24 Ultra into its GPU throttle (2026-11-24)
 fps_owned_default	1
-# PEANUTS: the thermal cap on Android (opt-in): a frame limit above 30 holds 30 while the phone is severe or worse (README, Frame rate)
-thermal_cap	1
+# S24U: thermal_cap disabled by default so 60 fps is not forcibly clamped to 30 fps at Samsung thermal 3 (set DM_THERMAL_CAP=1 in Extra environment to re-enable)
 # S24U: UE4 FGPUSkinCache & light grid bind >1,600 aligned read-only texel buffers per frame; viewing aligned buffers in place avoids 200+ vkCreateBufferView/CPU copies and mprotect write-fault stalls per frame (restores v0.1.11 performance; DM_VK_TBUF_COPY overrides)
 tbuf_copy	off
 fpslocker	0c00fc37b0610fbdb2cf73aed0cc73e7	frame_ms_f32	0xa42c688/0x0	2	0

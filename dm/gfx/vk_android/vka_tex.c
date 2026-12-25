@@ -300,8 +300,7 @@ static inline void im_unhold_locked(vka_img *im) {
     if (!im) return;
     if (im->holds > 0) im->holds--;
     if (!im->holds && im->zold) {
-        uint64_t cf = vka_cur_fence();
-        vka_after(cf ? cf : vka_fence_last(), img_destroy, im->zold);
+        vka_after(vka_fence_last() + 1, img_destroy, im->zold);
         im->zold = NULL;
     }
 }
@@ -1762,7 +1761,7 @@ static int img_rebase(vka_img *im, uint32_t base, VkCommandBuffer cb) {
     im->rs = n->rs; im->va = n->va; im->rs_tw = n->rs_tw; im->rs_th = n->rs_th; im->bfloor = n->bfloor; im->bneed = n->bneed; im->dcap = n->dcap;   // (old's address space, still counted, goes back
                                                                                                                            // at its img_destroy: a finer start is tried again once enough is free)
     free(n);
-    vka_after(vka_recorded_fence(), img_destroy, old);
+    vka_after(vka_fence_last() + 1, img_destroy, old);
     atomic_fetch_add_explicit(&g_tgen, 1, memory_order_release);   // PEANUTS: the old views go with old (img_destroy above): the recording memo must not hand them out again
     vka_img_barrier(cb, im->img, im->aspect, VK_IMAGE_LAYOUT_UNDEFINED, VK_IMAGE_LAYOUT_GENERAL);
     unsigned nid = redirty_ids(im);
@@ -1884,7 +1883,7 @@ static int img_own(vka_img *im, VkCommandBuffer cb) {   // caller holds g_tmu; 1
     im->img = n->img; im->m = n->m; im->views = NULL; im->usage = n->usage; im->bytes = n->bytes; im->fl = n->fl;
     n->img = oi; n->m = om; n->views = ov; n->bytes = 0;
     if (im->holds) { n->zold = im->zold; im->zold = n; }   // (a holder may read im->img unlocked: the old image stays until it lets go, vka_tex_drop)
-    else vka_after(vka_recorded_fence(), img_destroy, n);   // (after the submission being recorded, which may hold commands that read it)
+    else vka_after(vka_fence_last() + 1, img_destroy, n);   // (after the submission being recorded, which may hold commands that read it)
     atomic_fetch_add_explicit(&g_tgen, 1, memory_order_release);
     unsigned nid = redirty_ids(im);
     vka_imem_zowned();
@@ -2088,7 +2087,7 @@ static int soft_harden(vka_img *im, VkCommandBuffer cb, const char *why) {
     im->cflags = n->cflags; im->nvf = n->nvf; memcpy(im->vf, n->vf, sizeof im->vf); im->fl = n->fl; im->pool_fit = n->pool_fit;   // (the new image's format list, as img_storage_upgrade takes it)
     n->img = oi; n->m = om; n->views = ov; n->bytes = 0; g_img_bytes -= ob;
     if (im->holds) { n->zold = im->zold; im->zold = n; }   // (a holder may read im->img unlocked: the old image stays until it lets go, vka_tex_drop)
-    else vka_after(vka_recorded_fence(), img_destroy, n);   // (after the submission being recorded, which may hold commands that read it)
+    else vka_after(vka_fence_last() + 1, img_destroy, n);   // (after the submission being recorded, which may hold commands that read it)
     im->soft = 0; g_soft_n--; g_soft_bytes -= im->soft_saved; g_soft_whole++;
     atomic_fetch_add_explicit(&g_tgen, 1, memory_order_release);
     unsigned nid = redirty_ids(im);
@@ -4071,7 +4070,7 @@ static VkSampler sampler_of(const samp_par *p) {
     if ((uint32_t)g_nsamp >= limit && g_samp_cap) {
         uint32_t vic = UINT32_MAX; uint64_t oldest = UINT64_MAX;
         for (uint32_t i = 0; i < g_samp_cap; i++) if (g_samp[i].used == 1 && g_samp[i].last < oldest) { oldest = g_samp[i].last; vic = i; }
-        if (vic != UINT32_MAX) { vka_after(vka_recorded_fence(), samp_destroy, (void *)g_samp[vic].s); g_samp[vic].used = 2; g_samp[vic].s = VK_NULL_HANDLE; g_nsamp--; }
+        if (vic != UINT32_MAX) { vka_after(vka_fence_last() + 1, samp_destroy, (void *)g_samp[vic].s); g_samp[vic].used = 2; g_samp[vic].s = VK_NULL_HANDLE; g_nsamp--; }
     }
     if ((uint32_t)g_nsamp >= V.props.limits.maxSamplerAllocationCount) { VRED_ONCE("guest sampler cache reached the device sampler limit (%u)", V.props.limits.maxSamplerAllocationCount); return VK_NULL_HANDLE; }
     VkSamplerCreateInfo ci = {VK_STRUCTURE_TYPE_SAMPLER_CREATE_INFO, .magFilter = magf, .minFilter = minf, .mipmapMode = mipm,
@@ -4229,7 +4228,7 @@ static int img_swap_in(vka_img *im, vka_img *n, VkCommandBuffer cb) {
     im->img = n->img; im->m = n->m; im->views = NULL; im->usage = n->usage; im->cflags = n->cflags; im->nvf = n->nvf; memcpy(im->vf, n->vf, sizeof im->vf); im->bytes = n->bytes; im->fl = n->fl;   // (the new image's list whole: its learned formats too, need among them)
     n->img = oi; n->m = od; n->views = ov; n->bytes = ob; g_img_bytes -= ob;
     if (im->holds) { n->zold = im->zold; im->zold = n; }
-    else vka_after(vka_recorded_fence(), img_destroy, n);
+    else vka_after(vka_fence_last() + 1, img_destroy, n);
     // Views made of the old image are gone with it: the recording memo (g_tgen) and the registered pool slots that name the image are made again
     atomic_fetch_add_explicit(&g_tgen, 1, memory_order_release);
     int named = (int)redirty_ids(im);   // PEANUTS(upstream-candidate)
@@ -4876,7 +4875,7 @@ VkImageView vka_tex_alias_copy(int id, VkCommandBuffer cb, uint8_t dim, uint32_t
         }
         if (old.view || old.img) {
             csa_res *ev = malloc(sizeof *ev);
-            if (ev) { *ev = old; vka_after(vka_recorded_fence(), csa_free, ev); }
+            if (ev) { *ev = old; vka_after(vka_fence_last() + 1, csa_free, ev); }
             else {
                 vka_queue_idle();
                 if (old.view) vk.vkDestroyImageView(V.dev, old.view, NULL);

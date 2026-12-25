@@ -33,8 +33,9 @@ class Plan(unittest.TestCase):
     def test_only_with_the_memory_for_both(self):
         self.assertEqual(self.out['16gb'], 'true')
         self.assertEqual(self.out['16gb_on'], 'true')
+        self.assertEqual(self.out['11gb_4_workers'], 'true', 'S24U 12 GB (~11 GB usable) with 4+ workers runs rewrite beside')
         self.assertEqual(self.out['total_unknown'], 'true', 'the workers decide when the total is not known')
-        for k in ('12gb', '11gb_4_workers', '8gb', 'killed_before'):
+        for k in ('12gb', '8gb', 'killed_before'):
             self.assertEqual(self.out[k], 'false', k)
 
     def test_never_for_the_check_the_fake_engine_or_without_python(self):

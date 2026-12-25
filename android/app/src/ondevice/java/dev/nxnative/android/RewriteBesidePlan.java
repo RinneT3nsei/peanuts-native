@@ -23,8 +23,8 @@ final class RewriteBesidePlan {
     /** The workers BuildMemory gives a phone of 14 GB and more on the Thor's cores: fewer means less memory, where one step at a time stays */
     static final int MIN_WORKERS = 4;
 
-    /** The phone's total memory (MemTotal, MB) from which BuildMemory's plan is the full one (14 GB and more); 0 or less: not known, the workers decide */
-    static final long MIN_TOTAL_MB = 14000;
+    /** Galaxy S24 Ultra (12 GB / ~11,085 MB MemTotal): allow parallel rewrite beside split+shaders when 4+ workers fit; PackService.besideFailed retries alone on OOM */
+    static final long MIN_TOTAL_MB = 10000;
 
     /** How the worker runs the tool: sys.argv without the -c, the tool's folder first on the path (as pack_android.py REWRITE_BOOT) */
     static final String BOOT = "import runpy, sys\n"

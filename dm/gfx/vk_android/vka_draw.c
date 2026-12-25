@@ -419,13 +419,13 @@ static void fb_evict(void) {   // evict the oldest half of imageless framebuffer
     uint64_t cut = g_fbseq > FB_MAX / 2 ? g_fbseq - FB_MAX / 2 : 0;
     uint32_t dropped = 0;
     for (uint32_t i = 0; i < g_fbcap; i++) if (g_fbc[i].used == 1 && g_fbc[i].last <= cut) {
-        vka_after(vka_recorded_fence(), fb_destroy, (void *)g_fbc[i].fb);
+        vka_after(vka_fence_last() + 1, fb_destroy, (void *)g_fbc[i].fb);
         g_fbc[i].fb = VK_NULL_HANDLE; g_fbc[i].used = 2; g_fbn--; dropped++;
     }
     if (!dropped) {
         uint32_t vic = UINT32_MAX; uint64_t oldest = UINT64_MAX;
         for (uint32_t i = 0; i < g_fbcap; i++) if (g_fbc[i].used == 1 && g_fbc[i].last < oldest) { oldest = g_fbc[i].last; vic = i; }
-        if (vic != UINT32_MAX) { vka_after(vka_recorded_fence(), fb_destroy, (void *)g_fbc[vic].fb); g_fbc[vic].fb = VK_NULL_HANDLE; g_fbc[vic].used = 2; g_fbn--; }
+        if (vic != UINT32_MAX) { vka_after(vka_fence_last() + 1, fb_destroy, (void *)g_fbc[vic].fb); g_fbc[vic].fb = VK_NULL_HANDLE; g_fbc[vic].used = 2; g_fbn--; }
     }
 }
 static VkFramebuffer fb_obtain(const fbkey *k) {   // (the recording thread only)
@@ -1865,7 +1865,7 @@ static VkBufferView tbuf_view(const vka_shader *sh, int tid, const vka_res *r, i
             if (!vk.vkCreateBufferView(V.dev, &ci, NULL, &v)) {
                 if (!g_tbuf_gcopy) vka_barrier(g_cb);
                 VkBufferCopy c = {o, sp.off, n}; vk.vkCmdCopyBuffer(g_cb, b, sp.buf, 1, &c); g_tbuf_gcopy = 1;
-                vka_after(vka_recorded_fence(), tbv_destroy, (void *)(uintptr_t)v); return v; }
+                vka_after(vka_fence_last() + 1, tbv_destroy, (void *)(uintptr_t)v); return v; }
         }
         path = VKTB_CPU;   // no scratch memory or no view: the CPU's copy, as before
     }
@@ -1877,7 +1877,7 @@ static VkBufferView tbuf_view(const vka_shader *sh, int tid, const vka_res *r, i
         // binding was hundreds of MB of fresh scratch a frame (69,000 minor page faults), the replay's recording 72 ms a frame and the game at 13-14 fps after a spell; with
         // DM_VK_TBUF_COPY=0 7.8 ms and 30 fps. The bytes are the CPU's at the first binding of the submission instead of at each binding: the GPU, which runs the
         // submission after it is recorded, would have seen one state of them for all its draws on the console too
-        uint64_t fence = vka_recorded_fence();
+        uint64_t fence = vka_fence_last() + 1;
         // PEANUTS begin: linear probing over g_tbc[TBC_CAP], stamped by g_tbc_sub so resets are O(1) and stale entries after a GPU write are updated in place
         uint32_t ch = (uint32_t)(((addr ^ (n << 20) ^ ((uint64_t)f << 44)) * 0x9e3779b97f4a7c15ull) >> 54) & TBC_MASK;
         tbc_ent *slot = NULL; int replace = 0;
@@ -1917,7 +1917,7 @@ static VkBufferView tbuf_view(const vka_shader *sh, int tid, const vka_res *r, i
     // view: every texel buffer bound after that read as empty until the next generation (Hogwarts Legacy's forward lighting and GPU scene data, a burst of wrong surfaces).
     // A binding this function gives no view now takes vka_tbuf_view's (bind_sets), which views the texture in place in its own format where it can: not the class the
     // module declares, and nothing for an offset the device cannot view, so the table is still kept from filling
-    if (gen != g_tbv_gen || g_tbv_n >= TBV_MAX) { g_tbv_restarts += gen == g_tbv_gen; for (unsigned i = 0; i < TBV_CAP; i++) if (g_tbv[i].v) vka_after(vka_recorded_fence(), tbv_destroy, (void *)(uintptr_t)g_tbv[i].v);   // PEANUTS: TBV_CAP/TBV_MAX
+    if (gen != g_tbv_gen || g_tbv_n >= TBV_MAX) { g_tbv_restarts += gen == g_tbv_gen; for (unsigned i = 0; i < TBV_CAP; i++) if (g_tbv[i].v) vka_after(vka_fence_last() + 1, tbv_destroy, (void *)(uintptr_t)g_tbv[i].v);   // PEANUTS: TBV_CAP/TBV_MAX
         memset(g_tbv, 0, sizeof g_tbv); g_tbv_gen = gen; g_tbv_n = 0; }
     uint32_t h = (uint32_t)((((uintptr_t)b ^ (o * 0x9e3779b97f4a7c15ull) ^ (bytes << 7) ^ ((uint64_t)f << 40)) * 0x9e3779b97f4a7c15ull) >> 53) & TBV_MASK;   // PEANUTS: TBV_MASK
     for (uint32_t n = 0; n < TBV_CAP; n++, h = (h + 1) & TBV_MASK) {
@@ -3986,7 +3986,7 @@ static int nf_mid(uint32_t w, uint32_t h) {   // the intermediate image for RCAS
     if (g_nf.mid && g_nf.mw == w && g_nf.mh == h) return 1;
     if (g_nf.mid) {
         VkImage *a = malloc(3 * sizeof *a);
-        if (a) { a[0] = g_nf.mid; a[1] = (VkImage)(uintptr_t)g_nf.mv; a[2] = (VkImage)(uintptr_t)g_nf.mem; vka_after(vka_recorded_fence(), nf_mid_free, a); }
+        if (a) { a[0] = g_nf.mid; a[1] = (VkImage)(uintptr_t)g_nf.mv; a[2] = (VkImage)(uintptr_t)g_nf.mem; vka_after(vka_fence_last() + 1, nf_mid_free, a); }
         else { vka_queue_idle(); if (g_nf.mv) vk.vkDestroyImageView(V.dev, g_nf.mv, NULL); vk.vkDestroyImage(V.dev, g_nf.mid, NULL); if (g_nf.mem) vk.vkFreeMemory(V.dev, g_nf.mem, NULL); }
     }
     g_nf.mid = VK_NULL_HANDLE; g_nf.mv = VK_NULL_HANDLE; g_nf.mem = VK_NULL_HANDLE; g_nf.mw = g_nf.mh = 0;
