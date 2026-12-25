@@ -399,17 +399,26 @@ public final class StartCover extends FrameLayout implements Choreographer.Frame
         return BitmapFactory.decodeFile(f.getPath(), o);
     }
 
-    /** The app's peanut, closed (PeanutArt, as PrepareCover draws it before its count goes up) */
+    /** GalaxyNX Ultra luminous NX monogram badge (replaces legacy PeanutArt shell). */
     private static final class Shell extends View {
-        private final PeanutArt art = new PeanutArt();
-        Shell(Context c) { super(c); setLayerType(LAYER_TYPE_SOFTWARE, null); }
+        private final android.graphics.Paint ring = new android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG);
+        private final android.graphics.Paint text = new android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG);
+
+        Shell(Context c) {
+            super(c);
+            ring.setStyle(android.graphics.Paint.Style.STROKE);
+            ring.setColor(dev.galaxynx.ui.NxTheme.ACCENT);
+            text.setColor(dev.galaxynx.ui.NxTheme.TEXT_PRIMARY);
+            text.setTextAlign(android.graphics.Paint.Align.CENTER);
+            text.setTypeface(android.graphics.Typeface.create(android.graphics.Typeface.SANS_SERIF, 800, false));
+        }
+
         @Override protected void onDraw(Canvas c) {
-            float s = Math.min(getWidth(), getHeight()) / 108f * 1.16f;
-            c.save();
-            c.translate(getWidth() / 2f - 54 * s, getHeight() / 2f - 55 * s);
-            c.scale(s, s);
-            art.draw(c, 0f, 0f, 0f, 255);
-            c.restore();
+            float w = getWidth(), h = getHeight(), r = Math.min(w, h) * 0.38f;
+            ring.setStrokeWidth(Math.max(5f, Math.min(w, h) * 0.06f));
+            c.drawCircle(w * 0.5f, h * 0.5f, r, ring);
+            text.setTextSize(Math.min(w, h) * 0.30f);
+            c.drawText("NX", w * 0.5f, h * 0.5f - (text.descent() + text.ascent()) * 0.5f, text);
         }
     }
 }

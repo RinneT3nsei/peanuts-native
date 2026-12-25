@@ -75,11 +75,11 @@ public final class InGamePanel {
         String id = String.valueOf(a.getIntent().getStringExtra("title_id")), name = a.getIntent().getStringExtra("name");
         menu.game(name, null, dev.peanuts.Companion::startedAt);   // read when the menu opens: Companion.start comes after attach
         List<GameMenu.Item> rows = new ArrayList<>();
-        rows.add(new GameMenu.Item("play", "Back to the game", false, () -> menu.close(null)));
-        rows.add(new GameMenu.Item("pause", "Pause the game", false, () -> menu.close(() -> { if (a instanceof GameActivity) ((GameActivity) a).pause(); })));
+        rows.add(new GameMenu.Item("play", "Вернуться в игру", false, () -> menu.close(null)));
+        rows.add(new GameMenu.Item("pause", "Пауза", false, () -> menu.close(() -> { if (a instanceof GameActivity) ((GameActivity) a).pause(); })));
         // PEANUTS: the game's companion over the game, on a device with one screen (dev.peanuts.Companion.inMenu, #1013). The row says why when it cannot open
         if (dev.peanuts.Companion.inMenu(a)) {
-            companionRow = new GameMenu.Item("display", "Companion", false, () -> {
+            companionRow = new GameMenu.Item("display", "Компаньон", false, () -> {
                 String why = dev.peanuts.Companion.notHere(a);
                 companionRow.value(why, "Did not load".equals(why));   // on the TV or still loading is no fault
                 if (why != null) return;
@@ -89,7 +89,7 @@ public final class InGamePanel {
             });
             rows.add(companionRow);
             // PEANUTS: Arrange screens, where the game and the companion sit while they share the screen (dev.peanuts.CompanionBeside, with a controller)
-            arrangeRow = new GameMenu.Item("panel", "Arrange screens", false, () -> {
+            arrangeRow = new GameMenu.Item("panel", "Расположение экранов", false, () -> {
                 String why = dev.peanuts.CompanionBeside.notArrangeable(a);
                 arrangeRow.value(why, false);
                 if (why != null) return;
@@ -99,25 +99,25 @@ public final class InGamePanel {
             });
             rows.add(arrangeRow);
         }
-        quickRow = new GameMenu.Item("panel", "Quick menu", true, () -> quick(a, true, padOpened));
+        quickRow = new GameMenu.Item("panel", "Быстрое меню", true, () -> quick(a, true, padOpened));
         rows.add(quickRow);
         int qk = dev.peanuts.PeanutsPrefs.quickKey(a);
         if (qk != 0) quickRow.value(dev.peanuts.ui.QuickButton.name(qk), false);   // the player's own button for it
-        backupRow = new GameMenu.Item("save-up", "Back up the save", false, () -> backup(a));
+        backupRow = new GameMenu.Item("save-up", "Бэкап сейва", false, () -> backup(a));
         rows.add(backupRow);
         // The game's players as tabs, Settings' Button mapping under each controller's; a change applies when the game is back on screen. The menu closes
         // first, as for the other pages, and the return does not pause the game (GameActivity.controllersOpened). Not in a local room: the page over the game
         // would stop this device's game while the others play on
-        controllersRow = new GameMenu.Item("controller", "Controllers", true, () -> {
-            if (dev.peanuts.local.LocalStart.active()) { controllersRow.value("Not in a local room", false); return; }
+        controllersRow = new GameMenu.Item("controller", "Контроллеры", true, () -> {
+            if (dev.peanuts.local.LocalStart.active()) { controllersRow.value("Недоступно в локальной комнате", false); return; }
             menu.close(() -> {
                 if (a instanceof GameActivity) ((GameActivity) a).controllersOpened();
                 dev.peanuts.controllers.ControllersActivity.open(a, a instanceof GameActivity ? ((GameActivity) a).playerDevices() : null, game(a) == null ? null : game(a).titleId);
             });
         });
         rows.add(controllersRow);
-        rows.add(new GameMenu.Item("log", "Share log", false, () -> menu.close(() -> shareLog(a, id, name))));
-        GameMenu.Item stop = new GameMenu.Item("stop", "Stop the game", false, () -> {
+        rows.add(new GameMenu.Item("log", "Поделиться логом", false, () -> menu.close(() -> shareLog(a, id, name))));
+        GameMenu.Item stop = new GameMenu.Item("stop", "Выйти из игры", false, () -> {
             Native.note("stopped by the user");
             ExitWatch.stopped();
             dev.peanuts.online.OnlineBeat.end(a);   // PEANUTS: the kill skips onDestroy, so the online start's end goes to Nextendo here

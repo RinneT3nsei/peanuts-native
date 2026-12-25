@@ -14,8 +14,8 @@ import android.graphics.drawable.Drawable;
  * The table has the same background with firmer corners ({@code radius} px; negative: round ends).
  */
 final class PillBg extends Drawable {
-    /** Look.SHEET at about 90 %, Look.HAIRLINE */
-    private static final int FILL = (dev.peanuts.ingame.Look.SHEET & 0xFFFFFF) | 0xE6000000, EDGE = dev.peanuts.ingame.Look.HAIRLINE;
+    /** GalaxyNX Ultra Obsidian glass capsule with subtle electric-ice border */
+    private static final int FILL = 0xE6090D16, EDGE = 0x5538BDF8;
 
     private final Paint fill = new Paint(Paint.ANTI_ALIAS_FLAG), line = new Paint(Paint.ANTI_ALIAS_FLAG);
     private int alpha = 255;

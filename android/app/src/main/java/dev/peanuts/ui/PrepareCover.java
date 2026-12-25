@@ -86,17 +86,17 @@ public final class PrepareCover extends FrameLayout {
         LinearLayout.LayoutParams bp = new LinearLayout.LayoutParams(PUi.dp(a, 340), -2);
         bp.topMargin = PUi.dp(a, 16);
         col.addView(bar, bp);
-        count = PUi.text(a, "Preparing shaders", 15, R.color.bn_text, 500);
+        count = PUi.text(a, "Подготовка шейдеров", 15, R.color.bn_text, 600);
         count.setGravity(Gravity.CENTER);
         LinearLayout.LayoutParams cp = new LinearLayout.LayoutParams(-2, -2);
         cp.topMargin = PUi.dp(a, 10);
         col.addView(count, cp);
-        TextView drv = PUi.text(a, driver == null ? "For the system's graphics driver" : "For the graphics driver " + driver, 14, R.color.bn_text_2, 500);
+        TextView drv = PUi.text(a, driver == null ? "Системный драйвер Adreno 750" : "Драйвер GPU: " + driver, 14, R.color.bn_text_2, 500);
         drv.setGravity(Gravity.CENTER);
         LinearLayout.LayoutParams dp = new LinearLayout.LayoutParams(-2, -2);
         dp.topMargin = PUi.dp(a, 6);
         col.addView(drv, dp);
-        TextView once = PUi.small(a, "This happens once for each graphics driver. After that the game starts right away.");
+        TextView once = PUi.small(a, "Выполняется один раз для этого драйвера. Далее игра будет запускаться мгновенно.");
         once.setGravity(Gravity.CENTER);
         LinearLayout.LayoutParams op = new LinearLayout.LayoutParams(-2, -2);
         op.topMargin = PUi.dp(a, 14);
@@ -108,15 +108,15 @@ public final class PrepareCover extends FrameLayout {
         LinearLayout actions = new LinearLayout(a);
         actions.setOrientation(LinearLayout.HORIZONTAL);
         final View[] play = new View[1];
-        play[0] = Library.headerAction(a, R.drawable.ic_play, "Play anyway", "Play anyway: start the game now and prepare the rest next time", null, v -> {
+        play[0] = Library.headerAction(a, R.drawable.ic_play, "Запустить сейчас", "Запустить игру сейчас, оставшиеся шейдеры докомпилируются позже", null, v -> {
             if (skipped) return;
             skipped = true;
             play[0].setAlpha(0.4f);
-            count.setText("Finishing the shader in progress, then the game starts");   // (a large one can take most of a minute)
+            count.setText("Завершение текущего шейдера, затем запуск игры…");
             playAnyway.run();
         });
         actions.addView(play[0], PUi.wrap());
-        View shut = Library.headerAction(a, R.drawable.ic_close, "Close", "Close: leave the game. Shaders prepared up to the last half minute are kept", null, v -> { if (closed) return; closed = true; close.run(); });
+        View shut = Library.headerAction(a, R.drawable.ic_close, "Закрыть", "Выйти из игры. Подготовленные шейдеры сохранятся", null, v -> { if (closed) return; closed = true; close.run(); });
         LinearLayout.LayoutParams sp = PUi.wrap();
         sp.leftMargin = PUi.dp(a, 14);
         actions.addView(shut, sp);
@@ -131,7 +131,7 @@ public final class PrepareCover extends FrameLayout {
         if (done > total) done = total;
         bar.setMax(total);
         bar.setProgress(done);
-        count.setText(PUi.joined("Preparing shaders", String.format(Locale.US, "%,d of %,d", done, total), (int) (100L * done / total) + "%"));
+        count.setText(PUi.joined("Подготовка шейдеров", String.format(Locale.US, "%,d / %,d", done, total), (int) (100L * done / total) + "%"));
         peanut.open(done / (float) total);
     }
 
@@ -150,20 +150,26 @@ public final class PrepareCover extends FrameLayout {
         return BitmapFactory.decodeFile(f.getPath(), o);
     }
 
-    /**
-     * The app's peanut (PeanutArt: the shell of res/drawable/ic_banana.xml of the peanuts source set, 108 units across) split along its seam: a crack runs down it
-     * over the first two fifths of the progress, then the halves swing apart about the foot and show the two kernels. It rocks a little all the while, so the
-     * screen is seen to be alive between two counts (still when the system's animations are off).
-     */
+    /** GalaxyNX Ultra glowing Electric-Ice circular progress badge (replaces legacy cracking peanut). */
     private static final class Peanut extends View {
-        private final PeanutArt art = new PeanutArt();
-        private float open, shown;   // the progress asked for, and the one drawn (eased towards it)
-        private float rock;
+        private final android.graphics.Paint track = new android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG);
+        private final android.graphics.Paint arc = new android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG);
+        private final android.graphics.Paint text = new android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG);
+        private final android.graphics.RectF oval = new android.graphics.RectF();
+        private float open, shown;
+        private float sweepOffset;
         private ValueAnimator anim;
 
         Peanut(Context c) {
             super(c);
-            setLayerType(LAYER_TYPE_SOFTWARE, null);   // clipPath of the halves, on every device
+            track.setStyle(android.graphics.Paint.Style.STROKE);
+            track.setColor(0x28FFFFFF);
+            arc.setStyle(android.graphics.Paint.Style.STROKE);
+            arc.setStrokeCap(android.graphics.Paint.Cap.ROUND);
+            arc.setColor(dev.galaxynx.ui.NxTheme.ACCENT);
+            text.setColor(dev.galaxynx.ui.NxTheme.TEXT_PRIMARY);
+            text.setTextAlign(android.graphics.Paint.Align.CENTER);
+            text.setTypeface(android.graphics.Typeface.create(android.graphics.Typeface.SANS_SERIF, 800, false));
         }
 
         void open(float p) { open = Math.max(0f, Math.min(1f, p)); if (anim == null) { shown = open; invalidate(); } }
@@ -171,25 +177,30 @@ public final class PrepareCover extends FrameLayout {
         @Override protected void onAttachedToWindow() {
             super.onAttachedToWindow();
             if (!ValueAnimator.areAnimatorsEnabled()) return;
-            anim = ValueAnimator.ofFloat(0f, (float) (2 * Math.PI));
-            anim.setDuration(1600); anim.setRepeatCount(ValueAnimator.INFINITE); anim.setInterpolator(new LinearInterpolator());
-            anim.addUpdateListener(v -> { rock = (float) v.getAnimatedValue(); shown += (open - shown) * 0.12f; invalidate(); });
+            anim = ValueAnimator.ofFloat(0f, 360f);
+            anim.setDuration(1800);
+            anim.setRepeatCount(ValueAnimator.INFINITE);
+            anim.setInterpolator(new LinearInterpolator());
+            anim.addUpdateListener(v -> { sweepOffset = (float) v.getAnimatedValue(); shown += (open - shown) * 0.14f; invalidate(); });
             anim.start();
         }
         @Override protected void onDetachedFromWindow() { if (anim != null) { anim.cancel(); anim = null; } super.onDetachedFromWindow(); }
 
         @Override protected void onDraw(Canvas c) {
-            float s = Math.min(getWidth(), getHeight()) / 108f * 1.16f;   // (the shell is 70 of the 108 units high: most of its round card)
-            c.save();
-            c.translate(getWidth() / 2f - 54 * s, getHeight() / 2f - 55 * s);
-            c.scale(s, s);
-            // a knock every turn of the clock: two quick rocks, then still
-            float k = (float) (Math.sin(rock * 3) * Math.max(0, Math.sin(rock)) * 3.5);
-            c.rotate(k, 54, 90);
-            float crackT = Math.min(1f, shown / 0.4f), swing = Math.max(0f, (shown - 0.4f) / 0.6f);
-            float deg = 30f * swing * swing * (3 - 2 * swing);   // eased
-            art.draw(c, crackT, swing, deg, 255);
-            c.restore();
+            float w = getWidth(), h = getHeight(), sw = Math.max(6f, Math.min(w, h) * 0.08f);
+            float pad = sw * 1.4f;
+            oval.set(pad, pad, w - pad, h - pad);
+            track.setStrokeWidth(sw);
+            arc.setStrokeWidth(sw);
+            c.drawArc(oval, 0, 360, false, track);
+            if (shown > 0.01f) {
+                c.drawArc(oval, -90f, 360f * shown, false, arc);
+            } else {
+                c.drawArc(oval, sweepOffset - 90f, 110f, false, arc);
+            }
+            text.setTextSize(Math.min(w, h) * 0.24f);
+            String label = shown > 0.01f ? Math.round(shown * 100f) + "%" : "NX";
+            c.drawText(label, w * 0.5f, h * 0.5f - (text.descent() + text.ascent()) * 0.5f, text);
         }
     }
 }

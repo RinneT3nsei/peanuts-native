@@ -356,7 +356,7 @@ public final class LibrarySettings {
 
     /** Settings › Console › Firmware: a folder of extracted NCAs (the old way), or a firmware .zip with the same NCAs flat inside it (stored
      * or deflated — users usually have firmware as a zip, not pre-extracted) */
-    static void pickFirmwareSource(Activity a) {   // also the game sheet's and the first-run setup's firmware step
+    public static void pickFirmwareSource(Activity a) {   // also the game sheet's and the first-run setup's firmware step
         Sheet.Body box = new Sheet.Body(a);
         AlertDialog[] d = new AlertDialog[1];
         box.text("Pick the folder your firmware is extracted into, or a firmware .zip (its NCA files flat inside, stored or deflated).");

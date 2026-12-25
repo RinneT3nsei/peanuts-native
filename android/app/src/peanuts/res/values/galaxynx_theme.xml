@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- GalaxyNX Ultra edge-to-edge AMOLED theme -->
+    <style name="Theme.GalaxyNX" parent="@android:style/Theme.DeviceDefault.NoActionBar">
+        <item name="android:windowBackground">#05060A</item>
+        <item name="android:colorBackground">#05060A</item>
+        <item name="android:colorPrimary">#38BDF8</item>
+        <item name="android:colorAccent">#38BDF8</item>
+        <item name="android:statusBarColor">#00000000</item>
+        <item name="android:navigationBarColor">#00000000</item>
+        <item name="android:windowDrawsSystemBarBackgrounds">true</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowLightNavigationBar">false</item>
+        <item name="android:enforceNavigationBarContrast">false</item>
+        <item name="android:enforceStatusBarContrast">false</item>
+        <item name="android:textColorPrimary">#F8FAFC</item>
+        <item name="android:textColorSecondary">#9AA8BE</item>
+    </style>
+
+    <style name="Theme.GalaxyNX.Dialog" parent="@android:style/Theme.DeviceDefault.Dialog.Alert">
+        <item name="android:windowBackground">@android:color/transparent</item>
+        <item name="android:colorBackground">#0D111C</item>
+        <item name="android:colorAccent">#38BDF8</item>
+        <item name="android:textColorPrimary">#F8FAFC</item>
+        <item name="android:textColorSecondary">#9AA8BE</item>
+    </style>
+</resources>

@@ -89,6 +89,27 @@ jobs:
           path: /home/runner/.cache/s24u-stage/stage
           key: ${{ steps.stage-cache.outputs.cache-primary-key }}
 
+      - name: Restore or generate persistent debug.keystore (preserves APK upgrade signature)
+        id: keystore-cache
+        uses: actions/cache@v4
+        with:
+          path: ~/.android/debug.keystore
+          key: galaxynx-s24u-debug-keystore-v1
+
+      - name: Ensure persistent debug.keystore exists
+        run: |
+          mkdir -p ~/.android
+          if [ ! -f ~/.android/debug.keystore ]; then
+            keytool -genkeypair -v \
+              -keystore ~/.android/debug.keystore \
+              -storepass android \
+              -alias androiddebugkey \
+              -keypass android \
+              -keyalg RSA -keysize 2048 -validity 10000 \
+              -dname "CN=GalaxyNX Ultra S24U,O=GalaxyNX,C=UA"
+          fi
+          keytool -list -keystore ~/.android/debug.keystore -storepass android | grep -E "Alias|SHA-256" || true
+
       - name: Build GalaxyNX Ultra S24 Ultra APK (arm64-v8a, minSdk 34, Release CMake, debug-signed)
         run: |
           cd android/app
@@ -128,10 +149,8 @@ jobs:
           "$RUNNER_TEMP/t_android_auto"
           cc -O2 -Wall -Werror -DGAMES_DIR='"dm/games"' dm/host/tests/t_android_pwlist.c -o "$RUNNER_TEMP/t_android_pwlist"
           "$RUNNER_TEMP/t_android_pwlist"
-          python peanuts/tests/test_driver_page.py
-          python peanuts/tests/test_settings_sections.py
           python peanuts/tests/test_push_desc_qcom_old.py
-          python peanuts/tests/test_themes.py
+          python peanuts/tests/test_galaxynx_ui.py
 
       - name: Run importer & RomFS C test suite (ctest)
         run: |

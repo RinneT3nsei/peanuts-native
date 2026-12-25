@@ -17,10 +17,9 @@ import java.util.Map;
 public final class Look {
     private Look() {}
 
-    // The panel (SidePanel, ModsTab): the sheet, a row, a chip, text, quiet text, the yellow and the text on it
-    public static final int SHEET = 0xF5202124, ROW = 0xFF2D2E31, CHIP = 0xFF3A3B3E, TEXT = 0xFFE8EAED, QUIET = 0xFFB0B3B8, YELLOW = 0xFFFFD54F, ON_YELLOW = 0xFF2A1D0C;
-    // The rail: its ground, its edge, the selected block (peanut brown); a section head (peanut tan); a line that went wrong; the scrim over the game
-    public static final int RAIL = 0xFF151618, RAIL_EDGE = 0xFF2A2B2E, PEANUT = 0xFF4A3920, TAN = 0xFFCDB48C, BAD = 0xFFFF9670, SCRIM = 0x66000000, HAIRLINE = 0xFF3A3B3E;
+    // GalaxyNX Ultra Obsidian AMOLED & Electric Ice palette (in-game Command Deck, Quick Menu, Telemetry HUD)
+    public static final int SHEET = 0xF20A0E18, ROW = 0xFF131A29, CHIP = 0xFF1B2438, TEXT = 0xFFF8FAFC, QUIET = 0xFF9AA8BE, YELLOW = 0xFF38BDF8, ON_YELLOW = 0xFF04070E;
+    public static final int RAIL = 0xFF060910, RAIL_EDGE = 0xFF1D283E, PEANUT = 0xFF152942, TAN = 0xFF7DD3FC, BAD = 0xFFFBBF24, SCRIM = 0xA8030509, HAIRLINE = 0xFF23324D;
 
     /** The solid icons' colours: REST (the rail, not selected), SELECTED (the selected tab), MENU (the game menu's rows, the back button) */
     public enum Ink {
@@ -67,7 +66,7 @@ public final class Look {
     /** The controller's focus: the panel's own frame (SidePanel.focusMoved), a yellow ring with a light yellow tint, here with the row's corners */
     public static GradientDrawable focus(Context c, float radiusDp) {
         GradientDrawable d = new GradientDrawable();
-        d.setColor(0x26FFD54F);
+        d.setColor(0x2838BDF8);
         d.setStroke(Math.round(2.5f * c.getResources().getDisplayMetrics().density), YELLOW);
         d.setCornerRadius(radiusDp * c.getResources().getDisplayMetrics().density);
         return d;

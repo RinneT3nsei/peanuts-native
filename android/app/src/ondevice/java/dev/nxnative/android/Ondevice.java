@@ -51,6 +51,28 @@ final class Ondevice {
         root.addView(panel.view, index);
     }
 
+    /** GalaxyNX Ultra: binds PackService & manages on-device jobs without mounting the legacy Peanuts card. */
+    static void attachHeadless(MainActivity a) {
+        if (panel != null) panel.detach();
+        panel = new Panel(a);
+    }
+
+    static Job activeJob(MainActivity a) {
+        if (panel != null && panel.a == a && panel.job != null) return panel.job;
+        File f = Job.remembered(a);
+        if (f == null || !f.isFile()) return null;
+        try {
+            Job j = Job.read(f);
+            return j.modArgs().isEmpty() ? j : null;
+        } catch (IOException e) {
+            return null;
+        }
+    }
+
+    static void pauseActive(MainActivity a) { if (panel != null && panel.a == a) panel.pauseJob("launcher"); }
+    static void resumeActive(MainActivity a) { if (panel != null && panel.a == a && panel.job != null) panel.startService(panel.job); }
+    static void manageActive(MainActivity a) { if (panel != null && panel.a == a) panel.manage(); }
+
     /** Prepare the dump (MainActivity's Add game, a game card's Prepare again): checked off the main thread, then asked before anything is written */
     static void prepare(MainActivity a, File dump, boolean again) { if (dev.peanuts.ui.Library.queuePrepare(a, dump)) return; if (panel != null && panel.a == a) panel.picked(dump, false, null, again); }   // PEANUTS: while the library builds, its build queue takes this Prepare (issue #348)
 

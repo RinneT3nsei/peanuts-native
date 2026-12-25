@@ -72,8 +72,8 @@ public final class Hud {
         return p.contains("overlay_tag") ? p.getBoolean("overlay_tag", true) : !"pill".equals(style(p));
     }
 
-    /** The style: "table" until the player picked one */
-    static String style(SharedPreferences p) { return p.getString(STYLE, "table"); }   // PEANUTS: Table stays the default; the pill is a choice (#538)
+    /** The style: "pill" (compact top-center Obsidian Perf-Z capsule) until the player picks another */
+    static String style(SharedPreferences p) { return p.getString(STYLE, "pill"); }
 
     /** Whether the overlay style is "classic" */
     public static boolean classic(Context c) { return "classic".equals(style(prefs(c))); }

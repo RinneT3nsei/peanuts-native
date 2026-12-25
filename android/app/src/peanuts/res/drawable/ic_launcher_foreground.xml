@@ -1,7 +1,52 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Peanuts: the launcher icon's peanut (ic_banana_happy) smaller than the header's (inset 4 %), so it keeps room to the round mask's top and bottom, and the variant's badge
-     (src/variant-test). Replaces src/main's ic_launcher_foreground.xml, which layers the same two at full size. -->
-<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
-    <item><inset android:drawable="@drawable/ic_banana_happy" android:inset="4%" /></item>
-    <item android:drawable="@drawable/ic_launcher_badge" />
-</layer-list>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Outer titanium prism ring -->
+    <path
+        android:pathData="M54,23 L80,38 L80,70 L54,85 L28,70 L28,38 Z"
+        android:fillColor="#161C2C"
+        android:strokeWidth="2.4">
+        <aapt:attr name="android:strokeColor">
+            <gradient
+                android:type="linear"
+                android:startX="28"
+                android:startY="23"
+                android:endX="80"
+                android:endY="85"
+                android:startColor="#38BDF8"
+                android:centerColor="#818CF8"
+                android:endColor="#E2E8F0" />
+        </aapt:attr>
+    </path>
+    <!-- Stylized geometric NX crystal monogram -->
+    <path
+        android:pathData="M37,66 L37,42 L43,42 L53,58 L53,42 L58,42 L58,66 L52,66 L42,50 L42,66 Z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:type="linear"
+                android:startX="37"
+                android:startY="42"
+                android:endX="58"
+                android:endY="66"
+                android:startColor="#F8FAFC"
+                android:endColor="#38BDF8" />
+        </aapt:attr>
+    </path>
+    <path
+        android:pathData="M61,42 L67,42 L72,50 L77,42 L71,54 L78,66 L72,66 L67,58 L62,66 L56,66 L64,54 Z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:type="linear"
+                android:startX="56"
+                android:startY="42"
+                android:endX="78"
+                android:endY="66"
+                android:startColor="#38BDF8"
+                android:endColor="#818CF8" />
+        </aapt:attr>
+    </path>
+</vector>

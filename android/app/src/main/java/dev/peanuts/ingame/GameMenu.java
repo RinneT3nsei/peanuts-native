@@ -18,156 +18,181 @@ import android.widget.LinearLayout;
 import android.widget.ScrollView;
 import android.widget.TextView;
 
+import dev.galaxynx.ui.NxComponents;
+import dev.galaxynx.ui.NxGlass;
+import dev.galaxynx.ui.NxIcons;
+import dev.galaxynx.ui.NxInGameMenu;
+import dev.galaxynx.ui.NxTheme;
+import dev.peanuts.overlay.Hud;
+import dev.peanuts.overlay.SocTemp;
 import dev.peanuts.ui.MenuFeel;
 
 import java.util.ArrayList;
 import java.util.List;
 
 /**
- * The game menu: everything about this session, on a sheet that slides in from the left over the
- * running game. A header with the game's cover, name, version and how long this session has run; the rows (Back to the game, Pause the game, Quick menu,
- * Back up the save, Button mapping, Share log); Stop the game set apart at the bottom, which asks once, inline. The header and Stop stay while the rows
- * scroll on a short screen. The controller moves a selection (up and down, A, B); a touch presses a row. The caller (dev.nxnative.android.InGamePanel)
- * gives the rows their work and routes the keys.
+ * GalaxyNX Ultra Centered Frosted Obsidian Command Deck (In-Game Pause Menu).
+ * Replaces the legacy Peanuts left-sliding grey drawer with a centered translucent console card:
+ * live S24 Ultra telemetry strip (SoC °C / RAM / GPU), dynamic cover accent glow, glowing Resume CTA,
+ * 2-column frosted glass action tiles, Russian inline Exit confirmation, and full gamepad D-pad/A/B control.
  */
 public final class GameMenu extends FrameLayout {
 
-    /** One row: its solid icon, title, a value at its end (or a chevron), and what it does */
     public static final class Item {
         final String icon, title;
         final boolean chevron;
         final Runnable run;
         View row;
-        final List<TextView> values = new ArrayList<>();   // the value at the row's end, in each menu that shows the row (the game menu, the bottom screen's Game)
+        final List<TextView> values = new ArrayList<>();
         String valueText;
         boolean valueBad;
 
-        public Item(String icon, String title, boolean chevron, Runnable run) { this.icon = icon; this.title = title; this.chevron = chevron; this.run = run; }
+        public Item(String icon, String title, boolean chevron, Runnable run) {
+            this.icon = icon;
+            this.title = title;
+            this.chevron = chevron;
+            this.run = run;
+        }
 
         public String icon() { return icon; }
         public String title() { return title; }
         public boolean chevron() { return chevron; }
         public void run() { if (run != null) run.run(); }
-        /** A value view of another menu that shows this row (GameRows) */
         public void bind(TextView v) { values.add(v); value(valueText, valueBad); }
-
         public String valueText() { return valueText; }
 
-        /** The value at the row's end (null: none); bad shows it in the colour of something that did not finish */
         public void value(String v, boolean bad) {
-            valueText = v; valueBad = bad;
+            valueText = v;
+            valueBad = bad;
             for (TextView value : values) {
                 value.setText(v == null ? "" : v);
-                value.setTextColor(bad ? Look.BAD : Look.QUIET);
+                value.setTextColor(bad ? NxTheme.STATUS_WARN : NxTheme.TEXT_SECONDARY);
                 value.setVisibility(v == null || v.isEmpty() ? GONE : VISIBLE);
             }
         }
     }
 
     private final View scrim;
-    private final LinearLayout sheet, list;
+    private final LinearLayout deck, gridHost, telemetryStrip;
     private final ScrollView scroll;
     private final ImageView cover;
     private final TextView name, version, time, note;
     private final FrameLayout bottom;
     private final List<Item> items = new ArrayList<>();
-    private int widthPx;
     private final int rowPx;
     private final float text;
+    private int accent = NxTheme.ACCENT;
     private Item stop;
     private View stopRow;
     private LinearLayout ask;
     private TextView keep, stopNow;
-    private int sel;            // the selected row (items, then Stop at items.size())
-    private int askSel;         // inline Stop: 0 Keep playing, 1 Stop
+    private int sel;
+    private int askSel;
     private boolean open, asking, pad;
-    private java.util.function.LongSupplier startedAt = () -> 0;   // read at each opening: the game's start is known only after the menu is made
-    /** After it has closed (gone) */
+    private java.util.function.LongSupplier startedAt = () -> 0;
     public Runnable onClosed;
 
     public GameMenu(Context c, int widthPx, int rowPx, float text) {
         super(c);
-        this.widthPx = widthPx;
-        this.rowPx = Math.max(rowPx, Look.dp(c, 40));
+        this.rowPx = Math.max(rowPx, NxTheme.dp(c, 46));
         this.text = text;
+
         scrim = new View(c);
         scrim.setBackgroundColor(Look.SCRIM);
         scrim.setOnClickListener(v -> close(null));
-        scrim.setContentDescription("Back to the game");
+        scrim.setContentDescription("Вернуться в игру");
         addView(scrim, new LayoutParams(LayoutParams.MATCH_PARENT, LayoutParams.MATCH_PARENT));
 
-        sheet = new LinearLayout(c);
-        sheet.setOrientation(LinearLayout.VERTICAL);
-        sheet.setBackgroundColor(Look.SHEET);
-        sheet.setElevation(Look.dp(c, 16));
-        sheet.setPadding(Look.dp(c, 10), Look.dp(c, 12), Look.dp(c, 10), Look.dp(c, 10));
-        sheet.setClickable(true);   // a touch on the sheet's empty part does not reach the scrim or the game
-        addView(sheet, new LayoutParams(widthPx, LayoutParams.MATCH_PARENT, Gravity.START));
+        // Centered Frosted Obsidian Command Deck Card
+        deck = new LinearLayout(c);
+        deck.setOrientation(LinearLayout.VERTICAL);
+        deck.setBackground(NxGlass.card(c, 0xF00A0E18, 0x44FFFFFF, 26));
+        deck.setElevation(NxTheme.dpf(c, 24));
+        int p = NxTheme.dp(c, 18);
+        deck.setPadding(p, NxTheme.dp(c, 16), p, NxTheme.dp(c, 14));
+        deck.setClickable(true);
 
-        // The header: cover, name, version and this session's time
+        int maxW = Math.min(NxTheme.dp(c, 520), Math.round(c.getResources().getDisplayMetrics().widthPixels * 0.88f));
+        LayoutParams dlp = new LayoutParams(Math.max(NxTheme.dp(c, 320), maxW), LayoutParams.WRAP_CONTENT, Gravity.CENTER);
+        dlp.topMargin = NxTheme.dp(c, 12);
+        dlp.bottomMargin = NxTheme.dp(c, 12);
+        addView(deck, dlp);
+
+        // Header: cover + title + version + session time + brand badge
         LinearLayout head = new LinearLayout(c);
         head.setOrientation(LinearLayout.HORIZONTAL);
         head.setGravity(Gravity.CENTER_VERTICAL);
-        head.setPadding(Look.dp(c, 4), Look.dp(c, 2), Look.dp(c, 4), Look.dp(c, 10));
         cover = new ImageView(c);
         cover.setScaleType(ImageView.ScaleType.CENTER_CROP);
-        cover.setBackground(Look.round(Look.CHIP, Look.dp(c, 12)));
+        cover.setBackground(NxGlass.round(c, NxTheme.BG_SURFACE, NxTheme.GLASS_STROKE, 14));
         cover.setOutlineProvider(new ViewOutlineProvider() {
-            @Override public void getOutline(View v, Outline o) { o.setRoundRect(0, 0, v.getWidth(), v.getHeight(), Look.dp(c, 12)); }
+            @Override public void getOutline(View v, Outline o) {
+                o.setRoundRect(0, 0, v.getWidth(), v.getHeight(), NxTheme.dpf(c, 14));
+            }
         });
         cover.setClipToOutline(true);
-        int cs = Look.dp(c, 52);
+        int cs = NxTheme.dp(c, 50);
         head.addView(cover, new LinearLayout.LayoutParams(cs, cs));
+
         LinearLayout col = new LinearLayout(c);
         col.setOrientation(LinearLayout.VERTICAL);
-        col.setPadding(Look.dp(c, 12), 0, 0, 0);
-        name = label(c, 16, Look.TEXT, Typeface.BOLD);
-        name.setMaxLines(2);
+        col.setPadding(NxTheme.dp(c, 13), 0, 0, 0);
+        name = label(c, 17, NxTheme.TEXT_PRIMARY, Typeface.BOLD);
+        name.setMaxLines(1);
         name.setEllipsize(TextUtils.TruncateAt.END);
         col.addView(name);
-        LinearLayout line = new LinearLayout(c);
-        line.setOrientation(LinearLayout.HORIZONTAL);
-        line.setGravity(Gravity.CENTER_VERTICAL);
-        line.setPadding(0, Look.dp(c, 5), 0, 0);
-        version = label(c, 12, Look.TEXT, Typeface.NORMAL);
-        version.setBackground(Look.round(Look.CHIP, Look.dp(c, 999)));
-        version.setPadding(Look.dp(c, 9), Look.dp(c, 3), Look.dp(c, 9), Look.dp(c, 3));
+
+        LinearLayout subLine = new LinearLayout(c);
+        subLine.setOrientation(LinearLayout.HORIZONTAL);
+        subLine.setGravity(Gravity.CENTER_VERTICAL);
+        subLine.setPadding(0, NxTheme.dp(c, 4), 0, 0);
+        version = label(c, 11, NxTheme.ACCENT, Typeface.BOLD);
+        version.setBackground(NxGlass.round(c, 0x2238BDF8, 0x4438BDF8, 999));
+        version.setPadding(NxTheme.dp(c, 8), NxTheme.dp(c, 2), NxTheme.dp(c, 8), NxTheme.dp(c, 2));
         version.setVisibility(GONE);
-        line.addView(version);
-        time = label(c, 13, Look.QUIET, Typeface.NORMAL);
+        subLine.addView(version);
+        time = label(c, 12, NxTheme.TEXT_SECONDARY, Typeface.NORMAL);
         time.setSingleLine(true);
         LinearLayout.LayoutParams tl = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-        tl.leftMargin = Look.dp(c, 8);
-        line.addView(time, tl);
-        col.addView(line);
-        head.addView(col, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1));
-        sheet.addView(head);
+        tl.leftMargin = NxTheme.dp(c, 8);
+        subLine.addView(time, tl);
+        col.addView(subLine);
+        head.addView(col, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+        deck.addView(head);
 
-        // The rows, scrolling between the header and Stop
+        // Live S24 Ultra Telemetry strip
+        telemetryStrip = new LinearLayout(c);
+        telemetryStrip.setOrientation(LinearLayout.HORIZONTAL);
+        telemetryStrip.setGravity(Gravity.CENTER_VERTICAL);
+        LinearLayout.LayoutParams telLp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        telLp.topMargin = NxTheme.dp(c, 10);
+        telLp.bottomMargin = NxTheme.dp(c, 12);
+        deck.addView(telemetryStrip, telLp);
+
+        // Scrollable action tiles (1st item = glowing Resume CTA, remaining = 2-column frosted grid)
         scroll = new ScrollView(c);
         scroll.setVerticalScrollBarEnabled(false);
-        scroll.setFadingEdgeLength(Look.dp(c, 24));
-        scroll.setVerticalFadingEdgeEnabled(true);
-        list = new LinearLayout(c);
-        list.setOrientation(LinearLayout.VERTICAL);
-        scroll.addView(list);
-        sheet.addView(scroll, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1));
-        note = label(c, 12, Look.TAN, Typeface.NORMAL);
-        note.setPadding(Look.dp(c, 8), Look.dp(c, 4), Look.dp(c, 8), Look.dp(c, 4));
+        gridHost = new LinearLayout(c);
+        gridHost.setOrientation(LinearLayout.VERTICAL);
+        scroll.addView(gridHost);
+        LinearLayout.LayoutParams slp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f);
+        deck.addView(scroll, slp);
+
+        note = label(c, 12, NxTheme.STATUS_WARN, Typeface.NORMAL);
+        note.setPadding(NxTheme.dp(c, 4), NxTheme.dp(c, 6), NxTheme.dp(c, 4), NxTheme.dp(c, 2));
         note.setVisibility(GONE);
-        sheet.addView(note);
+        deck.addView(note);
 
-        // Stop, set apart
         View hair = new View(c);
-        hair.setBackgroundColor(Look.HAIRLINE);
-        LinearLayout.LayoutParams hl = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, Math.max(1, Look.dp(c, 1)));
-        hl.topMargin = hl.bottomMargin = Look.dp(c, 6);
-        sheet.addView(hair, hl);
-        bottom = new FrameLayout(c);
-        sheet.addView(bottom, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+        hair.setBackgroundColor(0x22FFFFFF);
+        LinearLayout.LayoutParams hl = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, Math.max(1, NxTheme.dp(c, 1)));
+        hl.topMargin = NxTheme.dp(c, 10);
+        hl.bottomMargin = NxTheme.dp(c, 10);
+        deck.addView(hair, hl);
 
-        // The selection is the menu's own (move, confirm): nothing in it takes Android's focus. The menu itself takes it when a controller opens it, which
-        // leaves touch mode at once, so the framework does not eat the first D-pad press to leave it (and give the focus to a scrolling list)
+        bottom = new FrameLayout(c);
+        deck.addView(bottom, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+
         scroll.setFocusable(false);
         setDescendantFocusability(FOCUS_BLOCK_DESCENDANTS);
         setFocusable(true);
@@ -179,12 +204,11 @@ public final class GameMenu extends FrameLayout {
         TextView t = new TextView(c);
         t.setTextSize(TypedValue.COMPLEX_UNIT_SP, sp * text);
         t.setTextColor(color);
-        t.setTypeface(style == Typeface.BOLD ? Typeface.DEFAULT_BOLD : Typeface.DEFAULT);
+        t.setTypeface(Typeface.create(Typeface.SANS_SERIF, style == Typeface.BOLD ? 700 : 500, false));
         t.setIncludeFontPadding(false);
         return t;
     }
 
-    /** The game: its name, its version (null until read) and when this session started (SystemClock.elapsedRealtime, 0 unknown; asked at each opening) */
     public void game(String gameName, String ver, java.util.function.LongSupplier started) {
         name.setText(gameName == null ? "" : gameName);
         version(ver);
@@ -192,65 +216,135 @@ public final class GameMenu extends FrameLayout {
     }
 
     public void version(String ver) {
-        version.setText(ver == null ? "" : ver);
+        version.setText(ver == null ? "" : "v" + ver);
         version.setVisibility(ver == null || ver.isEmpty() ? GONE : VISIBLE);
     }
 
-    public void cover(Bitmap b) { if (b != null) cover.setImageBitmap(b); }
-
-    /** The rows, top to bottom, and Stop */
-    public void items(List<Item> rows, Item stopItem) {
-        items.clear();
-        list.removeAllViews();
-        for (Item it : rows) {
-            items.add(it);
-            it.row = row(it);
-            list.addView(it.row);
+    public void cover(Bitmap b) {
+        if (b != null) {
+            cover.setImageBitmap(b);
+            accent = NxTheme.accentFromCover(b);
+            paint();
         }
+    }
+
+    public void items(List<Item> rows, Item stopItem) {
+        Context c = getContext();
+        items.clear();
+        gridHost.removeAllViews();
+        items.addAll(rows);
+
+        if (!items.isEmpty()) {
+            // Item 0: Hero glowing Resume button
+            Item resume = items.get(0);
+            resume.row = buildHeroRow(c, resume);
+            LinearLayout.LayoutParams rlp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+            rlp.bottomMargin = NxTheme.dp(c, 10);
+            gridHost.addView(resume.row, rlp);
+
+            // Remaining items in sleek 2-column grid
+            LinearLayout pair = null;
+            for (int i = 1; i < items.size(); i++) {
+                Item it = items.get(i);
+                it.row = buildTileRow(c, it);
+                if ((i - 1) % 2 == 0) {
+                    pair = new LinearLayout(c);
+                    pair.setOrientation(LinearLayout.HORIZONTAL);
+                    LinearLayout.LayoutParams plp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+                    if (i > 1) plp.topMargin = NxTheme.dp(c, 8);
+                    gridHost.addView(pair, plp);
+                }
+                LinearLayout.LayoutParams tlp = new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.MATCH_PARENT, 1f);
+                if ((i - 1) % 2 == 1) tlp.leftMargin = NxTheme.dp(c, 8);
+                pair.addView(it.row, tlp);
+            }
+            if (pair != null && (items.size() - 1) % 2 == 1) {
+                View sp = new View(c);
+                LinearLayout.LayoutParams slp = new LinearLayout.LayoutParams(0, 1, 1f);
+                slp.leftMargin = NxTheme.dp(c, 8);
+                pair.addView(sp, slp);
+            }
+        }
+
         stop = stopItem;
-        stopRow = row(stopItem);
+        stopRow = buildStopRow(c, stopItem);
         bottom.removeAllViews();
         bottom.addView(stopRow);
         sel = 0;
         paint();
     }
 
-    private View row(Item it) {
-        Context c = getContext();
+    private View buildHeroRow(Context c, Item it) {
+        LinearLayout r = new LinearLayout(c);
+        r.setOrientation(LinearLayout.HORIZONTAL);
+        r.setGravity(Gravity.CENTER);
+        r.setMinimumHeight(NxTheme.dp(c, 50));
+        r.setPadding(NxTheme.dp(c, 16), NxTheme.dp(c, 12), NxTheme.dp(c, 16), NxTheme.dp(c, 12));
+        ImageView ic = NxIcons.view(c, NxInGameMenu.glyphFor(it.icon), NxTheme.TEXT_ON_ACCENT, 20);
+        LinearLayout.LayoutParams ilp = new LinearLayout.LayoutParams(NxTheme.dp(c, 20), NxTheme.dp(c, 20));
+        ilp.rightMargin = NxTheme.dp(c, 10);
+        r.addView(ic, ilp);
+        TextView t = label(c, 15.5f, NxTheme.TEXT_ON_ACCENT, Typeface.BOLD);
+        t.setText(it.title);
+        t.setSingleLine(true);
+        r.addView(t);
+        r.setClickable(true);
+        r.setContentDescription(it.title);
+        r.setOnClickListener(v -> { pad = false; sel = indexOf(it); paint(); press(it); });
+        return r;
+    }
+
+    private View buildTileRow(Context c, Item it) {
         LinearLayout r = new LinearLayout(c);
         r.setOrientation(LinearLayout.HORIZONTAL);
         r.setGravity(Gravity.CENTER_VERTICAL);
         r.setMinimumHeight(rowPx);
-        r.setPadding(Look.dp(c, 8), 0, Look.dp(c, 8), 0);
-        ImageView ic = new ImageView(c);
-        Drawable d = Look.icon(c, it.icon, Look.Ink.MENU);
-        if (d != null) ic.setImageDrawable(d);
-        ic.setScaleType(ImageView.ScaleType.CENTER);
-        int is = Look.dp(c, 30);
-        r.addView(ic, new LinearLayout.LayoutParams(is, is));
-        TextView t = label(c, 15, Look.TEXT, Typeface.NORMAL);
-        t.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
+        r.setPadding(NxTheme.dp(c, 12), NxTheme.dp(c, 10), NxTheme.dp(c, 12), NxTheme.dp(c, 10));
+
+        ImageView ic = NxIcons.view(c, NxInGameMenu.glyphFor(it.icon), NxTheme.ACCENT, 19);
+        LinearLayout.LayoutParams ilp = new LinearLayout.LayoutParams(NxTheme.dp(c, 19), NxTheme.dp(c, 19));
+        ilp.rightMargin = NxTheme.dp(c, 10);
+        r.addView(ic, ilp);
+
+        LinearLayout col = new LinearLayout(c);
+        col.setOrientation(LinearLayout.VERTICAL);
+        TextView t = label(c, 13.5f, NxTheme.TEXT_PRIMARY, Typeface.BOLD);
         t.setText(it.title);
         t.setSingleLine(true);
         t.setEllipsize(TextUtils.TruncateAt.END);
-        t.setPadding(Look.dp(c, 10), 0, Look.dp(c, 8), 0);
-        r.addView(t, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1));
-        TextView value = label(c, 13, Look.QUIET, Typeface.NORMAL);
+        col.addView(t);
+
+        TextView value = label(c, 11f, NxTheme.TEXT_SECONDARY, Typeface.NORMAL);
         value.setSingleLine(true);
-        r.addView(value);
+        value.setEllipsize(TextUtils.TruncateAt.END);
+        LinearLayout.LayoutParams vlp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        vlp.topMargin = NxTheme.dp(c, 2);
+        col.addView(value, vlp);
         it.bind(value);
-        if (it.chevron) {
-            ImageView ch = new ImageView(c);
-            Drawable cd = c.getDrawable(dev.nxnative.android.R.drawable.ic_chevron);   // the launcher's own (PUi.Setting.chevron)
-            if (cd != null) { cd = cd.mutate(); cd.setTint(Look.QUIET); ch.setImageDrawable(cd); }
-            int chs = Look.dp(c, 18);
-            LinearLayout.LayoutParams cl = new LinearLayout.LayoutParams(chs, chs);
-            cl.leftMargin = Look.dp(c, 4);
-            r.addView(ch, cl);
-        }
+
+        r.addView(col, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
         r.setClickable(true);
         r.setContentDescription(it.title);
         r.setOnClickListener(v -> { pad = false; sel = indexOf(it); paint(); press(it); });
+        return r;
+    }
+
+    private View buildStopRow(Context c, Item it) {
+        LinearLayout r = new LinearLayout(c);
+        r.setOrientation(LinearLayout.HORIZONTAL);
+        r.setGravity(Gravity.CENTER);
+        r.setMinimumHeight(NxTheme.dp(c, 46));
+        r.setPadding(NxTheme.dp(c, 14), NxTheme.dp(c, 10), NxTheme.dp(c, 14), NxTheme.dp(c, 10));
+        ImageView ic = NxIcons.view(c, NxIcons.Glyph.STOP, NxTheme.STATUS_DANGER, 18);
+        LinearLayout.LayoutParams ilp = new LinearLayout.LayoutParams(NxTheme.dp(c, 18), NxTheme.dp(c, 18));
+        ilp.rightMargin = NxTheme.dp(c, 8);
+        r.addView(ic, ilp);
+        TextView t = label(c, 14f, NxTheme.STATUS_DANGER, Typeface.BOLD);
+        t.setText(it.title);
+        r.addView(t);
+        r.setClickable(true);
+        r.setContentDescription(it.title);
+        r.setOnClickListener(v -> { pad = false; sel = items.size(); paint(); press(it); });
         return r;
     }
 
@@ -261,30 +355,28 @@ public final class GameMenu extends FrameLayout {
         if (it.run != null) it.run.run();
     }
 
-    // ---- Stop asks once, inline: Keep playing (the safe choice first) or Stop ----
-
     private void askStop() {
         Context c = getContext();
         asking = true;
         askSel = 0;
         ask = new LinearLayout(c);
         ask.setOrientation(LinearLayout.VERTICAL);
-        ask.setPadding(Look.dp(c, 8), Look.dp(c, 4), Look.dp(c, 8), Look.dp(c, 2));
-        TextView q = label(c, 15, Look.TEXT, Typeface.BOLD);
-        q.setText("Stop the game?");
+        ask.setPadding(NxTheme.dp(c, 4), NxTheme.dp(c, 2), NxTheme.dp(c, 4), NxTheme.dp(c, 2));
+        TextView q = label(c, 15, NxTheme.TEXT_PRIMARY, Typeface.BOLD);
+        q.setText("Выйти из игры?");
         ask.addView(q);
-        TextView w = label(c, 13, Look.QUIET, Typeface.NORMAL);
-        w.setText("Unsaved progress is lost. The log stays for Share log.");
-        w.setPadding(0, Look.dp(c, 4), 0, Look.dp(c, 8));
+        TextView w = label(c, 12.5f, NxTheme.TEXT_SECONDARY, Typeface.NORMAL);
+        w.setText("Несохранённый прогресс будет потерян. Лог сохранится для отправки.");
+        w.setPadding(0, NxTheme.dp(c, 4), 0, NxTheme.dp(c, 10));
         ask.addView(w);
         LinearLayout b = new LinearLayout(c);
         b.setOrientation(LinearLayout.HORIZONTAL);
-        keep = button(c, "Keep playing", v -> { pad = false; cancelStop(); });
-        stopNow = button(c, "Stop", v -> { pad = false; if (stop.run != null) stop.run.run(); });
-        stopNow.setTextColor(Look.BAD);
-        LinearLayout.LayoutParams kl = new LinearLayout.LayoutParams(0, rowPx, 1);
-        LinearLayout.LayoutParams sl = new LinearLayout.LayoutParams(0, rowPx, 1);
-        sl.leftMargin = Look.dp(c, 8);
+        keep = button(c, "Остаться", v -> { pad = false; cancelStop(); });
+        stopNow = button(c, "Выйти", v -> { pad = false; if (stop.run != null) stop.run.run(); });
+        stopNow.setTextColor(NxTheme.STATUS_DANGER);
+        LinearLayout.LayoutParams kl = new LinearLayout.LayoutParams(0, NxTheme.dp(c, 44), 1);
+        LinearLayout.LayoutParams sl = new LinearLayout.LayoutParams(0, NxTheme.dp(c, 44), 1);
+        sl.leftMargin = NxTheme.dp(c, 10);
         b.addView(keep, kl);
         b.addView(stopNow, sl);
         ask.addView(b);
@@ -296,11 +388,10 @@ public final class GameMenu extends FrameLayout {
     }
 
     private TextView button(Context c, String s, View.OnClickListener l) {
-        TextView t = label(c, 14, Look.TEXT, Typeface.NORMAL);
-        t.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
+        TextView t = label(c, 14, NxTheme.TEXT_PRIMARY, Typeface.BOLD);
         t.setText(s);
         t.setGravity(Gravity.CENTER);
-        t.setBackground(Look.round(Look.ROW, Look.dp(c, 10)));
+        t.setBackground(NxGlass.round(c, NxTheme.BG_SURFACE, NxTheme.GLASS_STROKE, 14));
         t.setClickable(true);
         t.setOnClickListener(l);
         return t;
@@ -313,38 +404,42 @@ public final class GameMenu extends FrameLayout {
         paint();
     }
 
-    // ---- The selection ----
-
-    /** The selected row's frame (only while a controller is in use); the inline question's buttons */
     private void paint() {
         Context c = getContext();
         for (int i = 0; i <= items.size(); i++) {
             View r = i < items.size() ? items.get(i).row : stopRow;
-            if (r != null) r.setBackground(pad && !asking && i == sel ? Look.focus(c, 12) : null);
+            if (r == null) continue;
+            boolean focused = pad && !asking && i == sel;
+            if (i == 0 && !items.isEmpty()) {
+                r.setBackground(NxGlass.heroButton(c, accent, 16));
+                r.setScaleX(focused ? 1.025f : 1f);
+                r.setScaleY(focused ? 1.025f : 1f);
+            } else if (i == items.size()) {
+                r.setBackground(focused
+                        ? NxGlass.round(c, 0x44F87171, NxTheme.STATUS_DANGER, 14)
+                        : NxGlass.round(c, 0x24F87171, 0x55F87171, 14));
+            } else {
+                r.setBackground(focused
+                        ? Look.focus(c, 14)
+                        : NxGlass.pillButton(c, 0x22FFFFFF, NxTheme.GLASS_STROKE, 14));
+            }
         }
         if (asking && keep != null) {
-            keep.setBackground(pad && askSel == 0 ? withRing(c) : Look.round(Look.ROW, Look.dp(c, 10)));
-            stopNow.setBackground(pad && askSel == 1 ? withRing(c) : Look.round(Look.ROW, Look.dp(c, 10)));
+            keep.setBackground(pad && askSel == 0 ? Look.focus(c, 12) : NxGlass.round(c, NxTheme.BG_SURFACE, NxTheme.GLASS_STROKE, 12));
+            stopNow.setBackground(pad && askSel == 1 ? Look.focus(c, 12) : NxGlass.round(c, 0x24F87171, 0x55F87171, 12));
         }
-    }
-
-    private Drawable withRing(Context c) {
-        android.graphics.drawable.GradientDrawable d = Look.round(Look.ROW, Look.dp(c, 10));
-        d.setStroke(Math.round(2.5f * c.getResources().getDisplayMetrics().density), Look.YELLOW);
-        return d;
     }
 
     private void reveal() {
         View r = sel < items.size() ? items.get(sel).row : null;
         if (r == null) return;
-        r.post(() -> r.requestRectangleOnScreen(new Rect(0, -Look.dp(getContext(), 8), r.getWidth(), r.getHeight() + Look.dp(getContext(), 8)), false));
+        r.post(() -> r.requestRectangleOnScreen(new Rect(0, -NxTheme.dp(getContext(), 8), r.getWidth(), r.getHeight() + NxTheme.dp(getContext(), 8)), false));
     }
 
-    /** A controller direction (dev.nxnative.android.PadPanel's UP, DOWN, LEFT, RIGHT) */
     public void move(boolean up, boolean down, boolean left, boolean right) {
         boolean was = pad;
         pad = true;
-        if (!was) { paint(); return; }   // the first press only shows where the selection is
+        if (!was) { paint(); return; }
         if (asking) {
             int was2 = askSel;
             if (left) askSel = 0; else if (right) askSel = 1;
@@ -355,12 +450,13 @@ public final class GameMenu extends FrameLayout {
         int from = sel;
         if (up && sel > 0) sel--;
         else if (down && sel < items.size()) sel++;
-        if (sel != from) MenuFeel.move(this); else if (up || down) MenuFeel.edge(this);
+        else if (left && sel > 1 && sel < items.size()) sel--;
+        else if (right && sel >= 1 && sel < items.size() - 1) sel++;
+        if (sel != from) MenuFeel.move(this); else if (up || down || left || right) MenuFeel.edge(this);
         paint();
         reveal();
     }
 
-    /** The controller's A */
     public void confirm() {
         boolean was = pad;
         pad = true;
@@ -373,25 +469,20 @@ public final class GameMenu extends FrameLayout {
         press(sel < items.size() ? items.get(sel) : stop);
     }
 
-    /** The controller's B: the inline question goes, else the menu closes */
     public void back() {
         MenuFeel.back(this);
         if (asking) { cancelStop(); return; }
         close(null);
     }
 
-    /** A line under the rows (a backup that did not finish), null to hide it */
     public void note(String s, boolean bad) {
         note.setText(s == null ? "" : s);
-        note.setTextColor(bad ? Look.BAD : Look.TAN);
+        note.setTextColor(bad ? NxTheme.STATUS_WARN : NxTheme.ACCENT);
         note.setVisibility(s == null ? GONE : VISIBLE);
     }
 
-    // ---- Open and close ----
-
     public boolean isOpen() { return open; }
 
-    /** The selection on a row (it): where the player comes back to, as from the quick menu to its row */
     public void at(Item it) {
         int i = items.indexOf(it);
         if (i < 0 || !open) return;
@@ -399,7 +490,6 @@ public final class GameMenu extends FrameLayout {
         paint();
     }
 
-    /** Slides in from the left (OPEN_MS, decelerating) while the scrim fades in; withPad: a controller opened it, the selection shows at once */
     public void open(boolean withPad) {
         if (open) return;
         open = true;
@@ -410,50 +500,50 @@ public final class GameMenu extends FrameLayout {
         sel = 0;
         note(null, false);
         time.setText(played());
+        NxInGameMenu.populateTelemetry(getContext(), telemetryStrip, SocTemp.celsius(), Hud.driverName());
         paint();
         scroll.scrollTo(0, 0);
         setVisibility(VISIBLE);
         if (withPad) post(() -> { if (open) requestFocusFromTouch(); });
-        sheet.animate().cancel();
+
+        deck.animate().cancel();
         scrim.animate().cancel();
-        sheet.setTranslationX(-widthPx);
+        deck.setAlpha(0f);
+        deck.setScaleX(0.92f);
+        deck.setScaleY(0.92f);
         scrim.setAlpha(0f);
-        sheet.animate().translationX(0).setDuration(Look.OPEN_MS).setInterpolator(Look.OUT).withLayer().start();
-        scrim.animate().alpha(1f).setDuration(Look.OPEN_MS).setInterpolator(Look.OUT).start();
+        deck.animate().alpha(1f).scaleX(1f).scaleY(1f).setDuration(Look.OPEN_MS).setInterpolator(NxGlass.EASE_OUT).withLayer().start();
+        scrim.animate().alpha(1f).setDuration(Look.OPEN_MS).setInterpolator(NxGlass.EASE_OUT).start();
     }
 
-    /** A new width (the screen's size changed: InGamePanel.menuWidth); laid out again only when it differs */
     public void width(int px) {
-        if (px <= 0 || px == widthPx) return;
-        widthPx = px;
-        ViewGroup.LayoutParams lp = sheet.getLayoutParams();
-        lp.width = px;
-        sheet.setLayoutParams(lp);
-        if (!open) sheet.setTranslationX(-px);
+        // Centered Command Deck adapts automatically to screen bounds
+        int maxW = Math.min(NxTheme.dp(getContext(), 520), Math.round(getContext().getResources().getDisplayMetrics().widthPixels * 0.88f));
+        ViewGroup.LayoutParams lp = deck.getLayoutParams();
+        lp.width = Math.max(NxTheme.dp(getContext(), 320), maxW);
+        deck.setLayoutParams(lp);
     }
 
-    /** Slides out to the left (CLOSE_MS, accelerating); then runs after it is gone, and onClosed */
     public void close(Runnable then) {
         if (!open) { if (then != null) then.run(); return; }
         open = false;
         clearFocus();
-        sheet.animate().cancel();
+        deck.animate().cancel();
         scrim.animate().cancel();
         scrim.animate().alpha(0f).setDuration(Look.CLOSE_MS).setInterpolator(Look.IN).start();
-        sheet.animate().translationX(-widthPx).setDuration(Look.CLOSE_MS).setInterpolator(Look.IN).withLayer().withEndAction(() -> {
+        deck.animate().alpha(0f).scaleX(0.94f).scaleY(0.94f).setDuration(Look.CLOSE_MS).setInterpolator(Look.IN).withLayer().withEndAction(() -> {
             if (!open) setVisibility(GONE);
             if (then != null) then.run();
             if (onClosed != null) onClosed.run();
         }).start();
     }
 
-    /** "Playing for 42 min", from when this session started */
     private String played() {
         long t = startedAt.getAsLong();
         if (t <= 0) return "";
         long min = (android.os.SystemClock.elapsedRealtime() - t) / 60000;
-        if (min < 1) return "Just started";
-        if (min < 60) return "Playing for " + min + " min";
-        return "Playing for " + (min / 60) + " h" + (min % 60 > 0 ? " " + (min % 60) + " min" : "");
+        if (min < 1) return "Только что запущена";
+        if (min < 60) return "В игре " + min + " мин";
+        return "В игре " + (min / 60) + " ч" + (min % 60 > 0 ? " " + (min % 60) + " мин" : "");
     }
 }
