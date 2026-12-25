@@ -399,7 +399,7 @@ public final class StartCover extends FrameLayout implements Choreographer.Frame
         return BitmapFactory.decodeFile(f.getPath(), o);
     }
 
-    /** GalaxyNX Ultra luminous NX monogram badge (replaces legacy PeanutArt shell). */
+    /** GalaxyNX Ultra luminous NX monogram badge. */
     private static final class Shell extends View {
         private final android.graphics.Paint ring = new android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG);
         private final android.graphics.Paint text = new android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG);

@@ -143,7 +143,7 @@ public final class MainActivity extends Activity {
     }
 
     void gameSettingsAgainFor(String titleId) {
-        if (!isFinishing() && shell != null) shell.refreshAll();
+        if (!isFinishing() && settingsGame != null && settingsGame.titleId.equals(titleId) && shell != null) shell.refreshAll();
     }
 
     void gameSettingsTop() {

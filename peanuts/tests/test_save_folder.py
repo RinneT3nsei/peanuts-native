@@ -129,9 +129,10 @@ class OutOfReach(unittest.TestCase):
 
     def test_launcher_card(self):
         m = read('MainActivity.java')
+        bridge = read('NxMainBridge.java')
         problem = between(m, 'private Problem problem(Game g) {', 'String gone = gone(g);')
         self.assertIn('Folders.savesFolderProblem(this, g)', problem)
-        self.assertIn('play.setText("Fix the saves folder");', m)
+        self.assertIn('Folders.savesFolderDialog(a, g, sf)', bridge)
         self.assertIn('if (savesFolder != null) { Folders.savesFolderDialog(this, g, savesFolder); return; }', m)
 
 

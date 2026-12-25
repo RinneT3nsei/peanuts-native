@@ -102,9 +102,8 @@ class Wiring(unittest.TestCase):
         self.assertIn('ShaderUpgradeUi.before(this, g.titleId, new File(g.packDir), shaderInputs(g.titleId), false, sheet)', method(s, '    void updateShaders(Game g) {'))   # no "the game starts" there
 
     def test_a_killed_upgrades_file_goes_before_restamp_and_upgrade(self):
-        s = read(MAIN)
-        chk = method(s, '    private void check(Game card, TextView st, Ui.Action play, LinearLayout info) {')
-        self.assertLess(chk.index('ShaderUpgrade.cleanStale('), chk.index('Pack.restamp('))
+        b = read(APP / 'main/java/dev/nxnative/android/NxMainBridge.java')
+        self.assertLess(b.index('ShaderUpgrade.cleanStale('), b.index('Pack.restamp('))
         u = method(read(UI), '    public static boolean before(')
         self.assertLess(u.index('ShaderUpgrade.cleanStale('), u.index('ShaderUpgrade.candidates('))
 

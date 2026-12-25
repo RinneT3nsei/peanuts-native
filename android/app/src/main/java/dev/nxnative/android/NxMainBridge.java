@@ -74,6 +74,8 @@ final class NxMainBridge implements NxHostActions {
             List<NxModels.GameItem> out = new ArrayList<>(raw.size());
             for (Game g0 : raw) {
                 Game g = Folders.repack(a, g0);
+                dev.peanuts.build.ShaderUpgrade.cleanStale(new File(g.packDir), BuildConfig.NX_DMSH_VK_CHAIN, System.currentTimeMillis());
+                Pack.restamp(new File(g.packDir), g.titleId);
                 NxModels.GameItem item = new NxModels.GameItem(g.titleId, g.name, g.gameDir, g.packDir, g.used);
 
                 // Cover art: custom/icons dir first, then GameMeta fallback
