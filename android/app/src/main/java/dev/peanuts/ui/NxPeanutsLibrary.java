@@ -292,11 +292,11 @@ public final class NxPeanutsLibrary {
                 summary.append(t.base.file.getName());
             }
             if (!t.updates.isEmpty()) {
-                if (summary.length() > 0) summary.append(" · ");
+                if (summary.length() > 0) summary.append(" / ");
                 summary.append("Обновление ").append(ver.isEmpty() ? "(" + t.updates.size() + ")" : ver);
             }
             if (!t.dlcs.isEmpty()) {
-                if (summary.length() > 0) summary.append(" · ");
+                if (summary.length() > 0) summary.append(" / ");
                 summary.append(t.dlcs.size()).append(" DLC");
             }
 
