@@ -78,6 +78,29 @@ class GalaxyNxUiTest(unittest.TestCase):
         self.assertIn('FolderKinds.GAMES', facade)
         self.assertIn('BuildPipeline.start', facade)
 
+    def test_zero_overlap_docked_shell_and_oneui_layout(self):
+        shell = (NX_UI / 'NxShell.java').read_text(encoding='utf-8')
+        self.assertIn('mainLayout.setOrientation(LinearLayout.VERTICAL)', shell)
+        self.assertIn('mainLayout.setOrientation(LinearLayout.HORIZONTAL)', shell)
+
+        comp = (NX_UI / 'NxComponents.java').read_text(encoding='utf-8')
+        self.assertIn('public static LinearLayout rowPair(', comp)
+        self.assertIn('val.setMaxWidth(', comp)
+
+        lib = (NX_UI / 'NxLibraryScreen.java').read_text(encoding='utf-8')
+        self.assertIn('buildGameCard(', lib)
+        self.assertIn('FILTER_READY', lib)
+        self.assertIn('FILTER_BUILD', lib)
+
+        drv = (NX_UI / 'NxDriversScreen.java').read_text(encoding='utf-8')
+        self.assertIn('NxComponents.rowPair(', drv)
+
+        bld = (NX_UI / 'NxBuildsScreen.java').read_text(encoding='utf-8')
+        self.assertIn('NxComponents.rowPair(', bld)
+
+        gm = (APP / 'main/java/dev/peanuts/ingame/GameMenu.java').read_text(encoding='utf-8')
+        self.assertIn('HorizontalScrollView', gm)
+
     def test_main_activity_uses_nxshell_and_no_legacy_bananas(self):
         main = (LAUNCHER / 'MainActivity.java').read_text(encoding='utf-8')
         self.assertIn('dev.galaxynx.ui.NxShell', main)

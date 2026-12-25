@@ -13,16 +13,17 @@ import android.widget.TextView;
 import java.util.List;
 
 /**
- * 4-Step First-Run Onboarding Wizard for GalaxyNX Ultra (Obsidian AMOLED + Electric Ice):
+ * Clean 4-Step First-Run Onboarding Wizard for GalaxyNX Ultra (Samsung Galaxy S24 Ultra):
  * <ol>
- *   <li>Доступ ко всем файлам (All files access)</li>
+ *   <li>Доступ ко всем файлам</li>
  *   <li>Ключи консоли (prod.keys)</li>
- *   <li>Прошивка (Firmware folder or .zip)</li>
- *   <li>Папка с играми (+ необязательная папка обновлений и DLC)</li>
+ *   <li>Прошивка (Firmware)</li>
+ *   <li>Папка с играми (+ обновления и DLC)</li>
  * </ol>
+ * Uses a compact numbered progress stepper (1 — 2 — 3 — 4) so text never clips on any screen width.
  */
 public final class NxSetupOverlay extends FrameLayout {
-    private static final String[] STEP_TITLES = {"1 · Файлы", "2 · Ключи", "3 · Прошивка", "4 · Игры"};
+    private static final String[] STEP_NAMES = {"Доступ к файлам", "Ключи (prod.keys)", "Прошивка", "Папка с играми"};
 
     private final NxHostActions host;
     private final Runnable onCompleted;
@@ -30,6 +31,7 @@ public final class NxSetupOverlay extends FrameLayout {
 
     private final LinearLayout rootCol;
     private final LinearLayout stepperRow;
+    private final TextView stepSubtitle;
     private final LinearLayout cardHost;
 
     private int step = 0; // 0=Access, 1=Keys, 2=Firmware, 3=Games
@@ -42,7 +44,7 @@ public final class NxSetupOverlay extends FrameLayout {
         this.manualReopen = manualReopen;
         this.onCompleted = onCompleted;
 
-        setBackgroundColor(0xFA05060A);
+        setBackgroundColor(NxTheme.BG_VOID);
         setClickable(true);
         setFocusable(true);
 
@@ -62,33 +64,38 @@ public final class NxSetupOverlay extends FrameLayout {
         header.setGravity(Gravity.CENTER_HORIZONTAL);
 
         FrameLayout emblem = new FrameLayout(c);
-        emblem.setBackground(NxGlass.heroButton(c, NxTheme.ACCENT, 20));
-        emblem.addView(NxIcons.view(c, NxIcons.Glyph.CHIP, NxTheme.TEXT_ON_ACCENT, 30),
-                new LayoutParams(NxTheme.dp(c, 30), NxTheme.dp(c, 30), Gravity.CENTER));
-        header.addView(emblem, new LinearLayout.LayoutParams(NxTheme.dp(c, 60), NxTheme.dp(c, 60)));
+        emblem.setBackground(NxGlass.heroButton(c, NxTheme.ACCENT, 18));
+        emblem.addView(NxIcons.view(c, NxIcons.Glyph.CHIP, NxTheme.TEXT_ON_ACCENT, 28),
+                new LayoutParams(NxTheme.dp(c, 28), NxTheme.dp(c, 28), Gravity.CENTER));
+        header.addView(emblem, new LinearLayout.LayoutParams(NxTheme.dp(c, 56), NxTheme.dp(c, 56)));
 
-        TextView brand = NxTheme.label(c, "GALAXYNX ULTRA", 18f, NxTheme.TEXT_PRIMARY, 800);
-        brand.setLetterSpacing(0.14f);
+        TextView brand = NxTheme.label(c, "GalaxyNX Ultra", 20f, NxTheme.TEXT_PRIMARY, 800);
         LinearLayout.LayoutParams blp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
         blp.topMargin = NxTheme.dp(c, 12);
         header.addView(brand, blp);
 
-        TextView sub = NxTheme.mono(c, "НАСТРОЙКА · SAMSUNG GALAXY S24 ULTRA", 10.5f, NxTheme.ACCENT, 700);
-        sub.setLetterSpacing(0.08f);
+        TextView sub = NxTheme.mono(c, "ПЕРВОНАЧАЛЬНАЯ НАСТРОЙКА · S24 ULTRA", 10.5f, NxTheme.TEXT_MUTED, 700);
+        sub.setLetterSpacing(0.06f);
         LinearLayout.LayoutParams slp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
         slp.topMargin = NxTheme.dp(c, 4);
         header.addView(sub, slp);
 
         rootCol.addView(header, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
 
-        // 4-step progress strip
+        // Compact numbered 4-step indicator (1 — 2 — 3 — 4) — zero text clipping!
         stepperRow = new LinearLayout(c);
         stepperRow.setOrientation(LinearLayout.HORIZONTAL);
-        stepperRow.setGravity(Gravity.CENTER);
+        stepperRow.setGravity(Gravity.CENTER_VERTICAL);
         LinearLayout.LayoutParams stlp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
         stlp.topMargin = NxTheme.dp(c, 20);
-        stlp.bottomMargin = NxTheme.dp(c, 16);
         rootCol.addView(stepperRow, stlp);
+
+        stepSubtitle = NxTheme.label(c, "", 12.5f, NxTheme.ACCENT, 700);
+        stepSubtitle.setGravity(Gravity.CENTER);
+        LinearLayout.LayoutParams sslp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        sslp.topMargin = NxTheme.dp(c, 8);
+        sslp.bottomMargin = NxTheme.dp(c, 16);
+        rootCol.addView(stepSubtitle, sslp);
 
         // Main step card host
         cardHost = new LinearLayout(c);
@@ -100,8 +107,8 @@ public final class NxSetupOverlay extends FrameLayout {
 
     public void applyInsets(int l, int t, int r, int b) {
         Context c = getContext();
-        int h = NxTheme.dp(c, 20);
-        rootCol.setPadding(l + h, t + NxTheme.dp(c, 22), r + h, b + NxTheme.dp(c, 28));
+        int h = NxTheme.dp(c, 18);
+        rootCol.setPadding(l + h, t + NxTheme.dp(c, 20), r + h, b + NxTheme.dp(c, 24));
     }
 
     public void refresh() {
@@ -118,7 +125,6 @@ public final class NxSetupOverlay extends FrameLayout {
                 step = 0;
             }
         } else {
-            // Smooth auto-advance when user completes the current step
             if (step == 0 && !prevAccess && st.hasAccess) step = 1;
             else if (step == 1 && !prevKeys && st.hasKeys) step = 2;
             else if (step == 2 && !prevFonts && st.hasFonts) step = 3;
@@ -136,32 +142,39 @@ public final class NxSetupOverlay extends FrameLayout {
         stepperRow.removeAllViews();
         boolean[] done = {st.hasAccess, st.hasKeys, st.hasFonts, !st.gameDirs.isEmpty()};
 
-        for (int i = 0; i < STEP_TITLES.length; i++) {
+        for (int i = 0; i < 4; i++) {
             final int idx = i;
             boolean active = i == step;
             boolean ok = done[i];
-            int fg = active ? NxTheme.TEXT_PRIMARY : ok ? NxTheme.STATUS_OK : NxTheme.TEXT_MUTED;
-            int bg = active ? NxTheme.withAlpha(NxTheme.ACCENT, 40)
-                    : ok ? NxTheme.withAlpha(NxTheme.STATUS_OK, 26) : NxTheme.GLASS_PILL;
-            int stroke = active ? NxTheme.ACCENT
-                    : ok ? NxTheme.withAlpha(NxTheme.STATUS_OK, 120) : NxTheme.GLASS_STROKE;
 
-            TextView pill = NxTheme.label(c, (ok ? "✓ " : "") + STEP_TITLES[i], 10.5f, fg, active ? 800 : 700);
-            pill.setSingleLine(true);
-            pill.setGravity(Gravity.CENTER);
-            pill.setBackground(NxGlass.round(c, bg, stroke, 999));
-            pill.setPadding(NxTheme.dp(c, 8), NxTheme.dp(c, 7), NxTheme.dp(c, 8), NxTheme.dp(c, 7));
-            NxGlass.interactive(pill, active ? NxTheme.ACCENT : NxTheme.STATUS_OK);
-            pill.setOnClickListener(v -> {
+            if (i > 0) {
+                View line = new View(c);
+                line.setBackgroundColor(done[i - 1] ? NxTheme.STATUS_OK : 0x26FFFFFF);
+                LinearLayout.LayoutParams llp = new LinearLayout.LayoutParams(0, NxTheme.dp(c, 2), 1f);
+                llp.leftMargin = NxTheme.dp(c, 6);
+                llp.rightMargin = NxTheme.dp(c, 6);
+                stepperRow.addView(line, llp);
+            }
+
+            int bg = active ? NxTheme.ACCENT : ok ? NxTheme.STATUS_OK : NxTheme.BG_SURFACE;
+            int fg = (active || ok) ? NxTheme.TEXT_ON_ACCENT : NxTheme.TEXT_MUTED;
+            int stroke = (active || ok) ? 0 : NxTheme.GLASS_STROKE;
+
+            TextView dot = NxTheme.mono(c, ok && !active ? "✓" : String.valueOf(i + 1), 13f, fg, 800);
+            dot.setGravity(Gravity.CENTER);
+            dot.setBackground(NxGlass.round(c, bg, stroke, 999));
+            NxGlass.interactive(dot, NxTheme.ACCENT);
+            dot.setOnClickListener(v -> {
                 step = idx;
-                renderStepper(host.loadSetupState());
-                renderStepCard(host.loadSetupState());
+                NxModels.SetupSnapshot cur = host.loadSetupState();
+                renderStepper(cur);
+                renderStepCard(cur);
             });
-
-            LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f);
-            if (i > 0) lp.leftMargin = NxTheme.dp(c, 6);
-            stepperRow.addView(pill, lp);
+            int sz = NxTheme.dp(c, 32);
+            stepperRow.addView(dot, new LinearLayout.LayoutParams(sz, sz));
         }
+
+        stepSubtitle.setText("Шаг " + (step + 1) + " из 4 · " + STEP_NAMES[step]);
     }
 
     private void renderStepCard(NxModels.SetupSnapshot st) {
@@ -170,8 +183,8 @@ public final class NxSetupOverlay extends FrameLayout {
 
         LinearLayout card = new LinearLayout(c);
         card.setOrientation(LinearLayout.VERTICAL);
-        card.setBackground(NxGlass.card(c, 26));
-        card.setPadding(NxTheme.dp(c, 22), NxTheme.dp(c, 24), NxTheme.dp(c, 22), NxTheme.dp(c, 22));
+        card.setBackground(NxGlass.card(c, NxTheme.BG_ELEVATED, NxTheme.GLASS_STROKE, 22));
+        card.setPadding(NxTheme.dp(c, 20), NxTheme.dp(c, 22), NxTheme.dp(c, 20), NxTheme.dp(c, 20));
 
         if (step == 0) buildAccessStep(c, card, st);
         else if (step == 1) buildKeysStep(c, card, st);
@@ -195,8 +208,7 @@ public final class NxSetupOverlay extends FrameLayout {
             footer.addView(back, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT));
         }
 
-        View spacer = new View(c);
-        footer.addView(spacer, new LinearLayout.LayoutParams(0, 1, 1f));
+        footer.addView(new View(c), new LinearLayout.LayoutParams(0, 1, 1f));
 
         if (manualReopen) {
             TextView close = NxComponents.outlineButton(c, "Закрыть", NxTheme.TEXT_SECONDARY, v -> {
@@ -207,20 +219,18 @@ public final class NxSetupOverlay extends FrameLayout {
         cardHost.addView(footer, flp);
     }
 
-    // ---- Step 1: All files access ----
-
     private void buildAccessStep(Context c, LinearLayout card, NxModels.SetupSnapshot st) {
-        addStepHeader(c, card, "Шаг 1 из 4", "Доступ ко всем файлам",
+        addStepHeader(c, card, "Доступ ко всем файлам",
                 "Нужен для чтения ваших папок с играми (.nsp, .xci, .nsz, .nup), обновлений, DLC и кэша шейдеров напрямую с памяти телефона.");
 
         if (st.hasAccess) {
             addStatusBox(c, card, "✓ Доступ ко всем файлам разрешён", NxTheme.STATUS_OK);
-            addPrimaryCta(c, card, NxIcons.Glyph.PLAY, "ДАЛЕЕ К КЛЮЧАМ", NxTheme.STATUS_OK, v -> {
+            addPrimaryCta(c, card, NxIcons.Glyph.PLAY, "Далее к ключам", NxTheme.STATUS_OK, v -> {
                 step = 1;
                 refresh();
             });
         } else {
-            addPrimaryCta(c, card, NxIcons.Glyph.SHIELD, "РАЗРЕШИТЬ ДОСТУП", NxTheme.ACCENT, v -> host.openAllFilesAccess());
+            addPrimaryCta(c, card, NxIcons.Glyph.SHIELD, "Разрешить доступ", NxTheme.ACCENT, v -> host.openAllFilesAccess());
             addSecondaryAction(c, card, "Пропустить пока", v -> {
                 step = 1;
                 refresh();
@@ -228,25 +238,23 @@ public final class NxSetupOverlay extends FrameLayout {
         }
     }
 
-    // ---- Step 2: prod.keys ----
-
     private void buildKeysStep(Context c, LinearLayout card, NxModels.SetupSnapshot st) {
-        addStepHeader(c, card, "Шаг 2 из 4", "Ключи консоли (prod.keys)",
-                "Укажите файл prod.keys с вашей консоли. Он используется для расшифровки NSP / XCI / NSZ и извлечения шрифтов прошивки.");
+        addStepHeader(c, card, "Ключи консоли (prod.keys)",
+                "Укажите файл prod.keys с вашей консоли. Он нужен для расшифровки NSP / XCI / NSZ и извлечения шрифтов прошивки.");
 
         if (st.keysRejected) {
             addStatusBox(c, card, "Выбранный файл не является корректным prod.keys. Выберите другой файл.", NxTheme.STATUS_DANGER);
         }
 
         if (st.hasKeys) {
-            addStatusBox(c, card, "✓ Ключи prod.keys загружены и проверены", NxTheme.STATUS_OK);
-            addPrimaryCta(c, card, NxIcons.Glyph.PLAY, "ДАЛЕЕ К ПРОШИВКЕ", NxTheme.STATUS_OK, v -> {
+            addStatusBox(c, card, "✓ Ключи prod.keys загружены", NxTheme.STATUS_OK);
+            addPrimaryCta(c, card, NxIcons.Glyph.PLAY, "Далее к прошивке", NxTheme.STATUS_OK, v -> {
                 step = 2;
                 refresh();
             });
-            addSecondaryAction(c, card, "Выбрать другой файл prod.keys", v -> host.pickProdKeys());
+            addSecondaryAction(c, card, "Выбрать другой prod.keys", v -> host.pickProdKeys());
         } else {
-            addPrimaryCta(c, card, NxIcons.Glyph.SHIELD, "ВЫБРАТЬ PROD.KEYS", NxTheme.ACCENT, v -> host.pickProdKeys());
+            addPrimaryCta(c, card, NxIcons.Glyph.SHIELD, "Выбрать prod.keys", NxTheme.ACCENT, v -> host.pickProdKeys());
             addSecondaryAction(c, card, "Позже", v -> {
                 step = 2;
                 refresh();
@@ -254,28 +262,26 @@ public final class NxSetupOverlay extends FrameLayout {
         }
     }
 
-    // ---- Step 3: Firmware ----
-
     private void buildFirmwareStep(Context c, LinearLayout card, NxModels.SetupSnapshot st) {
-        addStepHeader(c, card, "Шаг 3 из 4", "Прошивка (Firmware)",
+        addStepHeader(c, card, "Прошивка (Firmware)",
                 "Выберите папку с файлами прошивки или архив firmware.zip (версия должна совпадать с prod.keys). Из неё извлекаются системные шрифты игр.");
 
         if (st.firmwareBusy) {
             addStatusBox(c, card, st.firmwareState.isEmpty() ? "Чтение прошивки…" : st.firmwareState, NxTheme.ACCENT);
         } else if (st.hasFonts) {
-            addStatusBox(c, card, "✓ Прошивка и системные шрифты установлены", NxTheme.STATUS_OK);
+            addStatusBox(c, card, "✓ Прошивка и системные шрифты готовы", NxTheme.STATUS_OK);
         } else if (!st.firmwareState.isEmpty()) {
             addStatusBox(c, card, st.firmwareState, NxTheme.STATUS_WARN);
         }
 
         if (st.hasFonts) {
-            addPrimaryCta(c, card, NxIcons.Glyph.PLAY, "ДАЛЕЕ К ПАПКЕ ИГР", NxTheme.STATUS_OK, v -> {
+            addPrimaryCta(c, card, NxIcons.Glyph.PLAY, "Далее к папке игр", NxTheme.STATUS_OK, v -> {
                 step = 3;
                 refresh();
             });
             addSecondaryAction(c, card, "Выбрать другую прошивку", v -> host.pickFirmwareFolder());
         } else {
-            addPrimaryCta(c, card, NxIcons.Glyph.LIBRARY, "ВЫБРАТЬ ПРОШИВКУ", NxTheme.ACCENT, v -> host.pickFirmwareFolder());
+            addPrimaryCta(c, card, NxIcons.Glyph.LIBRARY, "Выбрать прошивку", NxTheme.ACCENT, v -> host.pickFirmwareFolder());
             addSecondaryAction(c, card, "Позже", v -> {
                 step = 3;
                 refresh();
@@ -283,11 +289,9 @@ public final class NxSetupOverlay extends FrameLayout {
         }
     }
 
-    // ---- Step 4: Game folders (+ Updates/DLC) ----
-
     private void buildGamesStep(Context c, LinearLayout card, NxModels.SetupSnapshot st) {
-        addStepHeader(c, card, "Шаг 4 из 4", "Папка с играми",
-                "Выберите папку, где лежат ваши .nsp, .xci, .nsz, .xcz, .nup или дампы игр. Все игры внутри определятся автоматически, а обновления и DLC привяжутся по Title ID.");
+        addStepHeader(c, card, "Папка с играми",
+                "Выберите папку, где лежат ваши .nsp, .xci, .nsz, .xcz, .nup или дампы игр. Все игры и обновления внутри определятся автоматически.");
 
         if (!st.gameDirs.isEmpty()) {
             addFolderChips(c, card, "Папки с играми:", st.gameDirs, NxTheme.STATUS_OK);
@@ -297,40 +301,26 @@ public final class NxSetupOverlay extends FrameLayout {
         }
 
         if (st.gameDirs.isEmpty()) {
-            addPrimaryCta(c, card, NxIcons.Glyph.ADD, "ВЫБРАТЬ ПАПКУ С ИГРАМИ", NxTheme.ACCENT, v -> host.pickGamesFolder());
+            addPrimaryCta(c, card, NxIcons.Glyph.ADD, "Выбрать папку с играми", NxTheme.ACCENT, v -> host.pickGamesFolder());
             addSecondaryAction(c, card, "Добавить папку обновлений / DLC", v -> host.pickAddonsFolder());
         } else {
-            addPrimaryCta(c, card, NxIcons.Glyph.PLAY, "ЗАВЕРШИТЬ И СКАНИРОВАТЬ", NxTheme.STATUS_OK, v -> {
+            addPrimaryCta(c, card, NxIcons.Glyph.PLAY, "Завершить и сканировать", NxTheme.STATUS_OK, v -> {
                 host.finishSetup();
                 if (onCompleted != null) onCompleted.run();
             });
 
-            LinearLayout extraRow = new LinearLayout(c);
-            extraRow.setOrientation(LinearLayout.HORIZONTAL);
-            extraRow.setGravity(Gravity.CENTER);
-            TextView addMore = NxComponents.outlineButton(c, "＋ Ещё папку игр", NxTheme.TEXT_PRIMARY, v -> host.pickGamesFolder());
-            TextView addDlc = NxComponents.outlineButton(c, "＋ Обновления / DLC", NxTheme.ACCENT, v -> host.pickAddonsFolder());
-            extraRow.addView(addMore, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
-            LinearLayout.LayoutParams dlp = new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f);
-            dlp.leftMargin = NxTheme.dp(c, 8);
-            extraRow.addView(addDlc, dlp);
-            LinearLayout.LayoutParams elp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-            elp.topMargin = NxTheme.dp(c, 12);
-            card.addView(extraRow, elp);
+            TextView addMore = NxComponents.outlineButton(c, "＋ Ещё игры", NxTheme.TEXT_PRIMARY, v -> host.pickGamesFolder());
+            TextView addDlc = NxComponents.outlineButton(c, "＋ DLC / Патчи", NxTheme.ACCENT, v -> host.pickAddonsFolder());
+            LinearLayout pair = NxComponents.rowPair(c, addMore, addDlc);
+            LinearLayout.LayoutParams plp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+            plp.topMargin = NxTheme.dp(c, 10);
+            card.addView(pair, plp);
         }
     }
 
-    // ---- Helpers ----
-
-    private void addStepHeader(Context c, LinearLayout card, String kicker, String title, String desc) {
-        TextView k = NxTheme.mono(c, kicker.toUpperCase(), 11f, NxTheme.ACCENT, 800);
-        k.setLetterSpacing(0.10f);
-        card.addView(k);
-
-        TextView t = NxTheme.label(c, title, 22f, NxTheme.TEXT_PRIMARY, 800);
-        LinearLayout.LayoutParams tlp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-        tlp.topMargin = NxTheme.dp(c, 6);
-        card.addView(t, tlp);
+    private void addStepHeader(Context c, LinearLayout card, String title, String desc) {
+        TextView t = NxTheme.label(c, title, 20f, NxTheme.TEXT_PRIMARY, 800);
+        card.addView(t);
 
         TextView d = NxTheme.label(c, desc, 13.5f, NxTheme.TEXT_SECONDARY, 400);
         d.setLineSpacing(NxTheme.dpf(c, 3), 1f);
@@ -342,9 +332,9 @@ public final class NxSetupOverlay extends FrameLayout {
     private void addStatusBox(Context c, LinearLayout card, String text, int color) {
         TextView tv = NxTheme.label(c, text, 13f, color, 700);
         tv.setBackground(NxGlass.round(c, NxTheme.withAlpha(color, 26), NxTheme.withAlpha(color, 110), 14));
-        tv.setPadding(NxTheme.dp(c, 14), NxTheme.dp(c, 11), NxTheme.dp(c, 14), NxTheme.dp(c, 11));
+        tv.setPadding(NxTheme.dp(c, 13), NxTheme.dp(c, 10), NxTheme.dp(c, 13), NxTheme.dp(c, 10));
         LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-        lp.topMargin = NxTheme.dp(c, 16);
+        lp.topMargin = NxTheme.dp(c, 14);
         card.addView(tv, lp);
     }
 
@@ -369,13 +359,12 @@ public final class NxSetupOverlay extends FrameLayout {
     private void addPrimaryCta(Context c, LinearLayout card, NxIcons.Glyph icon, String label, int color, OnClickListener click) {
         LinearLayout btn = NxComponents.heroPlayButton(c, icon, label, color, click);
         LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-        lp.topMargin = NxTheme.dp(c, 20);
+        lp.topMargin = NxTheme.dp(c, 18);
         card.addView(btn, lp);
     }
 
     private void addSecondaryAction(Context c, LinearLayout card, String label, OnClickListener click) {
         TextView btn = NxComponents.outlineButton(c, label, NxTheme.TEXT_SECONDARY, click);
-        btn.setGravity(Gravity.CENTER);
         LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
         lp.topMargin = NxTheme.dp(c, 10);
         card.addView(btn, lp);

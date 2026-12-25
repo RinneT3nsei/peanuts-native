@@ -1,14 +1,6 @@
 package dev.galaxynx.ui;
 
 import android.content.Context;
-import android.graphics.Bitmap;
-import android.graphics.Canvas;
-import android.graphics.Color;
-import android.graphics.LinearGradient;
-import android.graphics.Paint;
-import android.graphics.RadialGradient;
-import android.graphics.Shader;
-import android.graphics.drawable.GradientDrawable;
 import android.text.Editable;
 import android.text.TextUtils;
 import android.text.TextWatcher;
@@ -30,34 +22,41 @@ import java.util.function.BiConsumer;
 import java.util.function.IntConsumer;
 
 /**
- * Console Hero (PS5 / SteamOS) Library Screen for GalaxyNX Ultra.
- * Full-bleed blurred game cover backdrop, dynamic per-game accent glow, giant glowing Play CTA,
- * adaptive Portrait/Landscape layout, and bottom cover carousel (with optional Grid toggle & inline search).
+ * Clean One UI Dark / Steam Deck Game Library Screen for Samsung Galaxy S24 Ultra.
+ * <ul>
+ *   <li>Clean non-crowded header (Title + Search / View toggle / Add).</li>
+ *   <li>Horizontally scrollable filter strip (Все · Готовые · Собрать · active GPU chip).</li>
+ *   <li>Default spacious Obsidian Game Cards (1-col portrait / 2-col landscape) with crisp covers,
+ *       full 2-line titles, clear status badges, and balanced 1-tap action buttons.</li>
+ *   <li>Optional 2-col (4-col landscape) Cover Grid mode via top-bar toggle.</li>
+ * </ul>
  */
 public final class NxLibraryScreen extends FrameLayout {
+    private static final int FILTER_ALL   = 0;
+    private static final int FILTER_READY = 1;
+    private static final int FILTER_BUILD = 2;
+
     private final NxHostActions host;
     private final BiConsumer<NxModels.GameItem, Integer> openHub;
     private final IntConsumer onAccent;
     private final Runnable openDrivers;
 
-    private final ImageView backdropImage;
-    private final AmbientGlowView ambientGlow;
     private final LinearLayout mainColumn;
-    private final TextView driverBadge;
-    private final EditText searchInput;
     private final LinearLayout searchBox;
+    private final EditText searchInput;
     private final ImageView viewToggleIcon;
-    private final FrameLayout stageHost;
+    private final LinearLayout filterStrip;
     private final LinearLayout accessBanner;
+    private final FrameLayout listHost;
 
     private final List<NxModels.GameItem> allGames = new ArrayList<>();
     private final List<NxModels.GameItem> filtered = new ArrayList<>();
     private String selectedKey;
+    private int activeFilter = FILTER_ALL;
     private boolean gridMode;
     private boolean searchOpen;
     private boolean landscape;
     private String searchQuery = "";
-    private int currentAccent = NxTheme.ACCENT;
     private int padL, padT, padR, padB;
 
     public NxLibraryScreen(Context c, NxHostActions host,
@@ -71,82 +70,61 @@ public final class NxLibraryScreen extends FrameLayout {
         this.openDrivers = openDrivers;
         setBackgroundColor(NxTheme.BG_VOID);
 
-        // Layer 1: Full-bleed hardware-blurred game cover backdrop
-        backdropImage = new ImageView(c);
-        backdropImage.setScaleType(ImageView.ScaleType.CENTER_CROP);
-        backdropImage.setAlpha(0.52f);
-        NxGlass.blur(backdropImage, 26f);
-        addView(backdropImage, new LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
-
-        // Layer 2: Cinematic obsidian vignette + dynamic per-game radial accent glow
-        ambientGlow = new AmbientGlowView(c);
-        addView(ambientGlow, new LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
-
-        // Layer 3: Foreground Console Hero layout
         mainColumn = new LinearLayout(c);
         mainColumn.setOrientation(LinearLayout.VERTICAL);
         addView(mainColumn, new LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
 
-        // Top Bar
+        // 1. Clean Top Header (Title + 3 compact icon buttons — never crowds!)
         LinearLayout topBar = new LinearLayout(c);
         topBar.setOrientation(LinearLayout.HORIZONTAL);
         topBar.setGravity(Gravity.CENTER_VERTICAL);
 
         LinearLayout brandCol = new LinearLayout(c);
         brandCol.setOrientation(LinearLayout.VERTICAL);
-        TextView brand = NxTheme.label(c, "GALAXYNX ULTRA", 14f, NxTheme.TEXT_PRIMARY, 800);
-        brand.setLetterSpacing(0.14f);
+        TextView brand = NxTheme.label(c, "GalaxyNX Ultra", 20f, NxTheme.TEXT_PRIMARY, 800);
+        brand.setSingleLine(true);
+        brand.setEllipsize(TextUtils.TruncateAt.END);
         TextView sub = NxTheme.mono(c, "S24 ULTRA · ADRENO 750", 10f, NxTheme.TEXT_MUTED, 700);
-        sub.setLetterSpacing(0.08f);
+        sub.setSingleLine(true);
+        sub.setLetterSpacing(0.06f);
         brandCol.addView(brand);
         LinearLayout.LayoutParams slp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
         slp.topMargin = NxTheme.dp(c, 2);
         brandCol.addView(sub, slp);
         topBar.addView(brandCol, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
 
-        // Active GPU driver pill (tappable -> jumps to Drivers tab)
-        driverBadge = NxTheme.mono(c, "Adreno", 11.5f, NxTheme.ACCENT, 700);
-        driverBadge.setSingleLine(true);
-        driverBadge.setMaxWidth(NxTheme.dp(c, 130));
-        driverBadge.setEllipsize(TextUtils.TruncateAt.END);
-        driverBadge.setBackground(NxGlass.pillButton(c, NxTheme.GLASS_PILL, NxTheme.GLASS_STROKE, 999));
-        driverBadge.setPadding(NxTheme.dp(c, 12), NxTheme.dp(c, 7), NxTheme.dp(c, 12), NxTheme.dp(c, 7));
-        NxGlass.interactive(driverBadge, NxTheme.ACCENT);
-        driverBadge.setOnClickListener(v -> { if (openDrivers != null) openDrivers.run(); });
-        LinearLayout.LayoutParams dlp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-        dlp.rightMargin = NxTheme.dp(c, 8);
-        topBar.addView(driverBadge, dlp);
-
         FrameLayout searchBtn = NxComponents.iconCircle(c, NxIcons.Glyph.SEARCH, NxTheme.TEXT_PRIMARY, "Поиск", v -> toggleSearch());
         LinearLayout.LayoutParams blp1 = new LinearLayout.LayoutParams(NxTheme.dp(c, 40), NxTheme.dp(c, 40));
-        blp1.rightMargin = NxTheme.dp(c, 8);
+        blp1.leftMargin = NxTheme.dp(c, 8);
         topBar.addView(searchBtn, blp1);
 
         FrameLayout viewBtn = NxComponents.iconCircle(c, NxIcons.Glyph.GRID, NxTheme.TEXT_PRIMARY, "Вид библиотеки", v -> {
             gridMode = !gridMode;
-            renderStage();
             updateViewToggleIcon();
+            renderContent();
         });
         viewToggleIcon = (ImageView) viewBtn.getChildAt(0);
         LinearLayout.LayoutParams blp2 = new LinearLayout.LayoutParams(NxTheme.dp(c, 40), NxTheme.dp(c, 40));
-        blp2.rightMargin = NxTheme.dp(c, 8);
+        blp2.leftMargin = NxTheme.dp(c, 6);
         topBar.addView(viewBtn, blp2);
 
-        FrameLayout addBtn = NxComponents.iconCircle(c, NxIcons.Glyph.ADD, NxTheme.ACCENT, "Добавить игру", v -> host.onAddGame());
-        topBar.addView(addBtn, new LinearLayout.LayoutParams(NxTheme.dp(c, 40), NxTheme.dp(c, 40)));
+        FrameLayout addBtn = NxComponents.iconCircle(c, NxIcons.Glyph.ADD, NxTheme.ACCENT, "Добавить игры", v -> host.onAddGame());
+        LinearLayout.LayoutParams blp3 = new LinearLayout.LayoutParams(NxTheme.dp(c, 40), NxTheme.dp(c, 40));
+        blp3.leftMargin = NxTheme.dp(c, 6);
+        topBar.addView(addBtn, blp3);
 
         mainColumn.addView(topBar, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
 
-        // Collapsible inline search box
+        // 2. Collapsible Search Box
         searchBox = new LinearLayout(c);
         searchBox.setOrientation(LinearLayout.HORIZONTAL);
         searchBox.setGravity(Gravity.CENTER_VERTICAL);
-        searchBox.setBackground(NxGlass.card(c, NxTheme.GLASS_PILL, NxTheme.GLASS_STROKE, 16));
-        searchBox.setPadding(NxTheme.dp(c, 14), NxTheme.dp(c, 4), NxTheme.dp(c, 10), NxTheme.dp(c, 4));
+        searchBox.setBackground(NxGlass.card(c, NxTheme.GLASS_PILL, NxTheme.GLASS_STROKE, 14));
+        searchBox.setPadding(NxTheme.dp(c, 12), NxTheme.dp(c, 3), NxTheme.dp(c, 8), NxTheme.dp(c, 3));
         searchBox.setVisibility(GONE);
 
         searchInput = new EditText(c);
-        searchInput.setHint("Найти игру по названию или Title ID…");
+        searchInput.setHint("Поиск по названию или Title ID…");
         searchInput.setHintTextColor(NxTheme.TEXT_MUTED);
         searchInput.setTextColor(NxTheme.TEXT_PRIMARY);
         searchInput.setTextSize(14f);
@@ -160,7 +138,7 @@ public final class NxLibraryScreen extends FrameLayout {
             }
             @Override public void afterTextChanged(Editable s) {}
         });
-        searchBox.addView(searchInput, new LinearLayout.LayoutParams(0, NxTheme.dp(c, 40), 1f));
+        searchBox.addView(searchInput, new LinearLayout.LayoutParams(0, NxTheme.dp(c, 38), 1f));
         FrameLayout clearSearch = NxComponents.iconCircle(c, NxIcons.Glyph.CLOSE, NxTheme.TEXT_SECONDARY, "Закрыть поиск", v -> {
             searchInput.setText("");
             toggleSearch();
@@ -170,30 +148,44 @@ public final class NxLibraryScreen extends FrameLayout {
         sblp.topMargin = NxTheme.dp(c, 10);
         mainColumn.addView(searchBox, sblp);
 
-        // Optional All-Files Access banner
+        // 3. Horizontally Scrollable Filter & Active GPU Strip (never overflows!)
+        HorizontalScrollView filterScroll = new HorizontalScrollView(c);
+        filterScroll.setHorizontalScrollBarEnabled(false);
+        filterStrip = new LinearLayout(c);
+        filterStrip.setOrientation(LinearLayout.HORIZONTAL);
+        filterStrip.setGravity(Gravity.CENTER_VERTICAL);
+        filterScroll.addView(filterStrip);
+        LinearLayout.LayoutParams fslp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        fslp.topMargin = NxTheme.dp(c, 10);
+        fslp.bottomMargin = NxTheme.dp(c, 6);
+        mainColumn.addView(filterScroll, fslp);
+
+        // 4. Optional All-Files-Access Warning Banner
         accessBanner = new LinearLayout(c);
         accessBanner.setOrientation(LinearLayout.HORIZONTAL);
         accessBanner.setGravity(Gravity.CENTER_VERTICAL);
-        accessBanner.setBackground(NxGlass.card(c, 0xCC2A1F0D, 0x66FBBF24, 16));
-        accessBanner.setPadding(NxTheme.dp(c, 14), NxTheme.dp(c, 10), NxTheme.dp(c, 14), NxTheme.dp(c, 10));
+        accessBanner.setBackground(NxGlass.card(c, 0xCC2A1F0D, 0x66FBBF24, 14));
+        accessBanner.setPadding(NxTheme.dp(c, 12), NxTheme.dp(c, 10), NxTheme.dp(c, 12), NxTheme.dp(c, 10));
         accessBanner.setVisibility(GONE);
-        TextView accTxt = NxTheme.label(c, "Нужен доступ ко всем файлам для чтения дампов и кэша", 12.5f, NxTheme.STATUS_WARN, 600);
+        TextView accTxt = NxTheme.label(c, "Нужен доступ ко всем файлам для чтения игр", 12.5f, NxTheme.STATUS_WARN, 600);
+        accTxt.setMaxLines(2);
         accessBanner.addView(accTxt, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
-        TextView accBtn = NxTheme.label(c, "Разрешить", 12.5f, NxTheme.TEXT_ON_ACCENT, 800);
-        accBtn.setBackground(NxGlass.round(c, NxTheme.STATUS_WARN, 0, 999));
-        accBtn.setPadding(NxTheme.dp(c, 12), NxTheme.dp(c, 6), NxTheme.dp(c, 12), NxTheme.dp(c, 6));
+        TextView accBtn = NxTheme.label(c, "Разрешить", 12f, NxTheme.TEXT_ON_ACCENT, 800);
+        accBtn.setSingleLine(true);
+        accBtn.setBackground(NxGlass.round(c, NxTheme.STATUS_WARN, 0, 10));
+        accBtn.setPadding(NxTheme.dp(c, 10), NxTheme.dp(c, 6), NxTheme.dp(c, 10), NxTheme.dp(c, 6));
         NxGlass.interactive(accBtn, NxTheme.STATUS_WARN);
         accBtn.setOnClickListener(v -> host.openAllFilesAccess());
         LinearLayout.LayoutParams ablp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
         ablp.leftMargin = NxTheme.dp(c, 10);
         accessBanner.addView(accBtn, ablp);
         LinearLayout.LayoutParams banLp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-        banLp.topMargin = NxTheme.dp(c, 10);
+        banLp.bottomMargin = NxTheme.dp(c, 8);
         mainColumn.addView(accessBanner, banLp);
 
-        // Main Hero / Grid Stage
-        stageHost = new FrameLayout(c);
-        mainColumn.addView(stageHost, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f));
+        // 5. Scrollable Game Cards / Grid Host
+        listHost = new FrameLayout(c);
+        mainColumn.addView(listHost, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f));
     }
 
     public void applyInsets(int left, int top, int right, int bottom, boolean isLandscape) {
@@ -202,20 +194,20 @@ public final class NxLibraryScreen extends FrameLayout {
         padR = right;
         padB = bottom;
         landscape = isLandscape;
-        int h = NxTheme.dp(getContext(), 18);
-        int v = NxTheme.dp(getContext(), 12);
-        mainColumn.setPadding(padL + h, padT + v, padR + h, padB + NxTheme.dp(getContext(), 6));
-        renderStage();
+        int h = NxTheme.dp(getContext(), 16);
+        int v = NxTheme.dp(getContext(), 10);
+        mainColumn.setPadding(padL + h, padT + v, padR + h, padB);
+        renderContent();
     }
 
     public void onLayoutModeChanged(boolean isLandscape) {
         landscape = isLandscape;
-        renderStage();
+        renderContent();
     }
 
     public void refresh() {
-        driverBadge.setText(host.activeDriverShort());
         accessBanner.setVisibility(host.hasAllFilesAccess() ? GONE : VISIBLE);
+        renderFilterStrip();
         host.loadLibraryAsync(items -> {
             allGames.clear();
             if (items != null) allGames.addAll(items);
@@ -225,7 +217,9 @@ public final class NxLibraryScreen extends FrameLayout {
 
     public void openSelectedHub() {
         NxModels.GameItem sel = selectedItem();
-        if (sel != null) openHub.accept(sel, 0);
+        if (sel == null) return;
+        if (sel.isScannedOnly) host.onOpenScannedFiles(sel);
+        else openHub.accept(sel, 0);
     }
 
     private void toggleSearch() {
@@ -239,21 +233,69 @@ public final class NxLibraryScreen extends FrameLayout {
                 gridMode ? NxIcons.Glyph.CAROUSEL : NxIcons.Glyph.GRID, NxTheme.TEXT_PRIMARY));
     }
 
+    private void renderFilterStrip() {
+        Context c = getContext();
+        filterStrip.removeAllViews();
+
+        int readyCnt = 0, buildCnt = 0;
+        for (NxModels.GameItem g : allGames) {
+            if (g.status == NxModels.GameStatus.READY || g.status == NxModels.GameStatus.UPDATING) readyCnt++;
+            else if (g.status == NxModels.GameStatus.NEEDS_BUILD || g.status == NxModels.GameStatus.BUILDING) buildCnt++;
+        }
+
+        addFilterChip(c, "Все (" + allGames.size() + ")", FILTER_ALL);
+        if (readyCnt > 0) addFilterChip(c, "Готовые (" + readyCnt + ")", FILTER_READY);
+        if (buildCnt > 0) addFilterChip(c, "Собрать (" + buildCnt + ")", FILTER_BUILD);
+
+        // Active GPU driver pill (tappable -> jumps to Drivers tab)
+        String drv = host.activeDriverShort();
+        if (drv != null && drv.length() > 18) drv = drv.substring(0, 17) + "…";
+        TextView gpuChip = NxTheme.mono(c, "GPU: " + drv + " ›", 11.5f, NxTheme.ACCENT, 700);
+        gpuChip.setSingleLine(true);
+        gpuChip.setBackground(NxGlass.pillButton(c, 0x1A38BDF8, 0x4438BDF8, 999));
+        gpuChip.setPadding(NxTheme.dp(c, 12), NxTheme.dp(c, 7), NxTheme.dp(c, 12), NxTheme.dp(c, 7));
+        NxGlass.interactive(gpuChip, NxTheme.ACCENT);
+        gpuChip.setOnClickListener(v -> { if (openDrivers != null) openDrivers.run(); });
+        LinearLayout.LayoutParams glp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        glp.leftMargin = NxTheme.dp(c, 8);
+        filterStrip.addView(gpuChip, glp);
+    }
+
+    private void addFilterChip(Context c, String label, int filterId) {
+        boolean active = activeFilter == filterId;
+        TextView chip = NxTheme.label(c, label, 12f, active ? NxTheme.TEXT_ON_ACCENT : NxTheme.TEXT_PRIMARY, active ? 800 : 600);
+        chip.setSingleLine(true);
+        chip.setBackground(active
+                ? NxGlass.heroButton(c, NxTheme.ACCENT, 999)
+                : NxGlass.pillButton(c, NxTheme.GLASS_PILL, NxTheme.GLASS_STROKE, 999));
+        chip.setPadding(NxTheme.dp(c, 13), NxTheme.dp(c, 7), NxTheme.dp(c, 13), NxTheme.dp(c, 7));
+        NxGlass.interactive(chip, NxTheme.ACCENT);
+        chip.setOnClickListener(v -> {
+            activeFilter = filterId;
+            applyFilterAndRender();
+        });
+        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        if (filterStrip.getChildCount() > 0) lp.leftMargin = NxTheme.dp(c, 7);
+        filterStrip.addView(chip, lp);
+    }
+
     private void applyFilterAndRender() {
         filtered.clear();
         for (NxModels.GameItem g : allGames) {
+            if (activeFilter == FILTER_READY
+                    && g.status != NxModels.GameStatus.READY && g.status != NxModels.GameStatus.UPDATING) continue;
+            if (activeFilter == FILTER_BUILD
+                    && g.status != NxModels.GameStatus.NEEDS_BUILD && g.status != NxModels.GameStatus.BUILDING) continue;
             if (searchQuery.isEmpty()
                     || g.name.toLowerCase(Locale.ROOT).contains(searchQuery)
                     || g.titleId.toLowerCase(Locale.ROOT).contains(searchQuery)) {
                 filtered.add(g);
             }
         }
-        if (selectedKey == null && !filtered.isEmpty()) {
-            selectedKey = filtered.get(0).key();
-        } else if (selectedKey != null && selectedItem() == null && !filtered.isEmpty()) {
-            selectedKey = filtered.get(0).key();
-        }
-        renderStage();
+        if (selectedKey == null && !filtered.isEmpty()) selectedKey = filtered.get(0).key();
+        if (onAccent != null) onAccent.accept(NxTheme.ACCENT);
+        renderFilterStrip();
+        renderContent();
     }
 
     private NxModels.GameItem selectedItem() {
@@ -261,317 +303,187 @@ public final class NxLibraryScreen extends FrameLayout {
         return filtered.isEmpty() ? null : filtered.get(0);
     }
 
-    private void selectGame(NxModels.GameItem g) {
-        if (g == null) return;
-        selectedKey = g.key();
-        updateBackdrop(g);
-        renderStage();
-    }
-
-    private void updateBackdrop(NxModels.GameItem g) {
-        if (g == null || g.cover == null) {
-            backdropImage.setImageDrawable(null);
-            currentAccent = NxTheme.ACCENT;
-        } else {
-            backdropImage.setImageBitmap(g.cover);
-            currentAccent = g.accent != 0 ? g.accent : NxTheme.ACCENT;
-        }
-        ambientGlow.setAccent(currentAccent);
-        driverBadge.setTextColor(currentAccent);
-        if (onAccent != null) onAccent.accept(currentAccent);
-    }
-
-    private void renderStage() {
+    private void renderContent() {
         Context c = getContext();
-        stageHost.removeAllViews();
+        listHost.removeAllViews();
 
         if (allGames.isEmpty()) {
-            updateBackdrop(null);
-            stageHost.addView(buildEmptyOnboarding(c), new LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
+            listHost.addView(buildEmptyState(c), new LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
             return;
         }
         if (filtered.isEmpty()) {
-            TextView empty = NxTheme.label(c, "По запросу ничего не найдено", 15f, NxTheme.TEXT_SECONDARY, 600);
+            TextView empty = NxTheme.label(c, "В этом разделе пока нет игр", 14.5f, NxTheme.TEXT_SECONDARY, 600);
             empty.setGravity(Gravity.CENTER);
-            stageHost.addView(empty, new LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
+            listHost.addView(empty, new LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
             return;
         }
 
-        NxModels.GameItem hero = selectedItem();
-        updateBackdrop(hero);
-
-        if (gridMode) {
-            stageHost.addView(buildGridStage(c), new LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
-        } else {
-            stageHost.addView(buildConsoleHeroStage(c, hero), new LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
-        }
-    }
-
-    /** Full PS5 / SteamOS Console Hero showcase + bottom cover carousel. */
-    private View buildConsoleHeroStage(Context c, NxModels.GameItem g) {
-        LinearLayout root = new LinearLayout(c);
-        root.setOrientation(LinearLayout.VERTICAL);
-
-        // Top flexible Hero section
-        ScrollView heroScroll = new ScrollView(c);
-        heroScroll.setFillViewport(true);
-        heroScroll.setVerticalScrollBarEnabled(false);
-
-        LinearLayout heroWrap = new LinearLayout(c);
-        heroWrap.setOrientation(landscape ? LinearLayout.HORIZONTAL : LinearLayout.VERTICAL);
-        heroWrap.setGravity(landscape ? Gravity.CENTER_VERTICAL : Gravity.BOTTOM);
-        heroWrap.setPadding(0, NxTheme.dp(c, landscape ? 8 : 16), 0, NxTheme.dp(c, 12));
-
-        // Cover art pedestal
-        FrameLayout coverFrame = buildHeroCoverPedestal(c, g, landscape ? 148 : 164);
-        if (landscape) {
-            LinearLayout.LayoutParams clp = new LinearLayout.LayoutParams(NxTheme.dp(c, 148), NxTheme.dp(c, 148));
-            clp.rightMargin = NxTheme.dp(c, 22);
-            heroWrap.addView(coverFrame, clp);
-        } else {
-            LinearLayout.LayoutParams clp = new LinearLayout.LayoutParams(NxTheme.dp(c, 164), NxTheme.dp(c, 164));
-            clp.gravity = Gravity.START;
-            clp.bottomMargin = NxTheme.dp(c, 16);
-            heroWrap.addView(coverFrame, clp);
-        }
-
-        // Metadata + CTA column
-        LinearLayout info = new LinearLayout(c);
-        info.setOrientation(LinearLayout.VERTICAL);
-
-        // Status + specs pills row
-        LinearLayout pills = new LinearLayout(c);
-        pills.setOrientation(LinearLayout.HORIZONTAL);
-        pills.setGravity(Gravity.CENTER_VERTICAL);
-        pills.addView(NxComponents.statusPill(c, g.statusLabel, statusColor(g.status)));
-        addMicroPill(c, pills, g.resLabel);
-        addMicroPill(c, pills, g.fpsLabel);
-        if (g.playedText != null && !g.playedText.isEmpty()) addMicroPill(c, pills, g.playedText);
-        info.addView(pills, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT));
-
-        // Giant Hero Title
-        TextView title = NxTheme.label(c, g.name, landscape ? 26f : 28f, NxTheme.TEXT_PRIMARY, 800);
-        title.setMaxLines(2);
-        title.setEllipsize(TextUtils.TruncateAt.END);
-        title.setShadowLayer(12f, 0f, 3f, 0x99000000);
-        LinearLayout.LayoutParams tlp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-        tlp.topMargin = NxTheme.dp(c, 10);
-        info.addView(title, tlp);
-
-        // Subtitle: version, publisher, active driver
-        StringBuilder meta = new StringBuilder();
-        if (g.version != null && !g.version.isEmpty()) {
-            meta.append(g.version.startsWith("v") ? g.version : "v" + g.version);
-        }
-        if (g.publisher != null && !g.publisher.isEmpty()) {
-            if (meta.length() > 0) meta.append("  ·  ");
-            meta.append(g.publisher);
-        }
-        if (g.driverLabel != null && !g.driverLabel.isEmpty()) {
-            if (meta.length() > 0) meta.append("  ·  ");
-            meta.append("GPU: ").append(g.driverLabel);
-        }
-        if (meta.length() > 0) {
-            TextView sub = NxTheme.label(c, meta.toString(), 13f, NxTheme.TEXT_SECONDARY, 500);
-            sub.setSingleLine(true);
-            sub.setEllipsize(TextUtils.TruncateAt.END);
-            LinearLayout.LayoutParams mlp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-            mlp.topMargin = NxTheme.dp(c, 5);
-            info.addView(sub, mlp);
-        }
-
-        if (g.statusReason != null && !g.statusReason.isEmpty() && g.status != NxModels.GameStatus.READY) {
-            TextView reason = NxTheme.label(c, g.statusReason, 12.5f, statusColor(g.status), 500);
-            reason.setMaxLines(2);
-            reason.setEllipsize(TextUtils.TruncateAt.END);
-            LinearLayout.LayoutParams rlp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-            rlp.topMargin = NxTheme.dp(c, 6);
-            info.addView(reason, rlp);
-        }
-
-        // Action Buttons Row: giant glowing ▶ ИГРАТЬ + Настройки + Сейвы
-        LinearLayout actions = new LinearLayout(c);
-        actions.setOrientation(LinearLayout.HORIZONTAL);
-        actions.setGravity(Gravity.CENTER_VERTICAL);
-
-        String ctaLabel = ctaLabelFor(g);
-        NxIcons.Glyph ctaIcon = g.status == NxModels.GameStatus.NEEDS_BUILD || g.status == NxModels.GameStatus.BUILDING
-                ? NxIcons.Glyph.BOLT : NxIcons.Glyph.PLAY;
-        int ctaColor = g.status == NxModels.GameStatus.PROBLEM || g.status == NxModels.GameStatus.UNSUPPORTED
-                ? NxTheme.STATUS_WARN : currentAccent;
-        LinearLayout primaryBtn = NxComponents.heroPlayButton(c, ctaIcon, ctaLabel, ctaColor, v -> host.onPrimaryAction(g));
-        LinearLayout.LayoutParams plp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-        plp.rightMargin = NxTheme.dp(c, 10);
-        actions.addView(primaryBtn, plp);
-
-        if (g.isScannedOnly) {
-            LinearLayout filesBtn = NxComponents.glassButton(c, NxIcons.Glyph.LIBRARY, "Файлы", NxTheme.TEXT_PRIMARY, v -> host.onOpenScannedFiles(g));
-            actions.addView(filesBtn, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT));
-        } else {
-            LinearLayout cfgBtn = NxComponents.glassButton(c, NxIcons.Glyph.SLIDERS, "Настройки", NxTheme.TEXT_PRIMARY, v -> openHub.accept(g, 0));
-            LinearLayout.LayoutParams glp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-            glp.rightMargin = NxTheme.dp(c, 10);
-            actions.addView(cfgBtn, glp);
-
-            if (!landscape) {
-                FrameLayout savesBtn = NxComponents.iconCircle(c, NxIcons.Glyph.SAVES, NxTheme.TEXT_PRIMARY, "Сохранения", v -> openHub.accept(g, 2));
-                actions.addView(savesBtn, new LinearLayout.LayoutParams(NxTheme.dp(c, 48), NxTheme.dp(c, 48)));
-            } else {
-                LinearLayout savesBtn = NxComponents.glassButton(c, NxIcons.Glyph.SAVES, "Сейвы", NxTheme.TEXT_PRIMARY, v -> openHub.accept(g, 2));
-                actions.addView(savesBtn, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT));
-            }
-        }
-
-        LinearLayout.LayoutParams alp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-        alp.topMargin = NxTheme.dp(c, 16);
-        info.addView(actions, alp);
-
-        if (landscape) {
-            heroWrap.addView(info, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
-        } else {
-            heroWrap.addView(info, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
-        }
-
-        heroScroll.addView(heroWrap);
-        root.addView(heroScroll, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f));
-
-        // Bottom Cover Carousel
-        LinearLayout carouselHeader = new LinearLayout(c);
-        carouselHeader.setOrientation(LinearLayout.HORIZONTAL);
-        carouselHeader.setGravity(Gravity.CENTER_VERTICAL);
-        TextView libTitle = NxTheme.label(c, "БИБЛИОТЕКА · " + filtered.size(), 11f, NxTheme.TEXT_MUTED, 700);
-        libTitle.setLetterSpacing(0.10f);
-        carouselHeader.addView(libTitle, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
-        LinearLayout.LayoutParams chlp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-        chlp.bottomMargin = NxTheme.dp(c, 8);
-        root.addView(carouselHeader, chlp);
-
-        HorizontalScrollView hsv = new HorizontalScrollView(c);
-        hsv.setHorizontalScrollBarEnabled(false);
-        hsv.setClipToPadding(false);
-        LinearLayout strip = new LinearLayout(c);
-        strip.setOrientation(LinearLayout.HORIZONTAL);
-        strip.setGravity(Gravity.CENTER_VERTICAL);
-        strip.setPadding(NxTheme.dp(c, 2), NxTheme.dp(c, 4), NxTheme.dp(c, 16), NxTheme.dp(c, 6));
-
-        int tileDp = landscape ? 88 : 104;
-        for (int i = 0; i < filtered.size(); i++) {
-            NxModels.GameItem item = filtered.get(i);
-            boolean active = item.key().equals(g.key());
-            View card = buildCarouselTile(c, item, active, tileDp);
-            LinearLayout.LayoutParams ilp = new LinearLayout.LayoutParams(NxTheme.dp(c, active ? tileDp + 10 : tileDp), ViewGroup.LayoutParams.WRAP_CONTENT);
-            if (i > 0) ilp.leftMargin = NxTheme.dp(c, 12);
-            strip.addView(card, ilp);
-        }
-        hsv.addView(strip);
-        root.addView(hsv, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
-        return root;
-    }
-
-    private FrameLayout buildHeroCoverPedestal(Context c, NxModels.GameItem g, int sizeDp) {
-        FrameLayout frame = new FrameLayout(c);
-        frame.setBackground(NxGlass.round(c, NxTheme.BG_ELEVATED, NxTheme.withAlpha(currentAccent, 140), 24));
-        frame.setElevation(NxTheme.dpf(c, 16));
-        frame.setClipToOutline(true);
-        frame.setOutlineProvider(new android.view.ViewOutlineProvider() {
-            @Override public void getOutline(View v, android.graphics.Outline o) {
-                o.setRoundRect(0, 0, v.getWidth(), v.getHeight(), NxTheme.dpf(c, 24));
-            }
-        });
-
-        if (g.cover != null) {
-            ImageView iv = new ImageView(c);
-            iv.setScaleType(ImageView.ScaleType.CENTER_CROP);
-            iv.setImageBitmap(g.cover);
-            frame.addView(iv, new LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
-        } else {
-            TextView monogram = NxTheme.label(c, initials(g.name), 44f, currentAccent, 800);
-            monogram.setGravity(Gravity.CENTER);
-            frame.addView(monogram, new LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
-        }
-
-        if (g.buildPercent >= 0 && g.buildPercent < 100) {
-            View dim = new View(c);
-            dim.setBackgroundColor(0x9905060A);
-            frame.addView(dim, new LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
-            NxComponents.ProgressRingView ring = new NxComponents.ProgressRingView(c);
-            ring.setProgress(g.buildPercent / 100f, currentAccent);
-            int rsz = NxTheme.dp(c, Math.round(sizeDp * 0.56f));
-            frame.addView(ring, new LayoutParams(rsz, rsz, Gravity.CENTER));
-            TextView pct = NxTheme.mono(c, g.buildPercent + "%", 15f, NxTheme.TEXT_PRIMARY, 800);
-            frame.addView(pct, new LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT, Gravity.CENTER));
-        }
-        return frame;
-    }
-
-    private View buildCarouselTile(Context c, NxModels.GameItem item, boolean active, int sizeDp) {
-        LinearLayout wrap = new LinearLayout(c);
-        wrap.setOrientation(LinearLayout.VERTICAL);
-        wrap.setGravity(Gravity.CENTER_HORIZONTAL);
-
-        int px = NxTheme.dp(c, active ? sizeDp + 8 : sizeDp);
-        FrameLayout art = new FrameLayout(c);
-        art.setBackground(NxGlass.round(c, NxTheme.BG_SURFACE,
-                active ? item.accent : NxTheme.GLASS_STROKE, 18));
-        art.setClipToOutline(true);
-        art.setOutlineProvider(new android.view.ViewOutlineProvider() {
-            @Override public void getOutline(View v, android.graphics.Outline o) {
-                o.setRoundRect(0, 0, v.getWidth(), v.getHeight(), NxTheme.dpf(c, 18));
-            }
-        });
-        if (item.cover != null) {
-            ImageView iv = new ImageView(c);
-            iv.setScaleType(ImageView.ScaleType.CENTER_CROP);
-            iv.setImageBitmap(item.cover);
-            art.addView(iv, new LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
-        } else {
-            TextView init = NxTheme.label(c, initials(item.name), 26f, item.accent, 800);
-            init.setGravity(Gravity.CENTER);
-            art.addView(init, new LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
-        }
-
-        // Small status dot top-right
-        View dot = new View(c);
-        dot.setBackground(NxGlass.round(c, statusColor(item.status), 0xFF05060A, 999));
-        LayoutParams dlp = new LayoutParams(NxTheme.dp(c, 11), NxTheme.dp(c, 11), Gravity.TOP | Gravity.END);
-        dlp.topMargin = NxTheme.dp(c, 7);
-        dlp.rightMargin = NxTheme.dp(c, 7);
-        art.addView(dot, dlp);
-
-        wrap.addView(art, new LinearLayout.LayoutParams(px, px));
-
-        TextView name = NxTheme.label(c, item.name, 11.5f, active ? NxTheme.TEXT_PRIMARY : NxTheme.TEXT_SECONDARY, active ? 700 : 500);
-        name.setSingleLine(true);
-        name.setEllipsize(TextUtils.TruncateAt.END);
-        name.setGravity(Gravity.CENTER);
-        LinearLayout.LayoutParams nlp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-        nlp.topMargin = NxTheme.dp(c, 6);
-        wrap.addView(name, nlp);
-
-        NxGlass.interactive(wrap, item.accent);
-        wrap.setOnClickListener(v -> {
-            if (active) {
-                if (item.isScannedOnly) host.onOpenScannedFiles(item);
-                else openHub.accept(item, 0);
-            } else selectGame(item);
-        });
-        wrap.setOnLongClickListener(v -> {
-            selectGame(item);
-            if (item.isScannedOnly) host.onOpenScannedFiles(item);
-            else openHub.accept(item, 0);
-            return true;
-        });
-        return wrap;
-    }
-
-    /** Optional clean Grid View when user toggles the Grid icon. */
-    private View buildGridStage(Context c) {
         ScrollView sv = new ScrollView(c);
         sv.setVerticalScrollBarEnabled(false);
         LinearLayout col = new LinearLayout(c);
         col.setOrientation(LinearLayout.VERTICAL);
-        col.setPadding(0, NxTheme.dp(c, 12), 0, NxTheme.dp(c, 16));
+        col.setPadding(0, NxTheme.dp(c, 6), 0, NxTheme.dp(c, 18));
 
+        if (gridMode) {
+            buildGridInto(c, col);
+        } else {
+            buildCardsInto(c, col);
+        }
+
+        sv.addView(col, new LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+        listHost.addView(sv, new LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
+    }
+
+    /** Default Mode: Spacious, readable Obsidian Game Cards (1 col portrait / 2 col landscape). */
+    private void buildCardsInto(Context c, LinearLayout col) {
+        int cols = landscape ? 2 : 1;
+        LinearLayout row = null;
+        for (int i = 0; i < filtered.size(); i++) {
+            NxModels.GameItem g = filtered.get(i);
+            View card = buildGameCard(c, g);
+            if (cols == 1) {
+                LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+                if (i > 0) lp.topMargin = NxTheme.dp(c, 10);
+                col.addView(card, lp);
+            } else {
+                if (i % cols == 0) {
+                    row = new LinearLayout(c);
+                    row.setOrientation(LinearLayout.HORIZONTAL);
+                    LinearLayout.LayoutParams rlp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+                    if (i > 0) rlp.topMargin = NxTheme.dp(c, 10);
+                    col.addView(row, rlp);
+                }
+                LinearLayout.LayoutParams clp = new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f);
+                if (i % cols > 0) clp.leftMargin = NxTheme.dp(c, 10);
+                row.addView(card, clp);
+            }
+        }
+        if (cols == 2 && row != null && filtered.size() % 2 == 1) {
+            View sp = new View(c);
+            LinearLayout.LayoutParams clp = new LinearLayout.LayoutParams(0, 1, 1f);
+            clp.leftMargin = NxTheme.dp(c, 10);
+            row.addView(sp, clp);
+        }
+    }
+
+    private View buildGameCard(Context c, NxModels.GameItem g) {
+        LinearLayout card = new LinearLayout(c);
+        card.setOrientation(LinearLayout.VERTICAL);
+        int stColor = statusColor(g.status);
+        int stroke = g.status == NxModels.GameStatus.BUILDING
+                ? NxTheme.withAlpha(NxTheme.STATUS_WARN, 130)
+                : NxTheme.GLASS_STROKE;
+        card.setBackground(NxGlass.card(c, NxTheme.BG_ELEVATED, stroke, 18));
+        card.setPadding(NxTheme.dp(c, 12), NxTheme.dp(c, 12), NxTheme.dp(c, 12), NxTheme.dp(c, 12));
+
+        // Top row: Cover (74dp) + Full Title & Meta (weight=1)
+        LinearLayout top = new LinearLayout(c);
+        top.setOrientation(LinearLayout.HORIZONTAL);
+        top.setGravity(Gravity.CENTER_VERTICAL);
+
+        FrameLayout cover = buildCoverBox(c, g, 74, 14);
+        LinearLayout.LayoutParams cvlp = new LinearLayout.LayoutParams(NxTheme.dp(c, 74), NxTheme.dp(c, 74));
+        cvlp.rightMargin = NxTheme.dp(c, 12);
+        top.addView(cover, cvlp);
+
+        LinearLayout info = new LinearLayout(c);
+        info.setOrientation(LinearLayout.VERTICAL);
+
+        TextView title = NxTheme.label(c, g.name, 16f, NxTheme.TEXT_PRIMARY, 800);
+        title.setMaxLines(2);
+        title.setEllipsize(TextUtils.TruncateAt.END);
+        info.addView(title);
+
+        // Status pill + version
+        LinearLayout statusRow = new LinearLayout(c);
+        statusRow.setOrientation(LinearLayout.HORIZONTAL);
+        statusRow.setGravity(Gravity.CENTER_VERTICAL);
+        statusRow.addView(NxComponents.statusPill(c, g.statusLabel, stColor));
+        if (g.version != null && !g.version.isEmpty()) {
+            String vStr = g.version.startsWith("v") ? g.version : "v" + g.version;
+            TextView vTv = NxTheme.mono(c, vStr, 11.5f, NxTheme.TEXT_MUTED, 700);
+            vTv.setSingleLine(true);
+            LinearLayout.LayoutParams vlp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+            vlp.leftMargin = NxTheme.dp(c, 8);
+            statusRow.addView(vTv, vlp);
+        }
+        LinearLayout.LayoutParams srlp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        srlp.topMargin = NxTheme.dp(c, 6);
+        info.addView(statusRow, srlp);
+
+        // Single clean metadata/reason line
+        String subLine = detailLineFor(g);
+        if (!subLine.isEmpty()) {
+            TextView sub = NxTheme.label(c, subLine, 12f,
+                    g.status == NxModels.GameStatus.PROBLEM ? NxTheme.STATUS_DANGER : NxTheme.TEXT_SECONDARY, 500);
+            sub.setSingleLine(true);
+            sub.setEllipsize(TextUtils.TruncateAt.END);
+            LinearLayout.LayoutParams subLp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+            subLp.topMargin = NxTheme.dp(c, 5);
+            info.addView(sub, subLp);
+        }
+
+        top.addView(info, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+        NxGlass.interactive(top, g.accent);
+        top.setOnClickListener(v -> {
+            selectedKey = g.key();
+            if (g.isScannedOnly) host.onOpenScannedFiles(g);
+            else openHub.accept(g, 0);
+        });
+        card.addView(top);
+
+        // Bottom Action Row: Primary CTA (weight=1) + compact square icon buttons (44dp) — ZERO overlap!
+        LinearLayout actions = new LinearLayout(c);
+        actions.setOrientation(LinearLayout.HORIZONTAL);
+        actions.setGravity(Gravity.CENTER_VERTICAL);
+
+        View primaryBtn;
+        if (g.status == NxModels.GameStatus.UNSUPPORTED) {
+            primaryBtn = NxComponents.glassButton(c, NxIcons.Glyph.SHIELD, "Не поддерживается", NxTheme.TEXT_MUTED,
+                    v -> host.onPrimaryAction(g));
+        } else {
+            NxIcons.Glyph icon = (g.status == NxModels.GameStatus.NEEDS_BUILD || g.status == NxModels.GameStatus.BUILDING)
+                    ? NxIcons.Glyph.BOLT : NxIcons.Glyph.PLAY;
+            int ctaColor = g.status == NxModels.GameStatus.READY || g.status == NxModels.GameStatus.UPDATING
+                    ? NxTheme.ACCENT
+                    : g.status == NxModels.GameStatus.NEEDS_BUILD || g.status == NxModels.GameStatus.BUILDING
+                    ? NxTheme.STATUS_WARN : NxTheme.STATUS_DANGER;
+            primaryBtn = NxComponents.heroPlayButton(c, icon, ctaLabelFor(g), ctaColor, v -> {
+                selectedKey = g.key();
+                host.onPrimaryAction(g);
+            });
+        }
+        actions.addView(primaryBtn, new LinearLayout.LayoutParams(0, NxTheme.dp(c, 44), 1f));
+
+        if (g.isScannedOnly) {
+            FrameLayout filesBtn = NxComponents.iconCircle(c, NxIcons.Glyph.LIBRARY, NxTheme.TEXT_PRIMARY, "Файлы игры",
+                    v -> { selectedKey = g.key(); host.onOpenScannedFiles(g); });
+            LinearLayout.LayoutParams flp = new LinearLayout.LayoutParams(NxTheme.dp(c, 44), NxTheme.dp(c, 44));
+            flp.leftMargin = NxTheme.dp(c, 8);
+            actions.addView(filesBtn, flp);
+        } else {
+            FrameLayout cfgBtn = NxComponents.iconCircle(c, NxIcons.Glyph.SLIDERS, NxTheme.TEXT_PRIMARY, "Настройки игры",
+                    v -> { selectedKey = g.key(); openHub.accept(g, 0); });
+            LinearLayout.LayoutParams clp = new LinearLayout.LayoutParams(NxTheme.dp(c, 44), NxTheme.dp(c, 44));
+            clp.leftMargin = NxTheme.dp(c, 8);
+            actions.addView(cfgBtn, clp);
+
+            FrameLayout saveBtn = NxComponents.iconCircle(c, NxIcons.Glyph.SAVES, NxTheme.TEXT_PRIMARY, "Сохранения",
+                    v -> { selectedKey = g.key(); openHub.accept(g, 2); });
+            LinearLayout.LayoutParams svlp = new LinearLayout.LayoutParams(NxTheme.dp(c, 44), NxTheme.dp(c, 44));
+            svlp.leftMargin = NxTheme.dp(c, 8);
+            actions.addView(saveBtn, svlp);
+        }
+
+        LinearLayout.LayoutParams alp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        alp.topMargin = NxTheme.dp(c, 11);
+        card.addView(actions, alp);
+
+        return card;
+    }
+
+    /** Optional Cover Grid Mode (2 cols portrait / 4 cols landscape). */
+    private void buildGridInto(Context c, LinearLayout col) {
         int cols = landscape ? 4 : 2;
         LinearLayout row = null;
         for (int i = 0; i < filtered.size(); i++) {
@@ -579,14 +491,14 @@ public final class NxLibraryScreen extends FrameLayout {
                 row = new LinearLayout(c);
                 row.setOrientation(LinearLayout.HORIZONTAL);
                 LinearLayout.LayoutParams rlp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-                if (i > 0) rlp.topMargin = NxTheme.dp(c, 12);
+                if (i > 0) rlp.topMargin = NxTheme.dp(c, 10);
                 col.addView(row, rlp);
             }
             NxModels.GameItem g = filtered.get(i);
-            View card = buildGridCard(c, g);
+            View tile = buildGridTile(c, g);
             LinearLayout.LayoutParams clp = new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f);
-            if (i % cols > 0) clp.leftMargin = NxTheme.dp(c, 12);
-            row.addView(card, clp);
+            if (i % cols > 0) clp.leftMargin = NxTheme.dp(c, 10);
+            row.addView(tile, clp);
         }
         if (row != null) {
             int rem = filtered.size() % cols;
@@ -594,43 +506,25 @@ public final class NxLibraryScreen extends FrameLayout {
                 for (int k = rem; k < cols; k++) {
                     View sp = new View(c);
                     LinearLayout.LayoutParams clp = new LinearLayout.LayoutParams(0, 1, 1f);
-                    clp.leftMargin = NxTheme.dp(c, 12);
+                    clp.leftMargin = NxTheme.dp(c, 10);
                     row.addView(sp, clp);
                 }
             }
         }
-        sv.addView(col);
-        return sv;
     }
 
-    private View buildGridCard(Context c, NxModels.GameItem g) {
+    private View buildGridTile(Context c, NxModels.GameItem g) {
         LinearLayout card = new LinearLayout(c);
         card.setOrientation(LinearLayout.VERTICAL);
-        card.setBackground(NxGlass.card(c, NxTheme.R_TILE));
-        card.setPadding(NxTheme.dp(c, 10), NxTheme.dp(c, 10), NxTheme.dp(c, 10), NxTheme.dp(c, 12));
+        card.setBackground(NxGlass.card(c, NxTheme.BG_ELEVATED, NxTheme.GLASS_STROKE, 16));
+        card.setPadding(NxTheme.dp(c, 9), NxTheme.dp(c, 9), NxTheme.dp(c, 9), NxTheme.dp(c, 10));
 
-        FrameLayout art = new FrameLayout(c);
-        art.setBackground(NxGlass.round(c, NxTheme.BG_ELEVATED, NxTheme.withAlpha(g.accent, 90), 14));
-        art.setClipToOutline(true);
-        art.setOutlineProvider(new android.view.ViewOutlineProvider() {
-            @Override public void getOutline(View v, android.graphics.Outline o) {
-                o.setRoundRect(0, 0, v.getWidth(), v.getHeight(), NxTheme.dpf(c, 14));
-            }
-        });
-        if (g.cover != null) {
-            ImageView iv = new ImageView(c);
-            iv.setScaleType(ImageView.ScaleType.CENTER_CROP);
-            iv.setImageBitmap(g.cover);
-            art.addView(iv, new LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
-        } else {
-            TextView init = NxTheme.label(c, initials(g.name), 30f, g.accent, 800);
-            init.setGravity(Gravity.CENTER);
-            art.addView(init, new LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
-        }
-        card.addView(art, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, NxTheme.dp(c, 128)));
+        FrameLayout cover = buildCoverBox(c, g, 0, 12);
+        card.addView(cover, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, NxTheme.dp(c, 132)));
 
         TextView name = NxTheme.label(c, g.name, 13.5f, NxTheme.TEXT_PRIMARY, 700);
         name.setMaxLines(2);
+        name.setMinLines(2);
         name.setEllipsize(TextUtils.TruncateAt.END);
         LinearLayout.LayoutParams nlp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
         nlp.topMargin = NxTheme.dp(c, 8);
@@ -643,85 +537,114 @@ public final class NxLibraryScreen extends FrameLayout {
 
         NxGlass.interactive(card, g.accent);
         card.setOnClickListener(v -> {
-            selectGame(g);
+            selectedKey = g.key();
+            if (g.status == NxModels.GameStatus.READY || g.status == NxModels.GameStatus.UPDATING) {
+                host.onLaunchGame(g);
+            } else if (g.isScannedOnly) {
+                host.onOpenScannedFiles(g);
+            } else {
+                openHub.accept(g, 0);
+            }
+        });
+        card.setOnLongClickListener(v -> {
+            selectedKey = g.key();
             if (g.isScannedOnly) host.onOpenScannedFiles(g);
             else openHub.accept(g, 0);
+            return true;
         });
         return card;
     }
 
-    /** Clean Russian onboarding card when the library is empty. */
-    private View buildEmptyOnboarding(Context c) {
+    private FrameLayout buildCoverBox(Context c, NxModels.GameItem g, int sizeDp, int radiusDp) {
+        FrameLayout art = new FrameLayout(c);
+        art.setBackground(NxGlass.round(c, NxTheme.BG_SURFACE, NxTheme.withAlpha(g.accent, 80), radiusDp));
+        art.setClipToOutline(true);
+        art.setOutlineProvider(new android.view.ViewOutlineProvider() {
+            @Override public void getOutline(View v, android.graphics.Outline o) {
+                o.setRoundRect(0, 0, v.getWidth(), v.getHeight(), NxTheme.dpf(c, radiusDp));
+            }
+        });
+        if (g.cover != null) {
+            ImageView iv = new ImageView(c);
+            iv.setScaleType(ImageView.ScaleType.CENTER_CROP);
+            iv.setImageBitmap(g.cover);
+            art.addView(iv, new LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
+        } else {
+            TextView init = NxTheme.label(c, initials(g.name), sizeDp > 0 ? 22f : 28f, g.accent, 800);
+            init.setGravity(Gravity.CENTER);
+            art.addView(init, new LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
+        }
+        return art;
+    }
+
+    private View buildEmptyState(Context c) {
         ScrollView sv = new ScrollView(c);
         sv.setFillViewport(true);
         LinearLayout center = new LinearLayout(c);
         center.setOrientation(LinearLayout.VERTICAL);
         center.setGravity(Gravity.CENTER);
-        center.setPadding(NxTheme.dp(c, 8), NxTheme.dp(c, 16), NxTheme.dp(c, 8), NxTheme.dp(c, 16));
+        center.setPadding(NxTheme.dp(c, 4), NxTheme.dp(c, 16), NxTheme.dp(c, 4), NxTheme.dp(c, 16));
 
         LinearLayout card = new LinearLayout(c);
         card.setOrientation(LinearLayout.VERTICAL);
         card.setGravity(Gravity.CENTER_HORIZONTAL);
-        card.setBackground(NxGlass.card(c, 26));
-        card.setPadding(NxTheme.dp(c, 24), NxTheme.dp(c, 28), NxTheme.dp(c, 24), NxTheme.dp(c, 24));
+        card.setBackground(NxGlass.card(c, NxTheme.BG_ELEVATED, NxTheme.GLASS_STROKE, 22));
+        card.setPadding(NxTheme.dp(c, 22), NxTheme.dp(c, 26), NxTheme.dp(c, 22), NxTheme.dp(c, 22));
 
         FrameLayout emblem = new FrameLayout(c);
-        emblem.setBackground(NxGlass.heroButton(c, NxTheme.ACCENT, 22));
-        emblem.addView(NxIcons.view(c, NxIcons.Glyph.CHIP, NxTheme.TEXT_ON_ACCENT, 34),
-                new LayoutParams(NxTheme.dp(c, 34), NxTheme.dp(c, 34), Gravity.CENTER));
-        card.addView(emblem, new LinearLayout.LayoutParams(NxTheme.dp(c, 68), NxTheme.dp(c, 68)));
+        emblem.setBackground(NxGlass.heroButton(c, NxTheme.ACCENT, 18));
+        emblem.addView(NxIcons.view(c, NxIcons.Glyph.LIBRARY, NxTheme.TEXT_ON_ACCENT, 28),
+                new LayoutParams(NxTheme.dp(c, 28), NxTheme.dp(c, 28), Gravity.CENTER));
+        card.addView(emblem, new LinearLayout.LayoutParams(NxTheme.dp(c, 60), NxTheme.dp(c, 60)));
 
-        TextView h = NxTheme.label(c, "Добро пожаловать в GalaxyNX Ultra", 21f, NxTheme.TEXT_PRIMARY, 800);
+        TextView h = NxTheme.label(c, "Библиотека пуста", 20f, NxTheme.TEXT_PRIMARY, 800);
         h.setGravity(Gravity.CENTER);
         LinearLayout.LayoutParams hlp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-        hlp.topMargin = NxTheme.dp(c, 16);
+        hlp.topMargin = NxTheme.dp(c, 14);
         card.addView(h, hlp);
 
-        TextView p = NxTheme.label(c, "Оптимизировано для Samsung Galaxy S24 Ultra (Snapdragon 8 Gen 3 · Adreno 750). Выберите папку с играми (.nsp / .xci / .nsz / .nup) — все игры и обновления найдутся автоматически.",
+        TextView p = NxTheme.label(c, "Выберите папку с файлами игр (.nsp, .xci, .nsz, .nup) — все игры, обновления и DLC найдутся автоматически.",
                 13.5f, NxTheme.TEXT_SECONDARY, 400);
         p.setGravity(Gravity.CENTER);
         LinearLayout.LayoutParams plp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
         plp.topMargin = NxTheme.dp(c, 8);
         card.addView(p, plp);
 
-        LinearLayout steps = new LinearLayout(c);
-        steps.setOrientation(LinearLayout.HORIZONTAL);
-        steps.setGravity(Gravity.CENTER);
-        String[] st = {"1 · Ключи", "2 · Прошивка", "3 · Папка игр"};
-        for (int i = 0; i < st.length; i++) {
-            TextView chip = NxComponents.statusPill(c, st[i], i == 2 ? NxTheme.STATUS_OK : NxTheme.ACCENT);
-            LinearLayout.LayoutParams clp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-            if (i > 0) clp.leftMargin = NxTheme.dp(c, 8);
-            steps.addView(chip, clp);
-        }
-        LinearLayout.LayoutParams stlp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-        stlp.topMargin = NxTheme.dp(c, 18);
-        card.addView(steps, stlp);
-
-        LinearLayout cta = NxComponents.heroPlayButton(c, NxIcons.Glyph.ADD, "ВЫБРАТЬ ПАПКУ С ИГРАМИ", NxTheme.ACCENT, v -> host.pickGamesFolder());
-        LinearLayout.LayoutParams ctlp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-        ctlp.topMargin = NxTheme.dp(c, 22);
+        LinearLayout cta = NxComponents.heroPlayButton(c, NxIcons.Glyph.ADD, "Выбрать папку с играми", NxTheme.ACCENT, v -> host.pickGamesFolder());
+        LinearLayout.LayoutParams ctlp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        ctlp.topMargin = NxTheme.dp(c, 20);
         card.addView(cta, ctlp);
 
-        TextView wizardBtn = NxComponents.outlineButton(c, "Запустить мастер настройки", NxTheme.TEXT_SECONDARY, v -> host.reopenSetupWizard());
-        LinearLayout.LayoutParams wlp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-        wlp.topMargin = NxTheme.dp(c, 12);
-        card.addView(wizardBtn, wlp);
+        TextView wizard = NxComponents.outlineButton(c, "Открыть мастер настройки", NxTheme.TEXT_SECONDARY, v -> host.reopenSetupWizard());
+        LinearLayout.LayoutParams wlp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        wlp.topMargin = NxTheme.dp(c, 10);
+        card.addView(wizard, wlp);
 
         center.addView(card, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
         sv.addView(center);
         return sv;
     }
 
-    private void addMicroPill(Context c, LinearLayout row, String text) {
-        if (text == null || text.isEmpty()) return;
-        TextView tv = NxTheme.mono(c, text, 11f, NxTheme.TEXT_SECONDARY, 700);
-        tv.setSingleLine(true);
-        tv.setBackground(NxGlass.round(c, 0x260E1320, NxTheme.GLASS_STROKE, 999));
-        tv.setPadding(NxTheme.dp(c, 9), NxTheme.dp(c, 4), NxTheme.dp(c, 9), NxTheme.dp(c, 4));
-        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-        lp.leftMargin = NxTheme.dp(c, 6);
-        row.addView(tv, lp);
+    private static String detailLineFor(NxModels.GameItem g) {
+        if (g.status == NxModels.GameStatus.READY || g.status == NxModels.GameStatus.UPDATING) {
+            StringBuilder sb = new StringBuilder();
+            if (g.resLabel != null && !g.resLabel.isEmpty()) sb.append(g.resLabel);
+            if (g.fpsLabel != null && !g.fpsLabel.isEmpty()) {
+                if (sb.length() > 0) sb.append(" · ");
+                sb.append(g.fpsLabel);
+            }
+            if (g.playedText != null && !g.playedText.isEmpty()) {
+                if (sb.length() > 0) sb.append(" · ");
+                sb.append(g.playedText);
+            } else if (g.driverLabel != null && !g.driverLabel.isEmpty()) {
+                if (sb.length() > 0) sb.append(" · ");
+                sb.append(g.driverLabel);
+            }
+            return sb.toString();
+        }
+        if (g.statusReason != null && !g.statusReason.isEmpty()) return g.statusReason;
+        if (g.filesSummary != null && !g.filesSummary.isEmpty()) return g.filesSummary;
+        return g.titleId;
     }
 
     private static int statusColor(NxModels.GameStatus s) {
@@ -735,13 +658,13 @@ public final class NxLibraryScreen extends FrameLayout {
     }
 
     private static String ctaLabelFor(NxModels.GameItem g) {
-        if (g.status == NxModels.GameStatus.READY || g.status == NxModels.GameStatus.UPDATING) return "ИГРАТЬ";
-        if (g.status == NxModels.GameStatus.BUILDING) return "СБОРКА " + (g.buildPercent >= 0 ? g.buildPercent + "%" : "…");
-        if (g.canResume) return "ПРОДОЛЖИТЬ";
-        if (g.canBuild) return "СОБРАТЬ";
-        if (g.canRepick) return "ВЫБРАТЬ ФАЙЛ";
-        if (g.hasSaveProblem) return "ИСПРАВИТЬ СЕЙВ";
-        return "ИГРАТЬ";
+        if (g.status == NxModels.GameStatus.READY || g.status == NxModels.GameStatus.UPDATING) return "Играть";
+        if (g.status == NxModels.GameStatus.BUILDING) return "Сборка " + (g.buildPercent >= 0 ? g.buildPercent + "%" : "…");
+        if (g.canResume) return "Продолжить сборку";
+        if (g.canBuild) return "Собрать";
+        if (g.canRepick) return "Выбрать файл";
+        if (g.hasSaveProblem) return "Исправить сейв";
+        return "Открыть";
     }
 
     private static String initials(String name) {
@@ -751,33 +674,5 @@ public final class NxLibraryScreen extends FrameLayout {
             return ("" + Character.toUpperCase(parts[0].charAt(0)) + Character.toUpperCase(parts[1].charAt(0)));
         }
         return name.substring(0, Math.min(2, name.length())).toUpperCase(Locale.ROOT);
-    }
-
-    /** Draws the obsidian vignette + luminous dynamic per-game radial ambient light. */
-    private static final class AmbientGlowView extends View {
-        private int accent = NxTheme.ACCENT;
-        private final Paint pGlow = new Paint(Paint.ANTI_ALIAS_FLAG);
-        private final Paint pVig = new Paint(Paint.ANTI_ALIAS_FLAG);
-
-        AmbientGlowView(Context c) { super(c); }
-
-        void setAccent(int color) {
-            accent = color;
-            invalidate();
-        }
-
-        @Override protected void onDraw(Canvas canvas) {
-            float w = getWidth(), h = getHeight();
-            if (w <= 0 || h <= 0) return;
-            pGlow.setShader(new RadialGradient(w * 0.28f, h * 0.22f, Math.max(w, h) * 0.78f,
-                    new int[] {NxTheme.withAlpha(accent, 96), NxTheme.withAlpha(NxTheme.companionOf(accent), 36), 0x0005060A},
-                    new float[] {0f, 0.45f, 1f}, Shader.TileMode.CLAMP));
-            canvas.drawRect(0, 0, w, h, pGlow);
-
-            pVig.setShader(new LinearGradient(0, 0, 0, h,
-                    new int[] {0x7805060A, 0x3A05060A, 0xE205060A, 0xFA05060A},
-                    new float[] {0f, 0.28f, 0.72f, 1f}, Shader.TileMode.CLAMP));
-            canvas.drawRect(0, 0, w, h, pVig);
-        }
     }
 }

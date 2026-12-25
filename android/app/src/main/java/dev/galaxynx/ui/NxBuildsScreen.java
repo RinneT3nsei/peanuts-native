@@ -3,6 +3,7 @@ package dev.galaxynx.ui;
 import android.content.Context;
 import android.os.Handler;
 import android.os.Looper;
+import android.text.TextUtils;
 import android.view.Gravity;
 import android.view.View;
 import android.view.ViewGroup;
@@ -15,11 +16,10 @@ import java.util.Locale;
 import java.util.function.Consumer;
 
 /**
- * Live Shader Compiler Command Center (100% Russian) with circular progress ring,
- * 4-stage pipeline stepper, S24 Ultra thermal/RAM telemetry, queue, and instant log sharing.
+ * Clean Zero-Overlap Shader Compiler & Build Queue Screen (Samsung Galaxy S24 Ultra).
  */
 public final class NxBuildsScreen extends FrameLayout {
-    private static final String[] STAGES = {"Код", "Поиск", "Шейдеры", "Упаковка"};
+    private static final String[] STAGES = {"Код", "Поиск", "Шейдеры", "Пак"};
 
     private final NxHostActions host;
     private final Consumer<Boolean> onActiveChanged;
@@ -47,13 +47,13 @@ public final class NxBuildsScreen extends FrameLayout {
         scroll.setVerticalScrollBarEnabled(false);
         body = new LinearLayout(c);
         body.setOrientation(LinearLayout.VERTICAL);
-        scroll.addView(body);
+        scroll.addView(body, new LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
         addView(scroll, new LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
     }
 
     public void applyInsets(int l, int t, int r, int b) {
-        int h = NxTheme.dp(getContext(), 18);
-        body.setPadding(l + h, t + NxTheme.dp(getContext(), 14), r + h, b + NxTheme.dp(getContext(), 20));
+        int h = NxTheme.dp(getContext(), 16);
+        body.setPadding(l + h, t + NxTheme.dp(getContext(), 12), r + h, b + NxTheme.dp(getContext(), 20));
     }
 
     public void startPolling() {
@@ -81,19 +81,28 @@ public final class NxBuildsScreen extends FrameLayout {
 
         body.removeAllViews();
 
-        // Title header + S24U Telemetry strip
+        // Title header + S24U SoC Temp pill
         LinearLayout top = new LinearLayout(c);
         top.setOrientation(LinearLayout.HORIZONTAL);
         top.setGravity(Gravity.CENTER_VERTICAL);
+
         LinearLayout titleCol = new LinearLayout(c);
         titleCol.setOrientation(LinearLayout.VERTICAL);
-        titleCol.addView(NxTheme.label(c, "Компилятор и Сборки", 24f, NxTheme.TEXT_PRIMARY, 800));
-        titleCol.addView(NxTheme.label(c, "Подготовка кода и шейдеров для Adreno 750", 12.5f, NxTheme.TEXT_SECONDARY, 500));
+        TextView heading = NxTheme.label(c, "Сборки", 22f, NxTheme.TEXT_PRIMARY, 800);
+        heading.setSingleLine(true);
+        TextView sub = NxTheme.label(c, "Компиляция кода и шейдеров · Adreno 750", 12.5f, NxTheme.TEXT_SECONDARY, 500);
+        sub.setSingleLine(true);
+        sub.setEllipsize(TextUtils.TruncateAt.END);
+        titleCol.addView(heading);
+        titleCol.addView(sub);
         top.addView(titleCol, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
 
         if (snap.socTempC > 0) {
             int col = snap.socTempC >= 80 ? NxTheme.STATUS_DANGER : snap.socTempC >= 68 ? NxTheme.STATUS_WARN : NxTheme.STATUS_OK;
-            top.addView(NxComponents.statusPill(c, "SoC " + snap.socTempC + "°C", col));
+            TextView pill = NxComponents.statusPill(c, "SoC " + snap.socTempC + "°C", col);
+            LinearLayout.LayoutParams plp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+            plp.leftMargin = NxTheme.dp(c, 10);
+            top.addView(pill, plp);
         }
         body.addView(top);
 
@@ -108,30 +117,30 @@ public final class NxBuildsScreen extends FrameLayout {
         if (snap.waitReason != null && !snap.waitReason.isEmpty()) {
             TextView wait = NxComponents.statusPill(c, "Ожидание: " + snap.waitReason, NxTheme.STATUS_WARN);
             LinearLayout.LayoutParams wlp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-            wlp.topMargin = NxTheme.dp(c, 12);
+            wlp.topMargin = NxTheme.dp(c, 10);
             body.addView(wait, wlp);
         }
 
-        // Active Build Hero Card
+        // Active Build Card or Idle Card
         if (snap.active != null) {
             body.addView(buildActiveHeroCard(c, snap.active));
         } else {
             LinearLayout idle = new LinearLayout(c);
             idle.setOrientation(LinearLayout.VERTICAL);
             idle.setGravity(Gravity.CENTER_HORIZONTAL);
-            idle.setBackground(NxGlass.card(c, NxTheme.R_CARD));
-            idle.setPadding(NxTheme.dp(c, 22), NxTheme.dp(c, 28), NxTheme.dp(c, 22), NxTheme.dp(c, 26));
+            idle.setBackground(NxGlass.card(c, NxTheme.BG_ELEVATED, NxTheme.GLASS_STROKE, 20));
+            idle.setPadding(NxTheme.dp(c, 20), NxTheme.dp(c, 24), NxTheme.dp(c, 20), NxTheme.dp(c, 22));
             LinearLayout.LayoutParams ilp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-            ilp.topMargin = NxTheme.dp(c, 16);
+            ilp.topMargin = NxTheme.dp(c, 14);
             idle.setLayoutParams(ilp);
 
-            idle.addView(NxIcons.view(c, NxIcons.Glyph.CHECK, NxTheme.STATUS_OK, 38),
-                    new LinearLayout.LayoutParams(NxTheme.dp(c, 38), NxTheme.dp(c, 38)));
+            idle.addView(NxIcons.view(c, NxIcons.Glyph.CHECK, NxTheme.STATUS_OK, 34),
+                    new LinearLayout.LayoutParams(NxTheme.dp(c, 34), NxTheme.dp(c, 34)));
             TextView h = NxTheme.label(c, "Нет активных сборок", 17f, NxTheme.TEXT_PRIMARY, 700);
             LinearLayout.LayoutParams hlp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-            hlp.topMargin = NxTheme.dp(c, 12);
+            hlp.topMargin = NxTheme.dp(c, 10);
             idle.addView(h, hlp);
-            TextView s = NxTheme.label(c, "Выберите игру в библиотеке и нажмите «Собрать» — здесь будет живой прогресс компиляции шейдеров и ETA.",
+            TextView s = NxTheme.label(c, "Выберите игру во вкладке «Игры» и нажмите «Собрать» — здесь отобразится живой прогресс компиляции и ETA.",
                     13f, NxTheme.TEXT_SECONDARY, 400);
             s.setGravity(Gravity.CENTER);
             LinearLayout.LayoutParams slp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
@@ -155,13 +164,13 @@ public final class NxBuildsScreen extends FrameLayout {
 
         // Stopped / Failed
         if (!snap.stopped.isEmpty()) {
-            body.addView(NxComponents.sectionHeader(c, "Остановленные и с ошибками"));
+            body.addView(NxComponents.sectionHeader(c, "Остановленные"));
             LinearLayout sCard = NxComponents.glassGroup(c);
             for (int i = 0; i < snap.stopped.size(); i++) {
                 NxModels.BuildJob sj = snap.stopped.get(i);
                 if (i > 0) sCard.addView(NxComponents.divider(c));
-                String sub = sj.error != null && !sj.error.isEmpty() ? sj.error : "Остановлена";
-                sCard.addView(NxComponents.actionRow(c, NxIcons.Glyph.LOG, sj.name, sub, "Скрыть",
+                String err = sj.error != null && !sj.error.isEmpty() ? sj.error : "Остановлена";
+                sCard.addView(NxComponents.actionRow(c, NxIcons.Glyph.LOG, sj.name, err, "Скрыть",
                         v -> { host.dismissStoppedBuild(sj); refresh(); }));
             }
             body.addView(sCard);
@@ -170,13 +179,16 @@ public final class NxBuildsScreen extends FrameLayout {
         // Build preferences
         body.addView(NxComponents.sectionHeader(c, "Условия сборки"));
         LinearLayout prefCard = NxComponents.glassGroup(c);
-        prefCard.addView(NxComponents.switchRow(c, NxIcons.Glyph.BOLT, "Не гасить экран при сборке", "Не даёт Android усыплять компилятор шейдеров", snap.keepScreenOn,
+        prefCard.addView(NxComponents.switchRow(c, NxIcons.Glyph.BOLT, "Не гасить экран при сборке",
+                "Не даёт Android усыплять компилятор шейдеров", snap.keepScreenOn,
                 on -> host.setBuildPref("keep_screen", on)));
         prefCard.addView(NxComponents.divider(c));
-        prefCard.addView(NxComponents.switchRow(c, NxIcons.Glyph.SHIELD, "Новые сборки только на зарядке", "Текущая сборка продолжится без паузы", snap.onlyCharging,
+        prefCard.addView(NxComponents.switchRow(c, NxIcons.Glyph.SHIELD, "Новые сборки только на зарядке",
+                "Текущая сборка продолжится без паузы", snap.onlyCharging,
                 on -> host.setBuildPref("only_charging", on)));
         prefCard.addView(NxComponents.divider(c));
-        prefCard.addView(NxComponents.switchRow(c, NxIcons.Glyph.PAUSE, "Ночной режим (23:00 – 07:00)", "Откладывать очередь до ночи", snap.overnight,
+        prefCard.addView(NxComponents.switchRow(c, NxIcons.Glyph.PAUSE, "Ночной режим (23:00 – 07:00)",
+                "Откладывать очередь до ночи", snap.overnight,
                 on -> host.setBuildPref("overnight", on)));
         body.addView(prefCard);
     }
@@ -184,10 +196,10 @@ public final class NxBuildsScreen extends FrameLayout {
     private View buildActiveHeroCard(Context c, NxModels.BuildJob job) {
         LinearLayout card = new LinearLayout(c);
         card.setOrientation(LinearLayout.VERTICAL);
-        card.setBackground(NxGlass.card(c, NxTheme.R_CARD));
-        card.setPadding(NxTheme.dp(c, 20), NxTheme.dp(c, 20), NxTheme.dp(c, 20), NxTheme.dp(c, 20));
+        card.setBackground(NxGlass.card(c, NxTheme.BG_ELEVATED, NxTheme.GLASS_STROKE, 20));
+        card.setPadding(NxTheme.dp(c, 16), NxTheme.dp(c, 16), NxTheme.dp(c, 16), NxTheme.dp(c, 16));
         LinearLayout.LayoutParams clp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-        clp.topMargin = NxTheme.dp(c, 16);
+        clp.topMargin = NxTheme.dp(c, 14);
         card.setLayoutParams(clp);
 
         int accent = "paused".equals(job.state) ? NxTheme.STATUS_WARN
@@ -198,16 +210,16 @@ public final class NxBuildsScreen extends FrameLayout {
         heroRow.setOrientation(LinearLayout.HORIZONTAL);
         heroRow.setGravity(Gravity.CENTER_VERTICAL);
 
-        // Luminous circular progress ring
+        // Compact 80dp circular progress ring
         FrameLayout ringWrap = new FrameLayout(c);
         NxComponents.ProgressRingView ring = new NxComponents.ProgressRingView(c);
         ring.setProgress(Math.max(0, job.percent) / 100f, accent);
-        int rsz = NxTheme.dp(c, 98);
+        int rsz = NxTheme.dp(c, 80);
         ringWrap.addView(ring, new LayoutParams(rsz, rsz));
-        TextView pct = NxTheme.mono(c, Math.max(0, job.percent) + "%", 22f, NxTheme.TEXT_PRIMARY, 800);
+        TextView pct = NxTheme.mono(c, Math.max(0, job.percent) + "%", 18f, NxTheme.TEXT_PRIMARY, 800);
         ringWrap.addView(pct, new LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT, Gravity.CENTER));
         LinearLayout.LayoutParams rlp = new LinearLayout.LayoutParams(rsz, rsz);
-        rlp.rightMargin = NxTheme.dp(c, 18);
+        rlp.rightMargin = NxTheme.dp(c, 14);
         heroRow.addView(ringWrap, rlp);
 
         LinearLayout info = new LinearLayout(c);
@@ -215,23 +227,28 @@ public final class NxBuildsScreen extends FrameLayout {
         info.addView(NxComponents.statusPill(c,
                 "paused".equals(job.state) ? "На паузе" : "stopped".equals(job.state) ? "Ошибка" : "Компиляция",
                 accent));
-        TextView name = NxTheme.label(c, job.name, 18f, NxTheme.TEXT_PRIMARY, 800);
+        TextView name = NxTheme.label(c, job.name, 16.5f, NxTheme.TEXT_PRIMARY, 800);
+        name.setMaxLines(2);
+        name.setEllipsize(TextUtils.TruncateAt.END);
         LinearLayout.LayoutParams nlp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
         nlp.topMargin = NxTheme.dp(c, 6);
         info.addView(name, nlp);
 
         String stageText = job.stageLabel != null && !job.stageLabel.isEmpty() ? job.stageLabel : "Подготовка…";
-        info.addView(NxTheme.label(c, stageText, 13f, NxTheme.TEXT_SECONDARY, 500));
+        TextView stTv = NxTheme.label(c, stageText, 12.5f, NxTheme.TEXT_SECONDARY, 500);
+        stTv.setSingleLine(true);
+        stTv.setEllipsize(TextUtils.TruncateAt.END);
+        info.addView(stTv);
 
         if (job.shadersTotal > 0) {
             TextView sh = NxTheme.mono(c, String.format(Locale.getDefault(), "Шейдеры: %,d / %,d", job.shadersDone, job.shadersTotal),
-                    12.5f, accent, 700);
+                    12f, accent, 700);
             LinearLayout.LayoutParams shlp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
             shlp.topMargin = NxTheme.dp(c, 4);
             info.addView(sh, shlp);
         }
         if (job.eta != null && !job.eta.isEmpty()) {
-            info.addView(NxTheme.mono(c, "Осталось: " + job.eta, 12f, NxTheme.TEXT_MUTED, 600));
+            info.addView(NxTheme.mono(c, "Осталось: " + job.eta, 11.5f, NxTheme.TEXT_MUTED, 600));
         }
         heroRow.addView(info, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
         card.addView(heroRow);
@@ -250,6 +267,8 @@ public final class NxBuildsScreen extends FrameLayout {
             bar.setBackground(NxGlass.round(c, done || active ? col : 0x22FFFFFF, 0, 999));
             step.addView(bar, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, NxTheme.dp(c, 4)));
             TextView lbl = NxTheme.label(c, STAGES[i], 10.5f, col, active ? 700 : 500);
+            lbl.setSingleLine(true);
+            lbl.setEllipsize(TextUtils.TruncateAt.END);
             LinearLayout.LayoutParams llp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
             llp.topMargin = NxTheme.dp(c, 5);
             step.addView(lbl, llp);
@@ -258,43 +277,47 @@ public final class NxBuildsScreen extends FrameLayout {
             stepper.addView(step, stlp);
         }
         LinearLayout.LayoutParams stRowLp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-        stRowLp.topMargin = NxTheme.dp(c, 16);
+        stRowLp.topMargin = NxTheme.dp(c, 14);
         card.addView(stepper, stRowLp);
 
         if (job.detail != null && !job.detail.isEmpty()) {
             TextView det = NxTheme.label(c, job.detail, 12f, NxTheme.TEXT_SECONDARY, 400);
+            det.setMaxLines(2);
+            det.setEllipsize(TextUtils.TruncateAt.END);
             LinearLayout.LayoutParams dlp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
             dlp.topMargin = NxTheme.dp(c, 10);
             card.addView(det, dlp);
         }
 
-        // Action buttons
-        LinearLayout actions = new LinearLayout(c);
-        actions.setOrientation(LinearLayout.HORIZONTAL);
-        LinearLayout.LayoutParams alp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-        alp.topMargin = NxTheme.dp(c, 16);
+        // Balanced 50/50 Primary Controls + Full-Width Log Row — ZERO overflow!
+        View primaryBtn = null;
         if (job.canPause) {
-            LinearLayout p = NxComponents.glassButton(c, NxIcons.Glyph.PAUSE, "Пауза", NxTheme.STATUS_WARN, v -> { host.pauseBuild(job); refresh(); });
-            LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-            lp.rightMargin = NxTheme.dp(c, 8);
-            actions.addView(p, lp);
+            primaryBtn = NxComponents.glassButton(c, NxIcons.Glyph.PAUSE, "Пауза", NxTheme.STATUS_WARN, v -> { host.pauseBuild(job); refresh(); });
+        } else if (job.canResume) {
+            primaryBtn = NxComponents.heroPlayButton(c, NxIcons.Glyph.PLAY, "Продолжить", NxTheme.ACCENT, v -> { host.resumeBuild(job); refresh(); });
         }
-        if (job.canResume) {
-            LinearLayout r = NxComponents.heroPlayButton(c, NxIcons.Glyph.PLAY, "Продолжить", NxTheme.ACCENT, v -> { host.resumeBuild(job); refresh(); });
-            r.setMinimumHeight(NxTheme.dp(c, 46));
-            r.setPadding(NxTheme.dp(c, 18), NxTheme.dp(c, 10), NxTheme.dp(c, 20), NxTheme.dp(c, 10));
-            LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-            lp.rightMargin = NxTheme.dp(c, 8);
-            actions.addView(r, lp);
+
+        View cancelBtn = job.canCancel
+                ? NxComponents.glassButton(c, NxIcons.Glyph.STOP, "Отмена", NxTheme.STATUS_DANGER, v -> { host.cancelBuild(job); refresh(); })
+                : null;
+
+        if (primaryBtn != null && cancelBtn != null) {
+            LinearLayout pair = NxComponents.rowPair(c, primaryBtn, cancelBtn);
+            LinearLayout.LayoutParams plp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+            plp.topMargin = NxTheme.dp(c, 14);
+            card.addView(pair, plp);
+        } else if (primaryBtn != null || cancelBtn != null) {
+            View single = primaryBtn != null ? primaryBtn : cancelBtn;
+            LinearLayout.LayoutParams slp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+            slp.topMargin = NxTheme.dp(c, 14);
+            card.addView(single, slp);
         }
-        if (job.canCancel) {
-            LinearLayout k = NxComponents.glassButton(c, NxIcons.Glyph.STOP, "Отмена", NxTheme.STATUS_DANGER, v -> { host.cancelBuild(job); refresh(); });
-            LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-            lp.rightMargin = NxTheme.dp(c, 8);
-            actions.addView(k, lp);
-        }
-        actions.addView(NxComponents.glassButton(c, NxIcons.Glyph.LOG, "Лог", NxTheme.TEXT_PRIMARY, v -> host.shareBuildLog(job.titleId)));
-        card.addView(actions, alp);
+
+        LinearLayout logBtn = NxComponents.glassButton(c, NxIcons.Glyph.LOG, "Поделиться логом сборки", NxTheme.TEXT_PRIMARY,
+                v -> host.shareBuildLog(job.titleId));
+        LinearLayout.LayoutParams llp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        llp.topMargin = NxTheme.dp(c, 8);
+        card.addView(logBtn, llp);
 
         return card;
     }

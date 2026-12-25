@@ -13,6 +13,7 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.view.ViewOutlineProvider;
 import android.widget.FrameLayout;
+import android.widget.HorizontalScrollView;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.ScrollView;
@@ -103,19 +104,25 @@ public final class GameMenu extends FrameLayout {
         scrim.setContentDescription("Вернуться в игру");
         addView(scrim, new LayoutParams(LayoutParams.MATCH_PARENT, LayoutParams.MATCH_PARENT));
 
-        // Centered Frosted Obsidian Command Deck Card
-        deck = new LinearLayout(c);
+        // Centered Frosted Obsidian Command Deck Card (bounded max-height so ScrollView never collapses)
+        int maxH = Math.round(c.getResources().getDisplayMetrics().heightPixels * 0.86f);
+        deck = new LinearLayout(c) {
+            @Override protected void onMeasure(int wSpec, int hSpec) {
+                int cap = MeasureSpec.makeMeasureSpec(maxH, MeasureSpec.AT_MOST);
+                super.onMeasure(wSpec, cap);
+            }
+        };
         deck.setOrientation(LinearLayout.VERTICAL);
-        deck.setBackground(NxGlass.card(c, 0xF00A0E18, 0x44FFFFFF, 26));
+        deck.setBackground(NxGlass.card(c, 0xF00A0E18, 0x44FFFFFF, 24));
         deck.setElevation(NxTheme.dpf(c, 24));
-        int p = NxTheme.dp(c, 18);
-        deck.setPadding(p, NxTheme.dp(c, 16), p, NxTheme.dp(c, 14));
+        int p = NxTheme.dp(c, 16);
+        deck.setPadding(p, NxTheme.dp(c, 14), p, NxTheme.dp(c, 14));
         deck.setClickable(true);
 
-        int maxW = Math.min(NxTheme.dp(c, 520), Math.round(c.getResources().getDisplayMetrics().widthPixels * 0.88f));
-        LayoutParams dlp = new LayoutParams(Math.max(NxTheme.dp(c, 320), maxW), LayoutParams.WRAP_CONTENT, Gravity.CENTER);
-        dlp.topMargin = NxTheme.dp(c, 12);
-        dlp.bottomMargin = NxTheme.dp(c, 12);
+        int maxW = Math.min(NxTheme.dp(c, 500), Math.round(c.getResources().getDisplayMetrics().widthPixels * 0.90f));
+        LayoutParams dlp = new LayoutParams(Math.max(NxTheme.dp(c, 300), maxW), LayoutParams.WRAP_CONTENT, Gravity.CENTER);
+        dlp.topMargin = NxTheme.dp(c, 10);
+        dlp.bottomMargin = NxTheme.dp(c, 10);
         addView(deck, dlp);
 
         // Header: cover + title + version + session time + brand badge
@@ -160,22 +167,25 @@ public final class GameMenu extends FrameLayout {
         head.addView(col, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
         deck.addView(head);
 
-        // Live S24 Ultra Telemetry strip
+        // Live S24 Ultra Telemetry strip (horizontally scrollable so long driver names never clip!)
+        HorizontalScrollView telScroll = new HorizontalScrollView(c);
+        telScroll.setHorizontalScrollBarEnabled(false);
         telemetryStrip = new LinearLayout(c);
         telemetryStrip.setOrientation(LinearLayout.HORIZONTAL);
         telemetryStrip.setGravity(Gravity.CENTER_VERTICAL);
+        telScroll.addView(telemetryStrip);
         LinearLayout.LayoutParams telLp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
         telLp.topMargin = NxTheme.dp(c, 10);
-        telLp.bottomMargin = NxTheme.dp(c, 12);
-        deck.addView(telemetryStrip, telLp);
+        telLp.bottomMargin = NxTheme.dp(c, 10);
+        deck.addView(telScroll, telLp);
 
         // Scrollable action tiles (1st item = glowing Resume CTA, remaining = 2-column frosted grid)
         scroll = new ScrollView(c);
         scroll.setVerticalScrollBarEnabled(false);
         gridHost = new LinearLayout(c);
         gridHost.setOrientation(LinearLayout.VERTICAL);
-        scroll.addView(gridHost);
-        LinearLayout.LayoutParams slp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f);
+        scroll.addView(gridHost, new LayoutParams(LayoutParams.MATCH_PARENT, LayoutParams.WRAP_CONTENT));
+        LinearLayout.LayoutParams slp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT, 1f);
         deck.addView(scroll, slp);
 
         note = label(c, 12, NxTheme.STATUS_WARN, Typeface.NORMAL);

@@ -55,15 +55,15 @@ public final class NxGameHub extends FrameLayout {
         sheet.setOrientation(LinearLayout.VERTICAL);
         addView(sheet, new LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
 
-        // Header
+        // Clean Top Bar: Back + Full Game Title (weight=1) + Compact circular Play button (never crushes title!)
         LinearLayout header = new LinearLayout(c);
         header.setOrientation(LinearLayout.HORIZONTAL);
         header.setGravity(Gravity.CENTER_VERTICAL);
-        header.setPadding(0, NxTheme.dp(c, 4), 0, NxTheme.dp(c, 12));
+        header.setPadding(0, NxTheme.dp(c, 4), 0, NxTheme.dp(c, 10));
 
         FrameLayout backBtn = NxComponents.iconCircle(c, NxIcons.Glyph.BACK, NxTheme.TEXT_PRIMARY, "Назад", v -> onClose.run());
-        LinearLayout.LayoutParams blp = new LinearLayout.LayoutParams(NxTheme.dp(c, 42), NxTheme.dp(c, 42));
-        blp.rightMargin = NxTheme.dp(c, 12);
+        LinearLayout.LayoutParams blp = new LinearLayout.LayoutParams(NxTheme.dp(c, 40), NxTheme.dp(c, 40));
+        blp.rightMargin = NxTheme.dp(c, 10);
         header.addView(backBtn, blp);
 
         if (game.cover != null) {
@@ -73,30 +73,38 @@ public final class NxGameHub extends FrameLayout {
             iv.setClipToOutline(true);
             iv.setOutlineProvider(new android.view.ViewOutlineProvider() {
                 @Override public void getOutline(View v, android.graphics.Outline o) {
-                    o.setRoundRect(0, 0, v.getWidth(), v.getHeight(), NxTheme.dpf(c, 12));
+                    o.setRoundRect(0, 0, v.getWidth(), v.getHeight(), NxTheme.dpf(c, 10));
                 }
             });
-            LinearLayout.LayoutParams ilp = new LinearLayout.LayoutParams(NxTheme.dp(c, 44), NxTheme.dp(c, 44));
-            ilp.rightMargin = NxTheme.dp(c, 12);
+            LinearLayout.LayoutParams ilp = new LinearLayout.LayoutParams(NxTheme.dp(c, 40), NxTheme.dp(c, 40));
+            ilp.rightMargin = NxTheme.dp(c, 10);
             header.addView(iv, ilp);
         }
 
         LinearLayout titleCol = new LinearLayout(c);
         titleCol.setOrientation(LinearLayout.VERTICAL);
-        TextView title = NxTheme.label(c, game.name, 18f, NxTheme.TEXT_PRIMARY, 800);
+        TextView title = NxTheme.label(c, game.name, 17f, NxTheme.TEXT_PRIMARY, 800);
         title.setSingleLine(true);
         title.setEllipsize(TextUtils.TruncateAt.END);
-        TextView sub = NxTheme.mono(c, game.titleId + (game.version.isEmpty() ? "" : " · v" + game.version), 11.5f, NxTheme.TEXT_MUTED, 600);
+        String verStr = game.version == null || game.version.isEmpty() ? ""
+                : (game.version.startsWith("v") ? " · " + game.version : " · v" + game.version);
+        TextView sub = NxTheme.mono(c, game.titleId + verStr, 11f, NxTheme.TEXT_MUTED, 600);
+        sub.setSingleLine(true);
+        sub.setEllipsize(TextUtils.TruncateAt.END);
         titleCol.addView(title);
         titleCol.addView(sub);
         header.addView(titleCol, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
 
-        LinearLayout playBtn = NxComponents.heroPlayButton(c, NxIcons.Glyph.PLAY, "ИГРАТЬ", game.accent, v -> host.onLaunchGame(game));
-        playBtn.setPadding(NxTheme.dp(c, 18), NxTheme.dp(c, 10), NxTheme.dp(c, 20), NxTheme.dp(c, 10));
-        playBtn.setMinimumHeight(NxTheme.dp(c, 42));
-        LinearLayout.LayoutParams plp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        FrameLayout playCircle = new FrameLayout(c);
+        playCircle.setBackground(NxGlass.heroButton(c, NxTheme.ACCENT, 12));
+        playCircle.setContentDescription("Запустить игру");
+        playCircle.addView(NxIcons.view(c, NxIcons.Glyph.PLAY, NxTheme.TEXT_ON_ACCENT, 19),
+                new LayoutParams(NxTheme.dp(c, 19), NxTheme.dp(c, 19), Gravity.CENTER));
+        NxGlass.interactive(playCircle, NxTheme.ACCENT);
+        playCircle.setOnClickListener(v -> host.onLaunchGame(game));
+        LinearLayout.LayoutParams plp = new LinearLayout.LayoutParams(NxTheme.dp(c, 42), NxTheme.dp(c, 40));
         plp.leftMargin = NxTheme.dp(c, 10);
-        header.addView(playBtn, plp);
+        header.addView(playCircle, plp);
 
         sheet.addView(header, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
 
@@ -123,7 +131,7 @@ public final class NxGameHub extends FrameLayout {
     }
 
     public void applyInsets(int l, int t, int r, int b) {
-        int h = NxTheme.dp(getContext(), 18);
+        int h = NxTheme.dp(getContext(), 16);
         sheet.setPadding(l + h, t + NxTheme.dp(getContext(), 10), r + h, b + NxTheme.dp(getContext(), 10));
     }
 
